@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiRadio } from 'react-icons/fi';
 import { OrbitCanvas, PulseButton } from './HeroStyle';
-import { drawOrbit } from './drawOrbit';
+import { createOrbitRenderer } from './drawOrbit';
 
 const pixelRatioLimit = 1.75;
-const pulseDuration = 1.4;
+const pulseDuration = 1.65;
 
-function OrbitField() {
+function OrbitField({ themeMode, palette }) {
   const canvasRef = useRef(null);
   const sendPulse = useRef(null);
   const [ready, setReady] = useState(false);
@@ -23,6 +23,7 @@ function OrbitField() {
       return;
     }
     if (!context) return;
+    const drawOrbit = createOrbitRenderer(palette, themeMode);
 
     let visible = false;
     let frame = 0;
@@ -51,7 +52,7 @@ function OrbitField() {
       lastFrame = now;
       seconds += elapsed;
       const charge = Math.max(0, 1 - (seconds - pulseStarted) / pulseDuration);
-      orbitTime += elapsed * (1 + charge * 2.8);
+      orbitTime += elapsed * (1 + Math.sin(Math.PI * charge) * charge * 3.2);
       const damping = 1 - Math.exp(-elapsed * 7);
       pointer.x += (target.x - pointer.x) * damping;
       pointer.y += (target.y - pointer.y) * damping;
@@ -98,6 +99,7 @@ function OrbitField() {
     };
 
     sendPulse.current = () => {
+      if (seconds - pulseStarted < pulseDuration) return;
       pulseStarted = seconds;
       syncPlayback();
     };
@@ -130,7 +132,7 @@ function OrbitField() {
       stage.style.removeProperty('--pulse-glow');
       center();
     };
-  }, []);
+  }, [palette, themeMode]);
 
   return (
     <>

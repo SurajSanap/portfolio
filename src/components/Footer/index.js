@@ -6,7 +6,8 @@ import { SectionInner } from '../SectionLayout';
 
 const FooterContainer = styled.footer`
   padding: 2rem var(--page-gutter, clamp(20px, 5vw, 64px));
-  border-top: 1px solid rgba(170, 185, 221, 0.16);
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--orchid) 5%, transparent), transparent 68%);
 `;
 
 const FooterWrapper = styled(SectionInner)`
@@ -68,7 +69,7 @@ const SocialLink = styled.a`
   width: 2.65rem;
   height: 2.65rem;
   place-items: center;
-  border: 1px solid rgba(170, 185, 221, 0.2);
+  border: 1px solid var(--line);
   border-radius: 0.55rem;
   color: ${({ theme }) => theme.text_secondary};
   transition: border-color 180ms ease, color 180ms ease;
@@ -86,7 +87,7 @@ const SocialLink = styled.a`
 const Copyright = styled.p`
   grid-column: 1 / -1;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(170, 185, 221, 0.12);
+  border-top: 1px solid var(--line);
   color: ${({ theme }) => theme.text_secondary};
   font-size: 0.8125rem;
 `;

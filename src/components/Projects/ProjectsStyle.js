@@ -2,7 +2,10 @@ import styled from 'styled-components';
 import { Section, SectionInner, SectionSummary, SectionTitle } from '../SectionLayout';
 
 export const Container = styled(Section)`
-  background: radial-gradient(ellipse at 83% 15%, rgba(132, 140, 245, 0.11), transparent 43%);
+  background:
+    radial-gradient(ellipse at 92% 15%, color-mix(in srgb, var(--orchid) 15%, transparent), transparent 48%),
+    radial-gradient(ellipse at 2% 30%, color-mix(in srgb, var(--coral) 19%, transparent), transparent 44%),
+    radial-gradient(ellipse at 60% 95%, color-mix(in srgb, var(--mint) 10%, transparent), transparent 50%);
 `;
 
 export const Wrapper = SectionInner;
@@ -26,7 +29,7 @@ export const Title = styled(SectionTitle)`
   line-height: 0.94;
 
   span {
-    color: ${({ theme }) => theme.primary};
+    color: var(--coral);
   }
 `;
 
@@ -44,7 +47,7 @@ export const Toolbar = styled.div`
   gap: 0.75rem 1.25rem;
   margin-bottom: 1.2rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(166, 187, 222, 0.17);
+  border-top: 1px solid var(--line);
 `;
 
 export const ToggleButtonGroup = styled.div`
@@ -56,15 +59,23 @@ export const ToggleButtonGroup = styled.div`
 export const ToggleButton = styled.button`
   min-height: 2.65rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid ${({ $active, theme }) => ($active ? theme.primary : 'rgba(166, 187, 222, 0.18)')};
+  border: 1px solid ${({ $active }) => ($active ? 'var(--gold)' : 'var(--line)')};
   border-radius: 100px;
-  background: ${({ $active }) => ($active ? 'rgba(112, 246, 207, 0.1)' : 'transparent')};
-  color: ${({ $active, theme }) => ($active ? theme.primary : theme.text_secondary)};
+  background: transparent;
+  color: ${({ $active, theme }) => ($active ? 'var(--gold)' : theme.text_secondary)};
   font: inherit;
   font-size: 0.875rem;
   font-weight: 650;
   cursor: pointer;
   transition: border-color 180ms ease, color 180ms ease;
+
+  &[aria-pressed='true'] {
+    background: linear-gradient(
+      112deg, color-mix(in srgb, var(--coral) 13%, transparent),
+      color-mix(in srgb, var(--gold) 9%, transparent),
+      color-mix(in srgb, var(--orchid) 14%, transparent)
+    );
+  }
 
   &:hover {
     border-color: ${({ theme }) => theme.primary};

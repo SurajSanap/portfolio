@@ -1,0 +1,181 @@
+.theme-transition-light,
+.theme-transition-ash {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.theme-transition-light {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.theme-transition-light::before,
+.theme-transition-light::after {
+  position: absolute;
+  content: '';
+}
+
+.theme-transition-light[data-effect='doomsday']::before {
+  inset: -15% -76%;
+  background:
+    linear-gradient(
+      104deg,
+      transparent 24%, var(--fx-tail) 26%, var(--fx-light) 28%,
+      #101a16 29%, #17261e 45%, #0d1814 69%, var(--fx-mid) 70%,
+      var(--fx-light) 72%, transparent 76%
+    );
+  animation: theme-forge-wipe 900ms cubic-bezier(0.61, 0.05, 0.25, 1) both;
+}
+
+.theme-transition-light[data-effect='doomsday']::after {
+  inset: 0;
+  background: repeating-linear-gradient(
+    -14deg, transparent 0 8px, #b5ddc512 9px 10px, transparent 11px 21px
+  );
+  animation: theme-forge-texture 900ms ease both;
+}
+
+.theme-transition-light[data-effect='endgame']::before {
+  inset: 0;
+  background: radial-gradient(ellipse at center, #2f1749b0 0%, #241338c2 42%, #150d23a6 80%);
+  animation: theme-portal-ambience 970ms ease-out both;
+}
+
+.theme-transition-light[data-effect='endgame']::after,
+.theme-transition-light[data-effect='endgame'] span {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(88vmax, 1100px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 18deg, transparent 0%, var(--fx-tail) 13%, var(--fx-mid) 23%,
+    transparent 35%, var(--fx-light) 51%, var(--fx-tail) 66%,
+    transparent 79%, var(--fx-mid) 91%, transparent
+  );
+  mask-image: radial-gradient(transparent 54%, #0004 55%, #000 57%, #000 58%, #0002 63%, transparent 66%);
+  animation: theme-portal-orbit 970ms cubic-bezier(0.22, 0.62, 0.28, 1) both;
+}
+
+.theme-transition-light[data-effect='endgame'] span {
+  width: min(73vmax, 920px);
+  rotate: 93deg;
+  animation-delay: 55ms;
+  animation-duration: 850ms;
+}
+
+:root[data-theme-fx='live-ash'] #root {
+  mask-image: var(--theme-ash-mask, linear-gradient(90deg, #000 39%, transparent 61%));
+  mask-size: 260% 100vh;
+  mask-repeat: repeat-y;
+  animation: theme-ash-live 920ms linear both;
+}
+
+:root[data-theme-fx='snapshot-ash'] .theme-transition-ash {
+  view-transition-name: portfolio-ash-overlay;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition {
+  pointer-events: none;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition-group(root),
+:root[data-theme-fx='snapshot-ash']::view-transition-group(portfolio-ash-overlay),
+:root[data-theme-fx='snapshot-ash']::view-transition-new(portfolio-ash-overlay),
+:root[data-theme-fx='snapshot-ash']::view-transition-new(root) {
+  animation: none;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition-new(root),
+:root[data-theme-fx='snapshot-ash']::view-transition-old(root),
+:root[data-theme-fx='snapshot-ash']::view-transition-new(portfolio-ash-overlay) {
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition-group(portfolio-ash-overlay) {
+  z-index: 2;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition-old(portfolio-ash-overlay) {
+  display: none;
+}
+
+:root[data-theme-fx='snapshot-ash']::view-transition-old(root) {
+  z-index: 1;
+  mask-image: var(--theme-ash-mask);
+  mask-size: 260% 100%;
+  mask-repeat: no-repeat;
+  animation: theme-ash-snapshot 920ms linear both;
+}
+
+@keyframes theme-ash-snapshot {
+  0% { mask-position: left center; }
+  16% { filter: saturate(0.82); }
+  85%, 100% { mask-position: right center; filter: saturate(0.35) sepia(0.24); opacity: 0; }
+}
+
+@keyframes theme-ash-live {
+  0% { mask-position: left top; opacity: 1; }
+  45% { mask-position: right top; opacity: 0; }
+  46% { mask-position: left top; opacity: 0; }
+  86%, 100% { mask-position: left top; opacity: 1; }
+}
+
+@keyframes theme-forge-wipe {
+  0% { transform: translateX(-66%); }
+  43%, 54% { transform: translateX(0); }
+  100% { transform: translateX(66%); }
+}
+
+@keyframes theme-forge-texture {
+  0%, 100% { opacity: 0; }
+  45%, 57% { opacity: 1; }
+}
+
+@keyframes theme-portal-ambience {
+  0%, 100% { opacity: 0; }
+  40% { opacity: 0.78; }
+}
+
+@keyframes theme-portal-orbit {
+  0% { transform: scale(0.1) rotate(-55deg); opacity: 0; }
+  26% { opacity: 0.95; }
+  66% { opacity: 0.52; }
+  100% { transform: scale(1.55) rotate(105deg); opacity: 0; }
+}
+
+:root[data-motion='off'] .theme-transition-light,
+:root[data-motion='off'] .theme-transition-ash {
+  display: none;
+}
+
+:root[data-motion='off'][data-theme-fx='live-ash'] #root {
+  mask-image: none;
+}
+
+:root[data-motion='off'][data-theme-fx='snapshot-ash']::view-transition-old(root) {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-transition-light,
+  .theme-transition-ash {
+    display: none;
+  }
+
+  :root[data-theme-fx='live-ash'] #root {
+    mask-image: none;
+    animation: none;
+  }
+
+  :root[data-theme-fx='snapshot-ash']::view-transition-old(root) {
+    animation: none;
+    opacity: 0;
+  }
+}

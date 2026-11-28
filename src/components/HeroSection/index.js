@@ -19,8 +19,13 @@ import {
   Title,
 } from './HeroStyle';
 
-const HeroSection = ({ motionEnabled = false }) => (
-  <HeroContainer id="about" aria-labelledby="hero-title" data-hero-motion={motionEnabled ? 'on' : 'off'}>
+const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette }) => (
+  <HeroContainer
+    id="about"
+    aria-labelledby="hero-title"
+    data-hero-motion={motionEnabled ? 'on' : 'off'}
+    data-hero-theme={themeMode}
+  >
     <HeroInnerContainer>
       <HeroCopy>
         <JobTitle>Associate Software Engineer at Amdocs</JobTitle>
@@ -46,7 +51,7 @@ const HeroSection = ({ motionEnabled = false }) => (
           <PortraitGrid aria-hidden="true" />
           <PortraitOrbit aria-hidden="true" />
           <PortraitImage src={HeroImg} alt={`Portrait of ${Bio.name}`} width="2998" height="2998" />
-          {motionEnabled && <OrbitField />}
+          {motionEnabled && <OrbitField themeMode={themeMode} palette={palette} />}
         </Portrait>
       </PortraitStage>
     </HeroInnerContainer>

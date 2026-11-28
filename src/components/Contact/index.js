@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import styled, { css } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 import emailjs from '@emailjs/browser';
 import { Alert } from '@mui/material';
 import ContentCopyRounded from '@mui/icons-material/ContentCopyRounded';
@@ -17,17 +17,55 @@ const ContactSection = styled(Section)`
   padding-top: 0;
 `;
 
+const orbitFrame = keyframes`
+  from { --contact-frame-angle: 25deg; }
+  to { --contact-frame-angle: 385deg; }
+`;
+
 const Panel = styled(SectionInner)`
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   padding: clamp(1.25rem, 5vw, 4.5rem);
-  border: 1px solid rgba(112, 246, 207, 0.24);
+  border: 1px solid color-mix(in srgb, var(--coral) 27%, transparent);
   border-radius: clamp(1rem, 3vw, 1.6rem);
   background:
-    radial-gradient(ellipse at 0% 0%, rgba(112, 246, 207, 0.11), transparent 58%),
-    radial-gradient(ellipse at 100% 100%, rgba(162, 169, 255, 0.08), transparent 50%),
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--coral) 14%, transparent), transparent 62%),
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--orchid) 9%, transparent), transparent 52%),
+    radial-gradient(ellipse at 100% 110%, color-mix(in srgb, var(--mint) 8%, transparent), transparent 55%),
     ${({ theme }) => theme.card};
+
+  @supports (mask-composite: exclude) {
+    &::before {
+      position: absolute;
+      inset: -1px;
+      z-index: 1;
+      padding: 1px;
+      border-radius: inherit;
+      background: conic-gradient(
+        from var(--contact-frame-angle, 25deg),
+        transparent 12%, var(--coral) 26%, var(--gold) 37%, transparent 57%,
+        var(--orchid) 73%, var(--mint) 84%, transparent 97%
+      );
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      opacity: 0.48;
+      pointer-events: none;
+      content: '';
+      transition: opacity 240ms ease;
+    }
+
+    &:focus-within::before {
+      opacity: 0.95;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:focus-within::before {
+        animation: ${orbitFrame} 1.8s cubic-bezier(0.22, 0.68, 0.27, 1) both;
+      }
+    }
+  }
 
   @media (max-width: 860px) {
     grid-template-columns: 1fr;
@@ -41,7 +79,7 @@ const Email = styled.a`
   font-size: clamp(0.95rem, 1.8vw, 1.15rem);
   font-weight: 700;
   overflow-wrap: anywhere;
-  text-decoration-color: rgba(112, 246, 207, 0.5);
+  text-decoration-color: color-mix(in srgb, var(--gold) 50%, transparent);
   text-underline-offset: 0.28em;
 
   &:hover {
@@ -55,9 +93,9 @@ const CopyButton = styled.button`
   align-items: center;
   gap: 0.55rem;
   padding: 0.6rem 0.7rem;
-  border: 1px solid rgba(112, 246, 207, 0.25);
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
   border-radius: 0.5rem;
-  background: rgba(112, 246, 207, 0.07);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
   color: ${({ theme }) => theme.primary};
   font-size: 0.875rem;
   font-weight: 700;
@@ -65,7 +103,7 @@ const CopyButton = styled.button`
   transition: background-color 180ms ease;
 
   &:hover {
-    background: rgba(112, 246, 207, 0.15);
+    background: color-mix(in srgb, var(--gold) 15%, transparent);
   }
 
   svg {
@@ -107,7 +145,7 @@ const fieldStyles = css`
   width: 100%;
   min-width: 0;
   padding: 0.75rem 0.85rem;
-  border: 1px solid rgba(170, 185, 221, 0.26);
+  border: 1px solid color-mix(in srgb, var(--muted) 66%, transparent);
   border-radius: 0.55rem;
   background: ${({ theme }) => theme.bg};
   color: ${({ theme }) => theme.text_primary};
@@ -143,15 +181,15 @@ const SendButton = styled.button`
   padding: 0.8rem 1.2rem;
   border: 1px solid transparent;
   border-radius: 0.55rem;
-  background: ${({ theme }) => theme.primary};
+  background: var(--spectrum) left center / 180% 100%;
   color: ${({ theme }) => theme.bg};
   font-size: 0.9375rem;
   font-weight: 800;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  transition: background-position 450ms ease;
 
   &:hover:enabled {
-    background: #a4ffe5;
+    background-position: right center;
   }
 
   &:disabled {

@@ -2,14 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { FiGithub, FiMenu, FiPause, FiPlay, FiSearch, FiX } from 'react-icons/fi';
 import { Bio } from '../../data/constants';
 import { sections } from '../navigation';
+import ThemePicker from '../ThemePicker';
 import {
-  Brand, Header, HeaderInner, MobileGitHub, MenuToggle,
+  Brand, BrandName, Header, HeaderInner, MobileGitHub, MenuToggle,
   MotionControl, NavActions, NavItems, NavLink, SearchButton, SourceLink,
 } from './NavbarStyledComponent';
 
 const navSections = sections.slice(1);
 
-function Navbar({ onSearch, motionEnabled, onToggleMotion }) {
+function Navbar({ onSearch, motionEnabled, onToggleMotion, themes, activeTheme, onThemeChange, themeBusy }) {
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef(null);
@@ -75,7 +76,7 @@ function Navbar({ onSearch, motionEnabled, onToggleMotion }) {
       <HeaderInner>
         <Brand href="#about" aria-label="Suraj Sanap, About" onClick={closeMenu}>
           <span aria-hidden="true">S<span>.</span></span>
-          {Bio.name}
+          <BrandName>{Bio.name}</BrandName>
         </Brand>
         <NavItems ref={menu} id="primary-navigation" aria-label="Primary" $open={menuOpen}>
           {navSections.map(({ id, label }) => (
@@ -124,6 +125,15 @@ function Navbar({ onSearch, motionEnabled, onToggleMotion }) {
             >
               <MotionIcon aria-hidden="true" />
             </MotionControl>
+          )}
+          {themes?.length > 0 && onThemeChange && (
+            <ThemePicker
+              themes={themes}
+              activeTheme={activeTheme}
+              onOpen={closeMenu}
+              onThemeChange={onThemeChange}
+              busy={themeBusy}
+            />
           )}
           <MenuToggle
             ref={menuToggle}

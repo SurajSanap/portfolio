@@ -17,8 +17,11 @@ const categoryIcons = {
 };
 
 const SkillsSection = styled(Section)`
-  border-block: 1px solid rgba(170, 185, 221, 0.11);
-  background: ${({ theme }) => theme.bgLight};
+  border-block: 1px solid color-mix(in srgb, var(--orchid) 13%, transparent);
+  background:
+    radial-gradient(ellipse at 0 16%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 49%),
+    radial-gradient(ellipse at 100% 84%, color-mix(in srgb, var(--mint) 7%, transparent), transparent 55%),
+    ${({ theme }) => theme.bgLight};
 `;
 
 const Grid = styled.div`
@@ -33,7 +36,7 @@ const Grid = styled.div`
 `;
 
 const Category = styled.article`
-  --category-accent: ${({ theme }) => theme.primary};
+  --category-accent: var(--coral);
   display: grid;
   grid-template-rows: auto 1fr auto;
   align-content: start;
@@ -41,13 +44,20 @@ const Category = styled.article`
   gap: 1rem;
   min-width: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid rgba(170, 185, 221, 0.16);
+  border: 1px solid var(--line);
   border-radius: 0.95rem;
   background: ${({ theme }) => theme.card};
+  background:
+    radial-gradient(ellipse at 10% 0, color-mix(in srgb, var(--category-accent) 14%, transparent), transparent 65%),
+    ${({ theme }) => theme.card};
   transition: border-color 220ms ease, transform 220ms ease;
 
   &:nth-child(2) {
-    --category-accent: #a2a9ff;
+    --category-accent: var(--orchid);
+  }
+
+  &:nth-child(3) {
+    --category-accent: var(--mint);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -92,7 +102,7 @@ const Stack = styled.ul`
 
   li {
     padding: 0.35rem 0.65rem;
-    border: 1px solid rgba(170, 185, 221, 0.14);
+    border: 1px solid var(--line);
     border-radius: 0.4rem;
     color: ${({ theme }) => theme.text_secondary};
     font-size: 0.875rem;

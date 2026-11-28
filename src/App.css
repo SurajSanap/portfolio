@@ -5,13 +5,45 @@
   --header-height: 72px;
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
-  --background: #090c14;
-  --surface: #101624;
-  --foreground: #f1f4fd;
-  --muted: #aeb8cb;
-  --mint: #70f6cf;
-  --iris: #a2a9ff;
-  --line: #263044;
+  --background: #120e14;
+  --layer: #1b131b;
+  --surface: #211820;
+  --raised: #2a1e29;
+  --foreground: #fff4f2;
+  --muted: #d2bec6;
+  --coral: #ff947e;
+  --gold: #ffd28c;
+  --orchid: #f2a0ec;
+  --mint: #91e4c1;
+  --line: #47343e;
+  --hero-name: #f5e7de;
+  --spectrum: linear-gradient(105deg, var(--coral), var(--gold), var(--orchid), var(--mint));
+  --spectrum-flare: linear-gradient(
+    90deg, transparent 17%,
+    color-mix(in srgb, var(--coral) 56%, transparent) 28%,
+    color-mix(in srgb, var(--gold) 78%, transparent) 46%,
+    color-mix(in srgb, var(--orchid) 64%, transparent) 62%,
+    color-mix(in srgb, var(--mint) 38%, transparent) 76%,
+    transparent 86%
+  );
+}
+
+:root[data-theme='doomsday'] {
+  --spectrum: linear-gradient(112deg, var(--orchid), var(--coral) 42%, var(--gold) 72%, var(--mint));
+}
+
+:root[data-theme='infinity-war'] {
+  --spectrum: linear-gradient(105deg, var(--coral), var(--gold) 55%, var(--mint));
+}
+
+:root[data-theme='endgame'] {
+  --spectrum: linear-gradient(120deg, var(--orchid), var(--coral) 42%, var(--gold) 68%, var(--mint));
+}
+
+@property --contact-frame-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 25deg;
 }
 
 *, *::before, *::after {
@@ -44,12 +76,12 @@ button, input, textarea, select {
 }
 
 ::selection {
-  background: var(--mint);
+  background: var(--coral);
   color: var(--background);
 }
 
 :focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--gold);
   outline-offset: 4px;
 }
 
@@ -60,7 +92,7 @@ button, input, textarea, select {
   z-index: 1500;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--mint);
+  background: var(--gold);
   color: var(--background);
   transform: translateY(calc(-100% - 16px));
 }

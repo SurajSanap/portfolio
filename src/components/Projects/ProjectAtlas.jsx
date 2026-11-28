@@ -33,9 +33,9 @@ function sharesFocus(first, second) {
 }
 
 function ProjectAtlas({ projects, onOpen }) {
-  const [selectedId, setSelectedId] = useState(null);
+  const [selection, setSelection] = useState({ id: null, pulse: 0 });
   const nodes = locateProjects(projects);
-  const selected = nodes.find(({ project }) => project.id === selectedId) ?? nodes[0];
+  const selected = nodes.find(({ project }) => project.id === selection.id) ?? nodes[0];
   if (!selected) return <p>No projects match this filter.</p>;
 
   const { project: activeProject } = selected;
@@ -49,7 +49,13 @@ function ProjectAtlas({ projects, onOpen }) {
           <p>Select a project to trace its connections.</p>
         </div>
 
-        <div className="project-atlas__chart" role="group" aria-label="Projects on the atlas">
+        <div
+          className="project-atlas__chart"
+          role="group"
+          aria-label="Projects on the atlas"
+          style={{ '--active-x': `${selected.x}%`, '--active-y': `${selected.y / chartHeight * 100}%` }}
+        >
+          <div className="project-atlas__highlight" aria-hidden="true" />
           <div className="project-atlas__wires" aria-hidden="true">
             {nodes.map((node, index) => (
               <span
@@ -64,7 +70,7 @@ function ProjectAtlas({ projects, onOpen }) {
             <div className="project-atlas__hub" />
             {relatedNodes.map((node, index) => (
               <span
-                key={`${activeProject.id}-${node.project.id}`}
+                key={`${activeProject.id}-${node.project.id}-${selection.pulse}`}
                 className="project-atlas__wire project-atlas__wire--active"
                 style={{
                   ...connectionStyle(selected, node),
@@ -73,6 +79,12 @@ function ProjectAtlas({ projects, onOpen }) {
               />
             ))}
           </div>
+
+          <div
+            key={`${activeProject.id}-${selection.pulse}`}
+            className="project-atlas__ripple"
+            aria-hidden="true"
+          />
 
           {nodes.map(({ project, x, y }) => (
             <button
@@ -83,7 +95,7 @@ function ProjectAtlas({ projects, onOpen }) {
               aria-pressed={project.id === activeProject.id}
               data-related={relatedNodes.some((node) => node.project.id === project.id) || undefined}
               style={{ left: `${x}%`, top: `${y / chartHeight * 100}%` }}
-              onClick={() => setSelectedId(project.id)}
+              onClick={() => setSelection(({ pulse }) => ({ id: project.id, pulse: pulse + 1 }))}
             >
               <span className="project-atlas__node-marker" aria-hidden="true" />
               <span>{project.title}</span>
@@ -93,8 +105,8 @@ function ProjectAtlas({ projects, onOpen }) {
       </div>
 
       <div className="project-atlas__preview" id="project-atlas-preview">
-        <div className="project-atlas__artwork">
-          <img key={activeProject.id} src={activeProject.image} alt="" loading="lazy" decoding="async" />
+        <div key={activeProject.id} className="project-atlas__artwork">
+          <img src={activeProject.image} alt="" loading="lazy" decoding="async" />
         </div>
         <div className="project-atlas__description">
           <div aria-live="polite">

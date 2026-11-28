@@ -35,7 +35,7 @@
 }
 
 .quick-search__close:hover {
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .quick-search__input {
@@ -48,11 +48,11 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--background);
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .quick-search__input:focus-within {
-  border-color: var(--mint);
+  border-color: var(--gold);
 }
 
 .quick-search__input svg {
@@ -98,12 +98,12 @@
 
 .quick-search__results button:hover, .quick-search__results button:focus-visible {
   outline: none;
-  border-color: #70f6cf54;
-  background: #70f6cf0d;
+  border-color: color-mix(in srgb, var(--gold) 33%, transparent);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
 }
 
 .quick-search__results svg {
-  color: var(--mint);
+  color: var(--gold);
 }
 
 .quick-search__kind, .quick-search__hint, .quick-search__empty {

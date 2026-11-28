@@ -38,6 +38,43 @@ test('the system reduced-motion preference leaves the hero canvas disabled', () 
   }
 });
 
+test('the cinematic themes recolor the page, preserve form input, and remember the selection', () => {
+  localStorage.setItem('portfolio-motion', 'off');
+
+  try {
+    const { unmount } = render(<App />);
+    const root = document.documentElement;
+    const message = screen.getByRole('textbox', { name: 'Message' });
+    fireEvent.change(message, { target: { value: 'A draft message' } });
+    const picker = screen.getByRole('button', { name: 'Cinematic themes' });
+    expect(root.dataset.theme).toBe('default');
+
+    for (const [name, id, color] of [
+      ['Doomsday', 'doomsday', '#0b1411'],
+      ['Infinity War', 'infinity-war', '#19110c'],
+      ['Endgame', 'endgame', '#110b1a'],
+    ]) {
+      fireEvent.click(picker);
+      fireEvent.click(screen.getByRole('menuitemradio', { name }));
+      expect(root.dataset.theme).toBe(id);
+      expect(root.style.getPropertyValue('--background')).toBe(color);
+      expect(message).toHaveValue('A draft message');
+    }
+
+    unmount();
+    render(<App />);
+    expect(root.dataset.theme).toBe('endgame');
+    fireEvent.click(screen.getByRole('button', { name: 'Cinematic themes' }));
+    expect(screen.getByRole('menuitemradio', { name: 'Endgame' })).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'Default' }));
+    expect(root.dataset.theme).toBe('default');
+    expect(root.style.getPropertyValue('--hero-name')).toBe('#f5e7de');
+  } finally {
+    localStorage.removeItem('portfolio-theme');
+    localStorage.removeItem('portfolio-motion');
+  }
+});
+
 test('quick search opens a matching project and supports browsing the full catalog', async () => {
   render(<App />);
   fireEvent.keyDown(window, { key: 'k', ctrlKey: true });

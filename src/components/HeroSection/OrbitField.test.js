@@ -4,7 +4,7 @@ import { ThemeProvider } from 'styled-components';
 import { darkTheme } from '../../utils/Themes';
 import HeroSection from './index';
 
-test('the portrait pulse plays only on screen and the renderer stops when motion is paused', () => {
+test('the portrait pulse follows the active theme and plays only while visible with motion enabled', () => {
   let observeVisibility;
   let nextFrame;
   const disconnect = jest.fn();
@@ -16,6 +16,7 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
   });
   window.ResizeObserver = jest.fn(() => ({ observe: jest.fn(), disconnect }));
 
+  const addColorStop = jest.fn();
   const context = {
     setTransform: jest.fn(),
     clearRect: jest.fn(),
@@ -23,6 +24,10 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
     arc: jest.fn(),
     fill: jest.fn(),
     ellipse: jest.fn(),
+    createLinearGradient: jest.fn(() => ({ addColorStop })),
+    moveTo: jest.fn(),
+    lineTo: jest.fn(),
+    closePath: jest.fn(),
     stroke: jest.fn(),
   };
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
@@ -34,10 +39,10 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
   });
   const cancelFrame = jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
 
-  function portrait(motionEnabled) {
+  function portrait(motionEnabled, themeMode, palette) {
     return (
       <ThemeProvider theme={darkTheme}>
-        <HeroSection motionEnabled={motionEnabled} />
+        <HeroSection motionEnabled={motionEnabled} themeMode={themeMode} palette={palette} />
       </ThemeProvider>
     );
   }
@@ -46,17 +51,29 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
     const { rerender } = render(portrait(true));
     const pulse = screen.getByRole('button', { name: 'Send pulse' });
     expect(requestFrame).not.toHaveBeenCalled();
+    expect(context.createLinearGradient).not.toHaveBeenCalled();
 
     observeVisibility([{ isIntersecting: true }]);
     fireEvent.click(pulse);
     nextFrame(100);
     nextFrame(148);
     expect(Number(pulse.parentElement.style.getPropertyValue('--pulse-glow'))).toBeGreaterThan(0);
+    expect(context.createLinearGradient).toHaveBeenCalled();
 
     observeVisibility([{ isIntersecting: false }]);
     expect(cancelFrame).toHaveBeenCalledWith(1);
+
+    addColorStop.mockClear();
+    rerender(portrait(true, 'endgame', ['#a76df3', '#dba7ff', '#8f64d8', '#f1c5f9']));
+    expect(screen.getByRole('region', { name: 'Suraj Sanap' })).toHaveAttribute('data-hero-theme', 'endgame');
+    observeVisibility([{ isIntersecting: true }]);
+    fireEvent.click(pulse);
+    nextFrame(200);
+    nextFrame(248);
+    expect(addColorStop).toHaveBeenCalledWith(0.44, expect.stringMatching(/^rgba\(219, 167, 255,/));
+
     rerender(portrait(false));
-    expect(disconnect).toHaveBeenCalledTimes(2);
+    expect(disconnect).toHaveBeenCalledTimes(4);
     expect(screen.queryByRole('button', { name: 'Send pulse' })).not.toBeInTheDocument();
     expect(screen.getByAltText('Portrait of Suraj Sanap')).toBeInTheDocument();
   } finally {
