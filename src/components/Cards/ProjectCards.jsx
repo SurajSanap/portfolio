@@ -15,7 +15,7 @@ const Button = styled.button`
     cursor: pointer;
     transition: all 0.8s ease-in-out;
 `
-const Card = styled.div`
+const Card = styled.button`
     width: 330px;
     height: 490px;
     background-color: ${({ theme }) => theme.card};
@@ -24,6 +24,10 @@ const Card = styled.div`
     box-shadow: 0 0 12px 4px rgba(0,0,0,0.4);
     overflow: hidden;
     padding: 26px 20px;
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: left;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -124,11 +128,15 @@ const Avatar = styled.img`
 
 const ProjectCards = ({project,setOpenModal}) => {
     return (
-        <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image}/>
+        <Card
+            type="button"
+            aria-label={`View ${project.title} project details`}
+            onClick={() => setOpenModal({state: true, project})}
+        >
+            <Image src={project.image} alt={`${project.title} project`} />
             <Tags>
                 {project.tags?.map((tag, index) => (
-                <Tag>{tag}</Tag>
+                <Tag key={`${project.id}-${tag}-${index}`}>{tag}</Tag>
                 ))}
             </Tags>
             <Details>
@@ -138,7 +146,7 @@ const ProjectCards = ({project,setOpenModal}) => {
             </Details>
             <Members>
                 {project.member?.map((member) => (
-                    <Avatar src={member.img}/>
+                    <Avatar key={member.name} src={member.img} alt={member.name} />
                 ))}
             </Members>
             {/* <Button>View Project</Button> */}

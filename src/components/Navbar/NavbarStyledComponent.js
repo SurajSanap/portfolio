@@ -1,6 +1,5 @@
 import { Link as LinkR } from 'react-router-dom';
 import styled from 'styled-components';
-import _default from '../../themes/default';
 
 export const Nav = styled.div`
     background-color: ${({theme}) => theme.card_light};
@@ -109,8 +108,11 @@ export const ButtonContainer = styled.div`
 `;
 
 
-export const MobileIcon = styled.div`
+export const MobileIcon = styled.button`
   display: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
   @media screen and (max-width: 768px) {
     display: block;
     position: absolute;

@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import _default from '../../themes/default';
 
 export const Container = styled.div`
     background: linear-gradient(343.07deg, rgba(132, 59, 206, 0.06) 5.71%, rgba(132, 59, 206, 0) 64.83%);
@@ -63,12 +62,16 @@ export const ToggleButtonGroup = styled.div`
     }
 `
 
-export const ToggleButton = styled.div`
+export const ToggleButton = styled.button`
     padding: 8px 18px;
     border-radius: 6px;
     cursor: pointer;
-    ${({ active, theme }) =>
-        active && `
+    color: inherit;
+    font: inherit;
+    border: 0;
+    background: transparent;
+    ${({ $active, theme }) =>
+        $active && `
     background: ${theme.primary + 20};
     `
     }
@@ -78,6 +81,10 @@ export const ToggleButton = styled.div`
     @media (max-width: 768px) {
         padding: 6px 8px;
         border-radius: 4px;
+    }
+    &:focus-visible {
+        outline: 2px solid ${({ theme }) => theme.text_primary};
+        outline-offset: 2px;
     }
 `
 export const Divider = styled.div`

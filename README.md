@@ -1,6 +1,18 @@
 
 
-### Here’s the full flow to commit and deploy:
+## Local development
+
+Install dependencies and start the development server:
+
+```bash
+npm install
+npm start
+```
+
+The app is served at `http://localhost:3000`. To run the regression tests, use
+`npm test -- --watchAll=false`; to create a production build, use `npm run build`.
+
+## Deploying changes
 
 #### 🔧 1. **Run the build step (if required before deploy)**
 
