@@ -10,7 +10,10 @@ import {
 
 const navSections = sections.slice(1);
 
-function Navbar({ onSearch, motionEnabled, onToggleMotion, themes, activeTheme, onThemeChange, themeBusy }) {
+function Navbar({
+  onSearch, motionEnabled, onToggleMotion, themes, activeTheme, onThemeChange, themeBusy,
+  soundMuted, onToggleSound,
+}) {
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef(null);
@@ -133,6 +136,9 @@ function Navbar({ onSearch, motionEnabled, onToggleMotion, themes, activeTheme, 
               onOpen={closeMenu}
               onThemeChange={onThemeChange}
               busy={themeBusy}
+              motionEnabled={motionEnabled}
+              soundMuted={soundMuted}
+              onToggleSound={onToggleSound}
             />
           )}
           <MenuToggle

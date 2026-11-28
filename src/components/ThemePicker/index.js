@@ -1,8 +1,10 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { FiAperture, FiCheck, FiChevronDown } from 'react-icons/fi';
+import { FiAperture, FiCheck, FiChevronDown, FiRotateCcw, FiVolume2, FiVolumeX } from 'react-icons/fi';
 import './ThemePicker.css';
 
-function ThemePicker({ themes, activeTheme, onOpen, onThemeChange, busy }) {
+function ThemePicker({
+  themes, activeTheme, onOpen, onThemeChange, busy, motionEnabled, soundMuted, onToggleSound,
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const picker = useRef(null);
@@ -26,7 +28,6 @@ function ThemePicker({ themes, activeTheme, onOpen, onThemeChange, busy }) {
   }, [open]);
 
   const showMenu = (index = 0) => {
-    if (busy) return;
     openingIndex.current = index;
     onOpen?.();
     setOpen(true);
@@ -82,7 +83,6 @@ function ThemePicker({ themes, activeTheme, onOpen, onThemeChange, busy }) {
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
-        aria-disabled={busy || undefined}
         onClick={() => {
           if (open) closeMenu();
           else showMenu();
@@ -90,7 +90,7 @@ function ThemePicker({ themes, activeTheme, onOpen, onThemeChange, busy }) {
         onKeyDown={(event) => {
           if (open || (event.key !== 'ArrowDown' && event.key !== 'ArrowUp')) return;
           event.preventDefault();
-          showMenu(event.key === 'ArrowUp' ? themes.length - 1 : 0);
+          showMenu(event.key === 'ArrowUp' ? themes.length + Number(Boolean(onToggleSound)) - 1 : 0);
         }}
       >
         <FiAperture aria-hidden="true" />
@@ -108,36 +108,59 @@ function ThemePicker({ themes, activeTheme, onOpen, onThemeChange, busy }) {
             aria-labelledby={`${menuId}-heading`}
             onKeyDown={handleMenuKeys}
           >
-            {themes.map(({ id, label, description, colors }) => (
-              <button
-                key={id}
-                className="theme-picker__option"
-                type="button"
-                role="menuitemradio"
-                tabIndex={-1}
-                aria-label={label}
-                aria-checked={id === activeTheme}
-                aria-describedby={`${menuId}-${id}`}
-                onClick={() => {
-                  closeMenu();
-                  if (!busy && id !== activeTheme) onThemeChange(id);
-                }}
-              >
-                <span
-                  className="theme-picker__swatch"
-                  aria-hidden="true"
-                  style={{
-                    backgroundColor: colors[0],
-                    backgroundImage: `linear-gradient(135deg, ${colors.join(', ')})`,
+            {themes.map(({ id, label, description, colors, replayable }) => {
+              const active = id === activeTheme;
+              const replay = active && replayable && motionEnabled;
+              return (
+                <button
+                  key={id}
+                  className="theme-picker__option"
+                  type="button"
+                  role="menuitemradio"
+                  tabIndex={-1}
+                  aria-label={label}
+                  aria-checked={active}
+                  aria-disabled={busy || undefined}
+                  aria-describedby={`${menuId}-${id}`}
+                  onClick={() => {
+                    if (busy || (active && !replay)) return;
+                    closeMenu();
+                    onThemeChange(id);
                   }}
-                />
-                <span className="theme-picker__copy">
-                  <span className="theme-picker__label">{label}</span>
-                  <span className="theme-picker__description" id={`${menuId}-${id}`}>{description}</span>
-                </span>
-                {id === activeTheme && <FiCheck className="theme-picker__check" aria-hidden="true" />}
+                >
+                  <span
+                    className="theme-picker__swatch"
+                    aria-hidden="true"
+                    style={{
+                      backgroundColor: colors[0],
+                      backgroundImage: `linear-gradient(135deg, ${colors.join(', ')})`,
+                    }}
+                  />
+                  <span className="theme-picker__copy">
+                    <span className="theme-picker__label">{label}</span>
+                    <span className="theme-picker__description" id={`${menuId}-${id}`}>
+                      {replay ? 'Replay the scene' : description}
+                    </span>
+                  </span>
+                  {replay && <FiRotateCcw className="theme-picker__check" aria-hidden="true" />}
+                  {active && !replay && <FiCheck className="theme-picker__check" aria-hidden="true" />}
+                </button>
+              );
+            })}
+            {onToggleSound && (
+              <button
+                className="theme-picker__option theme-picker__sound"
+                type="button"
+                role="menuitemcheckbox"
+                tabIndex={-1}
+                aria-checked={soundMuted}
+                onClick={onToggleSound}
+              >
+                {soundMuted ? <FiVolumeX aria-hidden="true" /> : <FiVolume2 aria-hidden="true" />}
+                <span>Mute effects</span>
+                {soundMuted && <FiCheck className="theme-picker__check" aria-hidden="true" />}
               </button>
-            ))}
+            )}
           </div>
         </div>
       )}

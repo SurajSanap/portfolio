@@ -18,6 +18,7 @@ import { playThemeTransition } from './components/ThemeTransition';
 
 const motionPreferenceKey = 'portfolio-motion';
 const themePreferenceKey = 'portfolio-theme';
+const soundPreferenceKey = 'portfolio-sound';
 
 function readMotionPreference() {
   try {
@@ -36,13 +37,23 @@ function readThemePreference() {
   }
 }
 
+function readSoundPreference() {
+  try {
+    return window.localStorage.getItem(soundPreferenceKey) === 'off';
+  } catch {
+    return false;
+  }
+}
+
 function App() {
   const [openModal, setOpenModal] = useState({ state: false, project: null });
   const [searchOpen, setSearchOpen] = useState(false);
   const [motionAllowed, setMotionAllowed] = useState(readMotionPreference);
   const [theme, setTheme] = useState(readThemePreference);
   const [themeBusy, setThemeBusy] = useState(false);
-  const changingTheme = useRef(false);
+  const [soundMuted, setSoundMuted] = useState(readSoundPreference);
+  const activeEffect = useRef(null);
+  const activeScore = useRef(null);
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const motionEnabled = motionAllowed && !reduceMotion;
 
@@ -67,6 +78,12 @@ function App() {
     return () => { delete root.dataset.motion; };
   }, [motionEnabled]);
 
+  useEffect(() => {
+    if (!motionEnabled) activeEffect.current?.controller.abort();
+  }, [motionEnabled]);
+
+  useEffect(() => () => activeEffect.current?.controller.abort(), []);
+
   const toggleMotion = () => {
     const next = !motionAllowed;
     setMotionAllowed(next);
@@ -77,9 +94,24 @@ function App() {
     }
   };
 
+  const toggleSound = () => {
+    const next = !soundMuted;
+    activeScore.current?.setMuted(next);
+    setSoundMuted(next);
+    try {
+      window.localStorage.setItem(soundPreferenceKey, next ? 'off' : 'on');
+    } catch {
+      // The current preference still works when storage is disabled.
+    }
+  };
+
   const changeTheme = async (id) => {
     const next = portfolioThemes.find((option) => option.id === id);
-    if (!next || next === theme || changingTheme.current) return;
+    if (!next || activeEffect.current?.visualPending || (next === theme && (!next.replayable || !motionEnabled))) return;
+
+    activeEffect.current?.controller.abort();
+    activeEffect.current = null;
+    activeScore.current = null;
 
     const apply = () => {
       setTheme(next);
@@ -95,19 +127,33 @@ function App() {
       return;
     }
 
-    changingTheme.current = true;
+    const effect = { controller: new AbortController(), visualPending: true };
+    activeEffect.current = effect;
     setThemeBusy(true);
     try {
       await playThemeTransition({
         mode: next.id,
         colors: next.colors,
         apply: () => flushSync(apply),
+        muted: soundMuted,
+        signal: effect.controller.signal,
+        onScore: (score) => {
+          if (activeEffect.current === effect) activeScore.current = score;
+        },
+        onVisualComplete: () => {
+          if (activeEffect.current !== effect) return;
+          effect.visualPending = false;
+          setThemeBusy(false);
+        },
       });
     } catch {
-      apply();
+      if (activeEffect.current === effect) apply();
     } finally {
-      changingTheme.current = false;
-      setThemeBusy(false);
+      if (activeEffect.current === effect) {
+        activeEffect.current = null;
+        activeScore.current = null;
+        setThemeBusy(false);
+      }
     }
   };
 
@@ -116,7 +162,7 @@ function App() {
       if (
         event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey ||
         !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k' ||
-        openModal.state
+        openModal.state || activeEffect.current?.visualPending
       ) return;
 
       event.preventDefault();
@@ -138,6 +184,8 @@ function App() {
         activeTheme={theme.id}
         onThemeChange={changeTheme}
         themeBusy={themeBusy}
+        soundMuted={soundMuted}
+        onToggleSound={toggleSound}
       />
       <main id="main-content" tabIndex={-1}>
         <HeroSection motionEnabled={motionEnabled} themeMode={theme.id} palette={theme.colors} />
