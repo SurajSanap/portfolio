@@ -1,14 +1,22 @@
 {
   "files": {
-    "main.css": "/portfolio/static/css/main.bf538fe7.css",
-    "main.js": "/portfolio/static/js/main.b086539a.js",
+    "main.css": "/portfolio/static/css/main.28a78d52.css",
+    "main.js": "/portfolio/static/js/main.162bd143.js",
     "static/media/HeroImage.jpg": "/portfolio/static/media/HeroImage.d3684c16f3e5a191e84e.jpg",
+    "static/media/Avengers Assemble Sound effect.mp3": "/portfolio/static/media/Avengers Assemble Sound effect.537b27ee5e886ababf3c.mp3",
+    "static/media/I AM DOOM.mp3": "/portfolio/static/media/I AM DOOM.0d92e0edb4f3c6514f76.mp3",
+    "static/media/CultiVision.png": "/portfolio/static/media/CultiVision.56fbcfaa6519d6d981ad.png",
+    "static/media/collegeai.png": "/portfolio/static/media/collegeai.8a405b6c6b81c8ba30b1.png",
+    "static/media/YumeLearn.png": "/portfolio/static/media/YumeLearn.5794207a2415cd3d40cf.png",
+    "static/media/IndShield.png": "/portfolio/static/media/IndShield.4dbc60e42287ba1e3921.png",
+    "static/media/Shadow.png": "/portfolio/static/media/Shadow.7bec3c4e30f7577ef2c9.png",
+    "static/media/avengers_dust_sound.mp3": "/portfolio/static/media/avengers_dust_sound.ac47442873b681cdc70e.mp3",
     "index.html": "/portfolio/index.html",
-    "main.bf538fe7.css.map": "/portfolio/static/css/main.bf538fe7.css.map",
-    "main.b086539a.js.map": "/portfolio/static/js/main.b086539a.js.map"
+    "main.28a78d52.css.map": "/portfolio/static/css/main.28a78d52.css.map",
+    "main.162bd143.js.map": "/portfolio/static/js/main.162bd143.js.map"
   },
   "entrypoints": [
-    "static/css/main.bf538fe7.css",
-    "static/js/main.b086539a.js"
+    "static/css/main.28a78d52.css",
+    "static/js/main.162bd143.js"
   ]
 }
