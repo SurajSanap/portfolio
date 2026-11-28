@@ -11,16 +11,27 @@ const rise = keyframes`
   }
 `;
 
+const refract = keyframes`
+  from { background-size: 160% 100%; background-position: right center; }
+  to { background-size: 100% 100%; background-position: left center; }
+`;
+
 export const HeroContainer = styled.section`
   position: relative;
   isolation: isolate;
-  border-bottom: 1px solid rgba(162, 169, 255, 0.13);
+  border-bottom: 1px solid #f2a0ec25;
   padding: clamp(68px, 8.5vw, 120px) var(--page-gutter, 24px);
-  background: radial-gradient(ellipse at 83% 43%, rgba(103, 119, 229, 0.13), transparent 52%);
+  background:
+    radial-gradient(ellipse at 79% 9%, #ff947e25, transparent 41%),
+    radial-gradient(ellipse at 92% 78%, #f2a0ec21, transparent 47%),
+    radial-gradient(ellipse at 52% 108%, #91e4c112, transparent 46%);
 
   @media (max-width: 760px) {
     padding-block: 56px 64px;
-    background: radial-gradient(ellipse at 68% 74%, rgba(103, 119, 229, 0.13), transparent 62%);
+    background:
+      radial-gradient(ellipse at 85% 6%, #ff947e1c, transparent 48%),
+      radial-gradient(ellipse at 66% 70%, #f2a0ec20, transparent 52%),
+      radial-gradient(ellipse at 5% 108%, #91e4c118, transparent 44%);
   }
 `;
 
@@ -54,7 +65,7 @@ export const JobTitle = styled.p`
   align-items: center;
   gap: 12px;
   margin: 0 0 22px;
-  color: ${({ theme }) => theme.primary};
+  color: var(--gold);
   font-family: var(--font-display, 'Space Grotesk', sans-serif);
   font-size: 0.875rem;
   font-weight: 600;
@@ -64,11 +75,11 @@ export const JobTitle = styled.p`
 
   &::before {
     content: '';
-    width: 22px;
+    width: 28px;
     height: 1px;
     flex: none;
-    background: currentColor;
-    box-shadow: 0 0 12px currentColor;
+    background: var(--spectrum);
+    box-shadow: 0 0 12px #ffd28c4d;
   }
 `;
 
@@ -82,9 +93,25 @@ export const Title = styled.h1`
   letter-spacing: -0.075em;
 
   @supports (background-clip: text) {
+    width: fit-content;
     color: transparent;
-    background: linear-gradient(107deg, #f8fbff 28%, #e1edff 70%, #93e3d8 110%);
+    background: linear-gradient(
+      105deg, #fff0e2 1%, var(--gold) 19%, var(--coral) 38%,
+      var(--orchid) 56%, var(--mint) 78%, #fffaf2 95%
+    );
     background-clip: text;
+    background-size: 100% 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-hero-motion='on'] & {
+        animation: ${refract} 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+  }
+
+  @media (forced-colors: active) {
+    color: CanvasText;
+    background: none;
   }
 
   @media (max-width: 760px) {
@@ -115,10 +142,12 @@ export const HeroAction = styled.a`
   gap: 8px;
   min-height: 48px;
   padding: 10px 17px;
-  border: 1px solid ${({ $primary, theme }) => $primary ? theme.primary : 'rgba(162, 169, 255, 0.28)'};
+  border: 1px solid ${({ $primary }) => $primary ? 'transparent' : '#f2a0ec45'};
   border-radius: 9px;
-  background: ${({ $primary, theme }) => $primary ? theme.primary : 'rgba(162, 169, 255, 0.045)'};
-  color: ${({ $primary, theme }) => $primary ? '#071a16' : theme.text_primary};
+  background: ${({ $primary }) => $primary
+    ? 'linear-gradient(105deg, var(--gold), var(--coral) 68%, var(--orchid))'
+    : '#f2a0ec0b'};
+  color: ${({ $primary, theme }) => $primary ? '#211018' : theme.text_primary};
   font-size: 0.875rem;
   font-weight: 750;
   line-height: 1.4;
@@ -132,13 +161,13 @@ export const HeroAction = styled.a`
   }
 
   &:hover {
-    border-color: ${({ theme }) => theme.primary};
-    background: ${({ $primary }) => $primary ? '#a5ffe5' : 'rgba(112, 246, 207, 0.085)'};
-    box-shadow: 0 6px 22px rgba(112, 246, 207, 0.12);
+    border-color: var(--gold);
+    background: ${({ $primary }) => $primary ? '#ffe1bc' : '#ff947e14'};
+    box-shadow: 0 6px 22px #ff947e30;
   }
 
   &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
+    outline: 2px solid var(--gold);
     outline-offset: 4px;
   }
 `;
@@ -146,6 +175,10 @@ export const HeroAction = styled.a`
 export const PortraitStage = styled.div`
   width: 100%;
   max-width: 450px;
+  padding: 1px;
+  border-radius: 23px;
+  background: linear-gradient(135deg, #ffd28c8c, #ff947e22 32%, #f2a0ec70 66%, #91e4c1a8);
+  box-shadow: 0 30px 76px #10081073, 0 0 38px #f2a0ec1c;
   justify-self: end;
 
   @media (prefers-reduced-motion: no-preference) {
@@ -165,13 +198,14 @@ export const Portrait = styled.div`
   isolation: isolate;
   overflow: hidden;
   aspect-ratio: 1.04;
-  border: 1px solid rgba(168, 193, 255, 0.22);
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at var(--light-x, 55%) var(--light-y, 38%), rgba(111, 134, 239, 0.28), transparent 65%),
-    radial-gradient(ellipse at 8% 70%, rgba(57, 192, 173, 0.13), transparent 57%),
-    linear-gradient(145deg, #141e32, #101b2b 64%, #0a101d);
-  box-shadow: 0 32px 85px rgba(1, 5, 15, 0.38), inset 0 0 42px rgba(122, 150, 255, 0.05);
+    radial-gradient(ellipse at var(--light-x, 57%) var(--light-y, 26%), #faac7446, transparent 61%),
+    radial-gradient(ellipse at 22% 23%, #ff6e7e39, transparent 62%),
+    radial-gradient(ellipse at 90% 49%, #e274ca39, transparent 58%),
+    radial-gradient(ellipse at 96% 87%, #91e4c12a, transparent 60%),
+    linear-gradient(145deg, #241623, #231922 64%, #152520);
+  box-shadow: inset 0 0 42px #ff947e0a;
 
   &::before {
     content: '';
@@ -179,8 +213,12 @@ export const Portrait = styled.div`
     inset: 0;
     z-index: 2;
     pointer-events: none;
-    background: radial-gradient(ellipse at 50% 48%, transparent 31%, #70f6cf80);
-    box-shadow: inset 0 0 25px #a2a9ff99;
+    background:
+      radial-gradient(ellipse at 4% 6%, #ffd28caa, transparent 45%),
+      radial-gradient(ellipse at 100% 0%, #ff947e88, transparent 45%),
+      radial-gradient(ellipse at 6% 100%, #f2a0ecaa, transparent 48%),
+      radial-gradient(ellipse at 100% 100%, #91e4c188, transparent 48%);
+    box-shadow: inset 0 0 28px #f2a0ec8c;
     opacity: var(--pulse-glow, 0);
   }
 
@@ -191,10 +229,10 @@ export const Portrait = styled.div`
     content: '';
     pointer-events: none;
     background:
-      linear-gradient(#9cc4dc, #9cc4dc) top left / 17px 1px,
-      linear-gradient(#9cc4dc, #9cc4dc) top left / 1px 17px,
-      linear-gradient(#9cc4dc, #9cc4dc) bottom right / 17px 1px,
-      linear-gradient(#9cc4dc, #9cc4dc) bottom right / 1px 17px;
+      linear-gradient(var(--gold), var(--gold)) top left / 17px 1px,
+      linear-gradient(var(--gold), var(--gold)) top left / 1px 17px,
+      linear-gradient(var(--mint), var(--mint)) bottom right / 17px 1px,
+      linear-gradient(var(--mint), var(--mint)) bottom right / 1px 17px;
     background-repeat: no-repeat;
     opacity: 0.75;
   }
@@ -204,8 +242,8 @@ export const PortraitGrid = styled.div`
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(166, 198, 226, 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(166, 198, 226, 0.11) 1px, transparent 1px);
+    linear-gradient(#f5b8d31b 1px, transparent 1px),
+    linear-gradient(90deg, #f5b8d31b 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: center;
   mask-image: linear-gradient(#000, transparent 95%);
@@ -214,14 +252,15 @@ export const PortraitGrid = styled.div`
 export const PortraitOrbit = styled.div`
   position: absolute;
   inset: 7% 12.5% 21%;
-  border: 1px solid rgba(167, 206, 248, 0.28);
+  border: 1px solid transparent;
+  border-color: #ffd28c62 #ff947e45 #f2a0ec5c #91e4c145;
   border-radius: 50%;
   transform: rotate(-18deg);
 
   &::before {
     position: absolute;
     inset: -9%;
-    border: 1px dashed rgba(167, 206, 248, 0.17);
+    border: 1px dashed #f3bdd531;
     border-radius: inherit;
     content: '';
   }
@@ -233,8 +272,8 @@ export const PortraitOrbit = styled.div`
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #91f9dc;
-    box-shadow: 0 0 17px 2px rgba(112, 246, 207, 0.56);
+    background: var(--gold);
+    box-shadow: 0 0 17px 2px #ffd28c89;
     content: '';
   }
 `;
@@ -258,11 +297,11 @@ export const PulseButton = styled.button`
   gap: 9px;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #70f6cf66;
+  border: 1px solid #ffd28c80;
   border-radius: 8px;
-  color: #d4fff2;
-  background: #0c1926ed;
-  box-shadow: 0 4px 22px #04081366;
+  color: #fff0e0;
+  background: #231520ef;
+  box-shadow: 0 4px 22px #10081065;
   font-family: var(--font-display);
   font-size: 0.875rem;
   font-weight: 600;
@@ -272,13 +311,13 @@ export const PulseButton = styled.button`
   svg {
     width: 1rem;
     height: 1rem;
-    color: ${({ theme }) => theme.primary};
+    color: var(--gold);
   }
 
   &:hover {
-    color: #f0fff9;
-    background: #142c34;
-    border-color: ${({ theme }) => theme.primary};
+    color: #fff8ec;
+    background: #402537;
+    border-color: var(--gold);
   }
 `;
 
@@ -291,6 +330,6 @@ export const PortraitImage = styled.img`
   width: 105%;
   height: auto;
   transform: translateX(-50%);
-  filter: saturate(0.77) contrast(1.04);
+  filter: saturate(0.9) contrast(1.04);
   mask-image: linear-gradient(#000 71%, transparent 96%);
 `;

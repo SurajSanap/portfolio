@@ -14,7 +14,7 @@ const Card = styled.article`
 
 const DateRange = styled.p`
   align-self: start;
-  color: ${({ theme }) => theme.primary};
+  color: var(--role-accent, ${({ theme }) => theme.primary});
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.6;
@@ -56,9 +56,9 @@ const Skills = styled.ul`
 
   li {
     padding: 0.3rem 0.65rem;
-    border: 1px solid rgba(162, 169, 255, 0.24);
+    border: 1px solid #f2a0ec36;
     border-radius: 0.35rem;
-    background: rgba(162, 169, 255, 0.07);
+    background: #f2a0ec10;
     color: ${({ theme }) => theme.text_primary};
     font-size: 0.8125rem;
     line-height: 1.4;

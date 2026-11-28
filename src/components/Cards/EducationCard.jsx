@@ -6,7 +6,7 @@ const Card = styled.article`
   align-items: start;
   gap: 0.7rem 1.5rem;
   padding: clamp(1rem, 3vw, 1.55rem);
-  border: 1px solid rgba(170, 185, 221, 0.15);
+  border: 1px solid var(--line);
   border-radius: 0.8rem;
   background: ${({ theme }) => theme.card};
 
@@ -56,7 +56,7 @@ const DateRange = styled.p`
 `;
 
 const Grade = styled.p`
-  color: #a2a9ff;
+  color: var(--orchid);
   font-weight: 700;
 `;
 

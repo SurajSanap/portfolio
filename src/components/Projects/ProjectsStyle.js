@@ -2,7 +2,10 @@ import styled from 'styled-components';
 import { Section, SectionInner, SectionSummary, SectionTitle } from '../SectionLayout';
 
 export const Container = styled(Section)`
-  background: radial-gradient(ellipse at 83% 15%, rgba(132, 140, 245, 0.11), transparent 43%);
+  background:
+    radial-gradient(ellipse at 92% 15%, #aa487626, transparent 48%),
+    radial-gradient(ellipse at 2% 30%, #d9815530, transparent 44%),
+    radial-gradient(ellipse at 60% 95%, #4c876819, transparent 50%);
 `;
 
 export const Wrapper = SectionInner;
@@ -26,7 +29,7 @@ export const Title = styled(SectionTitle)`
   line-height: 0.94;
 
   span {
-    color: ${({ theme }) => theme.primary};
+    color: var(--coral);
   }
 `;
 
@@ -44,7 +47,7 @@ export const Toolbar = styled.div`
   gap: 0.75rem 1.25rem;
   margin-bottom: 1.2rem;
   padding-top: 1rem;
-  border-top: 1px solid rgba(166, 187, 222, 0.17);
+  border-top: 1px solid var(--line);
 `;
 
 export const ToggleButtonGroup = styled.div`
@@ -56,10 +59,10 @@ export const ToggleButtonGroup = styled.div`
 export const ToggleButton = styled.button`
   min-height: 2.65rem;
   padding: 0.55rem 0.9rem;
-  border: 1px solid ${({ $active, theme }) => ($active ? theme.primary : 'rgba(166, 187, 222, 0.18)')};
+  border: 1px solid ${({ $active }) => ($active ? 'var(--gold)' : 'var(--line)')};
   border-radius: 100px;
-  background: ${({ $active }) => ($active ? 'rgba(112, 246, 207, 0.1)' : 'transparent')};
-  color: ${({ $active, theme }) => ($active ? theme.primary : theme.text_secondary)};
+  background: ${({ $active }) => ($active ? 'linear-gradient(112deg, #ff947e20, #ffd28c16, #f2a0ec24)' : 'transparent')};
+  color: ${({ $active, theme }) => ($active ? 'var(--gold)' : theme.text_secondary)};
   font: inherit;
   font-size: 0.875rem;
   font-weight: 650;

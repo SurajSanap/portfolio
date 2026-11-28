@@ -4,7 +4,7 @@ import { OrbitCanvas, PulseButton } from './HeroStyle';
 import { drawOrbit } from './drawOrbit';
 
 const pixelRatioLimit = 1.75;
-const pulseDuration = 1.4;
+const pulseDuration = 1.65;
 
 function OrbitField() {
   const canvasRef = useRef(null);
@@ -51,7 +51,7 @@ function OrbitField() {
       lastFrame = now;
       seconds += elapsed;
       const charge = Math.max(0, 1 - (seconds - pulseStarted) / pulseDuration);
-      orbitTime += elapsed * (1 + charge * 2.8);
+      orbitTime += elapsed * (1 + Math.sin(Math.PI * charge) * charge * 3.2);
       const damping = 1 - Math.exp(-elapsed * 7);
       pointer.x += (target.x - pointer.x) * damping;
       pointer.y += (target.y - pointer.y) * damping;
@@ -98,6 +98,7 @@ function OrbitField() {
     };
 
     sendPulse.current = () => {
+      if (seconds - pulseStarted < pulseDuration) return;
       pulseStarted = seconds;
       syncPlayback();
     };

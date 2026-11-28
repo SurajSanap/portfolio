@@ -3,12 +3,24 @@ import GitHub from '@mui/icons-material/GitHub';
 import LinkedIn from '@mui/icons-material/LinkedIn';
 import { Dialog, DialogContent, useMediaQuery } from '@mui/material';
 import React, { useLayoutEffect, useRef } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { projects } from '../../data/constants';
+
+const revealArtwork = keyframes`
+  from { opacity: 0.55; transform: scale(1.028); }
+  to { opacity: 1; transform: scale(1); }
+`;
+
+const passLight = keyframes`
+  0% { opacity: 0; transform: translateX(-145%) skewX(-18deg); }
+  25% { opacity: 0.45; }
+  70% { opacity: 0.31; }
+  100% { opacity: 0; transform: translateX(300%) skewX(-18deg); }
+`;
 
 const ProjectDialog = styled(Dialog)`
   && .MuiBackdrop-root {
-    background: rgba(4, 7, 13, 0.74);
+    background: #10090fbd;
     backdrop-filter: blur(8px);
   }
 
@@ -17,9 +29,13 @@ const ProjectDialog = styled(Dialog)`
     max-width: none;
     max-height: calc(100% - 1.5rem);
     margin: 0.75rem;
-    border: 1px solid rgba(162, 169, 255, 0.28);
+    border: 1px solid transparent;
     border-radius: clamp(1rem, 3vw, 1.5rem);
-    background: ${({ theme }) => theme.card};
+    background:
+      radial-gradient(ellipse at 20% 5%, #ff947e1b, transparent 55%) padding-box,
+      radial-gradient(ellipse at 96% 24%, #f2a0ec17, transparent 60%) padding-box,
+      linear-gradient(var(--surface), var(--surface)) padding-box,
+      linear-gradient(116deg, #ff947eab, #ffd28c70, #f2a0ec72, #91e4c16b) border-box;
     color: ${({ theme }) => theme.text_primary};
     box-shadow: 0 1.5rem 7rem rgba(0, 0, 0, 0.55);
   }
@@ -32,7 +48,7 @@ const Controls = styled.div`
   flex: none;
   gap: 0.35rem 0.75rem;
   padding: 0.65rem clamp(0.65rem, 3vw, 1.75rem);
-  border-bottom: 1px solid rgba(166, 187, 222, 0.14);
+  border-bottom: 1px solid var(--line);
 `;
 
 const Position = styled.span`
@@ -63,8 +79,8 @@ const Control = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(166, 187, 222, 0.22);
-    background: rgba(166, 187, 222, 0.08);
+    border-color: #f2a0ec4a;
+    background: #f2a0ec15;
   }
 
   &:focus-visible {
@@ -88,7 +104,7 @@ const Intro = styled.header`
 
 const Category = styled.p`
   margin: 0;
-  color: ${({ theme }) => theme.primary};
+  color: var(--gold);
   font-size: 0.875rem;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -119,14 +135,42 @@ const Description = styled.p`
   line-height: 1.7;
 `;
 
-const Image = styled.img`
-  display: block;
-  width: 100%;
-  max-height: 24rem;
-  object-fit: contain;
-  background: #0c1220;
-  border: 1px solid rgba(166, 187, 222, 0.17);
+const Artwork = styled.div`
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #f2a0ec36;
   border-radius: 0.65rem;
+  background:
+    radial-gradient(ellipse at 8% 0%, #ff947e31, transparent 46%),
+    radial-gradient(ellipse at 80% 100%, #91e4c129, transparent 60%),
+    #1b141b;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: 24rem;
+    object-fit: contain;
+  }
+
+  &::after {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 42%;
+    background: linear-gradient(90deg, transparent, #ff947e60 24%, #ffd28c9c 44%, #f2a0ec8c 59%, #91e4c16c 74%, transparent);
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='off']) &[data-motion-enabled] img {
+      animation: ${revealArtwork} 390ms ease-out both;
+    }
+
+    html:not([data-motion='off']) &[data-motion-enabled]::after {
+      animation: ${passLight} 580ms cubic-bezier(0.2, 0.75, 0.28, 1) both;
+    }
+  }
 `;
 
 const Tags = styled.ul`
@@ -140,10 +184,10 @@ const Tags = styled.ul`
 
 const Tag = styled.li`
   padding: 0.35rem 0.55rem;
-  border: 1px solid rgba(162, 169, 255, 0.25);
+  border: 1px solid #f2a0ec3d;
   border-radius: 0.4rem;
-  background: rgba(162, 169, 255, 0.07);
-  color: #c1c7ff;
+  background: #f2a0ec12;
+  color: var(--orchid);
   font-size: 0.875rem;
 `;
 
@@ -196,7 +240,7 @@ const Actions = styled.div`
   gap: 0.5rem;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(166, 187, 222, 0.14);
+  border-top: 1px solid var(--line);
 `;
 
 const Action = styled.a`
@@ -206,10 +250,10 @@ const Action = styled.a`
   align-items: center;
   gap: 0.55rem;
   padding: 0.5rem 0.95rem;
-  border: 1px solid ${({ $primary, theme }) => ($primary ? theme.primary : 'rgba(166, 187, 222, 0.28)')};
+  border: 1px solid ${({ $primary }) => ($primary ? 'transparent' : 'var(--line)')};
   border-radius: 0.55rem;
-  background: ${({ $primary, theme }) => ($primary ? theme.primary : 'transparent')};
-  color: ${({ $primary, theme }) => ($primary ? '#091318' : theme.text_primary)};
+  background: ${({ $primary }) => ($primary ? 'linear-gradient(105deg, var(--coral), var(--gold))' : 'transparent')};
+  color: ${({ $primary, theme }) => ($primary ? 'var(--background)' : theme.text_primary)};
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
@@ -285,7 +329,9 @@ const ProjectDetails = ({ openModal, setOpenModal, motionEnabled = true }) => {
           {project.date && <Date>{project.date}</Date>}
         </Intro>
 
-        <Image src={project.image} alt={`${project.title} project preview`} />
+        <Artwork key={project.id} data-motion-enabled={motionEnabled && !reduceMotion ? '' : undefined}>
+          <img src={project.image} alt={`${project.title} project preview`} />
+        </Artwork>
         <Description>{project.description}</Description>
 
         {project.tags?.length > 0 && (

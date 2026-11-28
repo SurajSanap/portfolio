@@ -16,8 +16,8 @@ const control = css`
 
   &:hover {
     background: var(--surface);
-    border-color: #43536a;
-    color: var(--mint);
+    border-color: #846174;
+    color: var(--gold);
   }
 
   svg {
@@ -32,7 +32,7 @@ export const Header = styled.header`
   z-index: 10;
   height: var(--header-height);
   border-bottom: 1px solid var(--line);
-  background: rgba(9, 12, 20, 0.88);
+  background: rgba(18, 14, 20, 0.88);
   backdrop-filter: blur(18px);
 
   &::after {
@@ -40,7 +40,7 @@ export const Header = styled.header`
     position: absolute;
     inset: auto 0 -1px;
     height: 2px;
-    background: linear-gradient(90deg, var(--mint), var(--iris));
+    background: var(--spectrum);
     transform: scaleX(var(--scroll-progress, 0));
     transform-origin: left;
     pointer-events: none;
@@ -80,14 +80,14 @@ export const Brand = styled.a`
     align-content: center;
     min-width: 34px;
     aspect-ratio: 1;
-    border: 1px solid #70f6cf52;
+    border: 1px solid #ff947e66;
     border-radius: 9px;
-    background: #70f6cf14;
-    color: var(--mint);
+    background: linear-gradient(145deg, #ff947e26, #f2a0ec12);
+    color: var(--gold);
   }
 
   > span span {
-    color: var(--iris);
+    color: var(--orchid);
   }
 `;
 
@@ -126,8 +126,8 @@ export const NavLink = styled.a`
   text-decoration: none;
 
   &:hover, &[aria-current] {
-    color: var(--mint);
-    background: #70f6cf0d;
+    color: var(--gold);
+    background: #ffd28c12;
   }
 `;
 
@@ -166,7 +166,7 @@ export const SourceLink = styled.a`
 
 export const MotionControl = styled.button`
   ${control}
-  &[aria-pressed='false'] { color: var(--mint); }
+  &[aria-pressed='false'] { color: var(--gold); }
 
   ${({ $mobile }) => $mobile ? css`
     display: none;

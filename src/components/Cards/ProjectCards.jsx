@@ -13,12 +13,31 @@ const enter = keyframes`
   }
 `;
 
+const sweepArtwork = keyframes`
+  0% { opacity: 0; transform: translateX(-155%) skewX(-18deg); }
+  25% { opacity: 0.46; }
+  78% { opacity: 0.32; }
+  100% { opacity: 0; transform: translateX(280%) skewX(-18deg); }
+`;
+
 const Artwork = styled.span`
+  position: relative;
   display: block;
   aspect-ratio: 1.95;
   overflow: hidden;
-  background-color: #141b2a;
-  border-bottom: 1px solid rgba(166, 187, 222, 0.14);
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--line);
+
+  &::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, #ff947e75 28%, #ffd28caa 46%, #f2a0ec7a 64%, #91e4c155 76%, transparent);
+    content: '';
+    opacity: 0;
+    pointer-events: none;
+  }
 
   img {
     display: block;
@@ -42,7 +61,7 @@ const Action = styled.span`
   height: 2.55rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(166, 187, 222, 0.22);
+  border: 1px solid var(--line);
   border-radius: 50%;
   color: ${({ theme }) => theme.primary};
   flex: none;
@@ -54,41 +73,54 @@ const Action = styled.span`
 `;
 
 const Card = styled.button`
+  --project-fill: linear-gradient(135deg, var(--surface), var(--surface));
+  --project-edge: linear-gradient(145deg, #ffd28c43, #88708444 45%, #f2a0ec33 74%, #91e4c13c);
+
   display: flex;
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
   padding: 0;
-  border: 1px solid rgba(166, 187, 222, 0.17);
+  border: 1px solid transparent;
   border-radius: 1.15rem;
-  background: ${({ theme }) => theme.card};
+  background: var(--project-fill) padding-box, var(--project-edge) border-box;
   color: ${({ theme }) => theme.text_primary};
   font: inherit;
   text-align: left;
   cursor: pointer;
   animation: ${enter} 320ms ease both;
   animation-delay: ${({ $order }) => Math.min($order, 5) * 35}ms;
-  transition: border-color 180ms ease, background-color 180ms ease;
 
   &:focus-visible {
-    outline: 2px solid ${({ theme }) => theme.primary};
+    --project-edge: var(--spectrum);
+    outline: 2px solid var(--gold);
     outline-offset: 4px;
   }
 
   @media (hover: hover) {
     &:hover {
-      border-color: rgba(112, 246, 207, 0.55);
+      --project-edge: var(--spectrum);
     }
 
     &:hover ${Action} {
-      color: #091318;
-      background: ${({ theme }) => theme.primary};
+      color: var(--background);
+      background: var(--gold);
     }
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     html:not([data-motion='off']) &:hover ${Artwork} img {
       transform: scale(1.04);
+    }
+
+    html:not([data-motion='off']) &:hover ${Artwork}::after {
+      animation: ${sweepArtwork} 720ms cubic-bezier(0.2, 0.75, 0.28, 1);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion='off']) &:focus-visible ${Artwork}::after {
+      animation: ${sweepArtwork} 720ms cubic-bezier(0.2, 0.75, 0.28, 1);
     }
   }
 
@@ -107,7 +139,7 @@ const Content = styled.span`
 `;
 
 const Category = styled.span`
-  color: var(--project-accent, #a2a9ff);
+  color: var(--project-accent, var(--orchid));
   font-size: 0.875rem;
   font-weight: 650;
   letter-spacing: 0.075em;
@@ -155,7 +187,7 @@ const Tags = styled.span`
 
 const Tag = styled.span`
   padding: 0.23rem 0.46rem;
-  border: 1px solid rgba(166, 187, 222, 0.14);
+  border: 1px solid var(--line);
   border-radius: 0.35rem;
   color: ${({ theme }) => theme.text_secondary};
   font-size: 0.8125rem;
@@ -163,28 +195,29 @@ const Tag = styled.span`
 `;
 
 const FeaturedCard = styled(Card)`
-  --project-accent: ${({ theme }) => theme.primary};
-  background: linear-gradient(135deg, #131d2a, #101522 65%);
-  border-color: rgba(162, 169, 255, 0.27);
+  --project-accent: var(--gold);
+  --project-fill: linear-gradient(135deg, #302025, var(--surface) 62%);
 
   ${Artwork} {
-    position: relative;
     display: grid;
     align-content: center;
     padding: clamp(0.85rem, 2.7vw, 2rem);
-    background-color: #19233b;
+    background-color: #241921;
     background-image:
-      linear-gradient(rgba(162, 169, 255, 0.08) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(162, 169, 255, 0.08) 1px, transparent 1px),
-      radial-gradient(ellipse at 42% 42%, #364471, #182137 75%);
-    background-size: 30px 30px, 30px 30px, auto;
+      linear-gradient(#ffe1d615 1px, transparent 1px),
+      linear-gradient(90deg, #ffe1d615 1px, transparent 1px),
+      radial-gradient(ellipse at 10% 8%, #ff947e4d, transparent 65%),
+      radial-gradient(ellipse at 88% 16%, #f2a0ec4a, transparent 59%),
+      radial-gradient(ellipse at 62% 100%, #91e4c136, transparent 65%),
+      radial-gradient(ellipse at 48% 55%, #ffd28c32, transparent 74%);
+    background-size: 30px 30px, 30px 30px, auto, auto, auto, auto;
     aspect-ratio: auto;
   }
 
   ${Artwork} img {
     height: auto;
     border-radius: 0.55rem;
-    border: 1px solid rgba(203, 214, 255, 0.32);
+    border: 1px solid #ffe1d64a;
     box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.42);
   }
 
@@ -208,7 +241,7 @@ const FeaturedCard = styled(Card)`
       grid-column: 2;
       grid-row: 1;
       border-bottom: 0;
-      border-left: 1px solid rgba(166, 187, 222, 0.14);
+      border-inline-start: 1px solid var(--line);
     }
 
     ${Content} {

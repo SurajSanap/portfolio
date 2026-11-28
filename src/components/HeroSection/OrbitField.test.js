@@ -23,6 +23,10 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
     arc: jest.fn(),
     fill: jest.fn(),
     ellipse: jest.fn(),
+    createLinearGradient: jest.fn(() => ({ addColorStop: jest.fn() })),
+    moveTo: jest.fn(),
+    lineTo: jest.fn(),
+    closePath: jest.fn(),
     stroke: jest.fn(),
   };
   jest.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(context);
@@ -46,12 +50,14 @@ test('the portrait pulse plays only on screen and the renderer stops when motion
     const { rerender } = render(portrait(true));
     const pulse = screen.getByRole('button', { name: 'Send pulse' });
     expect(requestFrame).not.toHaveBeenCalled();
+    expect(context.createLinearGradient).not.toHaveBeenCalled();
 
     observeVisibility([{ isIntersecting: true }]);
     fireEvent.click(pulse);
     nextFrame(100);
     nextFrame(148);
     expect(Number(pulse.parentElement.style.getPropertyValue('--pulse-glow'))).toBeGreaterThan(0);
+    expect(context.createLinearGradient).toHaveBeenCalled();
 
     observeVisibility([{ isIntersecting: false }]);
     expect(cancelFrame).toHaveBeenCalledWith(1);
