@@ -1,150 +1,132 @@
-import React from 'react'
-import styled from 'styled-components'
-import { skills } from '../../data/constants'
+import styled from 'styled-components';
+import CodeOutlined from '@mui/icons-material/CodeOutlined';
+import InsightsOutlined from '@mui/icons-material/InsightsOutlined';
+import LayersOutlined from '@mui/icons-material/LayersOutlined';
+import { skills } from '../../data/constants';
+import {
+  Section,
+  SectionHeading,
+  SectionInner,
+  SectionTitle,
+} from '../SectionLayout';
 
-const Container = styled.div`
-display: flex;
-flex-direction: column;
-justify-content: center;
-position: relative;
-z-index: 1;
-align-items: center;
-`
+const categoryIcons = {
+  'Programming Languages and Frameworks': CodeOutlined,
+  'Data Science Expertise': InsightsOutlined,
+  'Tools and Technologies': LayersOutlined,
+};
 
-const Wrapper = styled.div`
-position: relative;
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-direction: column;
-width: 100%;
-max-width: 1100px;
-gap: 12px;
-@media (max-width: 960px) {
-    flex-direction: column;
-}
-`
+const SkillsSection = styled(Section)`
+  border-block: 1px solid rgba(170, 185, 221, 0.11);
+  background: ${({ theme }) => theme.bgLight};
+`;
 
-export const Title = styled.div`
-font-size: 42px;
-text-align: center;
-font-weight: 600;
-margin-top: 20px;
-  color: ${({ theme }) => theme.text_primary};
-  @media (max-width: 768px) {
-margin-top: 12px;
-      font-size: 32px;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(1.75rem, 4vw, 3.1rem);
+
+  @media (max-width: 820px) {
+    grid-template-columns: 1fr;
   }
 `;
 
-export const Desc = styled.div`
-    font-size: 18px;
-    text-align: center;
-    max-width: 600px;
-    color: ${({ theme }) => theme.text_secondary};
-    @media (max-width: 768px) {
-        font-size: 16px;
-    }
-`;
-
-const SkillsContainer = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 30px;
-  gap: 30px;
-  justify-content: center;
-`
-
-const Skill = styled.div`
-  width: 100%;
-  max-width: 500px;
+const Category = styled.article`
+  --category-accent: ${({ theme }) => theme.primary};
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-content: start;
+  justify-items: start;
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid rgba(170, 185, 221, 0.16);
+  border-radius: 0.95rem;
   background: ${({ theme }) => theme.card};
-  border: 0.1px solid #854CE6;
-  box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-  border-radius: 16px;
-  padding: 18px 36px;
-  @media (max-width: 768px) {
-    max-width: 400px;
-    padding: 10px 36px;
-  }
-  @media (max-width: 500px) {
-    max-width: 330px;
-    padding: 10px 36px;
+  transition: border-color 220ms ease, transform 220ms ease;
+
+  &:nth-child(2) {
+    --category-accent: #a2a9ff;
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      border-color: var(--category-accent);
+    }
+  }
 
-`
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: translateY(-4px);
+    }
+  }
+`;
 
-const SkillTitle = styled.h2`
-  font-size: 28px;
+const IconTile = styled.span`
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--category-accent) 28%, transparent);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--category-accent) 10%, transparent);
+  color: var(--category-accent);
+`;
+
+const CategoryTitle = styled.h3`
+  max-width: 19ch;
+  color: ${({ theme }) => theme.text_primary};
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
   font-weight: 600;
-  color: ${({ theme }) => theme.text_secondary};
-  margin-bottom: 20px;
-  text-align: center;
-`
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+`;
 
-const SkillList = styled.div`
+const Stack = styled.ul`
   display: flex;
-  justify-content: center; 
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-`
+  align-content: start;
+  gap: 0.45rem;
+  list-style: none;
 
-const SkillItem = styled.div`
-  font-size: 16px;
-  font-weight: 400;
-  color: ${({ theme }) => theme.text_primary + 80};
-  border: 1px solid ${({ theme }) => theme.text_primary + 80};
-  border-radius: 12px;
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  @media (max-width: 768px) {
-    font-size: 14px;
-    padding: 8px 12px;
+  li {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid rgba(170, 185, 221, 0.14);
+    border-radius: 0.4rem;
+    color: ${({ theme }) => theme.text_secondary};
+    font-size: 0.875rem;
+    line-height: 1.4;
   }
-  @media (max-width: 500px) {
-    font-size: 14px;
-    padding: 6px 12px;
-  }
-`
+`;
 
-const SkillImage = styled.img`
-  width: 24px;
-  height: 24px;
-`
+const Skills = () => (
+  <SkillsSection id="skills" aria-labelledby="skills-title">
+    <SectionInner>
+      <SectionHeading>
+        <SectionTitle id="skills-title">Skills</SectionTitle>
+      </SectionHeading>
+      <Grid>
+        {skills.map(({ title, skills: items }) => {
+          const Icon = categoryIcons[title] || LayersOutlined;
 
-
-const Skills = () => {
-  return (
-    <Container id="skills">
-      <Wrapper>
-        <Title>Skills</Title>
-        <Desc>Here are some of my skills on which I have been working on for the past 2 years.
-        </Desc>
-        <SkillsContainer>
-          {skills.map((skill) => (
-            <Skill key={skill.title}>
-              <SkillTitle>{skill.title}</SkillTitle>
-              <SkillList>
-                {skill.skills.map((item) => (
-                  <SkillItem key={item.name}>
-                    <SkillImage src={item.image} alt="" />
-                    {item.name}
-                  </SkillItem>
+          return (
+            <Category key={title}>
+              <IconTile aria-hidden="true">
+                <Icon fontSize="small" />
+              </IconTile>
+              <CategoryTitle>{title}</CategoryTitle>
+              <Stack role="list">
+                {items.map(({ name }) => (
+                  <li key={name}>{name}</li>
                 ))}
-              </SkillList>
-            </Skill>
-          ))}
+              </Stack>
+            </Category>
+          );
+        })}
+      </Grid>
+    </SectionInner>
+  </SkillsSection>
+);
 
-        </SkillsContainer>
-      </Wrapper>
-    </Container>
-  )
-}
-
-export default Skills
+export default Skills;

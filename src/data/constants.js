@@ -1,3 +1,9 @@
+import collegeImage from '../images/collegeai.png';
+import cultivisionImage from '../images/CultiVision.png';
+import indShieldImage from '../images/IndShield.png';
+import shadowImage from '../images/Shadow.png';
+import yumeLearnImage from '../images/YumeLearn.png';
+
 export const Bio = {
   name: "Suraj Sanap",
   roles: [
@@ -133,7 +139,7 @@ export const projects = [
     title: "College.ai",
     categories: ["generative ai", "web app"],
     description: "AI-based platform to optimize job applications using Generative AI. Features include ATS, Resume Analyzer, and PDF Chat powered by NLP and LLMs.",
-    image: "https://github.com/SurajSanap/College.ai-main/assets/101057653/f5923134-c4c1-4586-975b-3247675bb475",
+    image: collegeImage,
     tags: ["Streamlit", "Langchain", "Google Gemini API", "SQLite", "NLP", "LLMs"],
     github: "https://github.com/SurajSanap/College.ai-main",
     webapp: "https://collegeai.streamlit.app/"
@@ -143,7 +149,7 @@ export const projects = [
     title: "CultiVision",
     categories: ["machine learning", "web app"],
     description: "Developed a website offering real-time crop recommendations with regression and data modeling based on soil and pest analysis.",
-    image: "https://github.com/user-attachments/assets/328fff0d-4ad5-4dd3-b8c5-c1a44fe2fae4",
+    image: cultivisionImage,
     tags: ["HTML", "CSS", "ML", "DL", "Active Learning", "Bayesian Models"],
     github: "https://github.com/SurajSanap/Cultivision",
   },
@@ -163,7 +169,7 @@ export const projects = [
     "title": "YumeLearn",
     "categories": ["generative ai", "web app"],
     "description": "YumeLearn is a multi-page Japanese Learning App built using Python and Streamlit. The app is designed to help users master the Japanese language through interactive features, including practice for Hiragana, Katakana, Kanji, listening-based quizzes, and comprehensive test sections. It is integrated with OpenAI for generating personalized learning insights and Google Gemini for advanced language understanding capabilities.",
-    "image": "https://github.com/user-attachments/assets/234528a6-0615-4cb4-908f-b860d99e1f6f", // Replace with the actual image URL
+    "image": yumeLearnImage,
     "tags": ["Generative AI","Python", "Streamlit", "Language Learning", "Education", "OpenAI", "Google Gemini"],
     "github": "https://github.com/SurajSanap/YumeLearn",
     "webapp": "https://yumelearn.streamlit.app" // Replace with the actual live link if available
@@ -173,7 +179,7 @@ export const projects = [
     "title": "Shadow",
     "categories": ["generative ai", "machine learning", "web app"],
     "description": "A classified, agent-aware RAG system for secure intelligence retrieval. Built for high-stakes environments where information access must be precise, permissioned, and explainable",
-    "image": "https://github.com/user-attachments/assets/53b597aa-d33f-4ab3-a6df-d0a00573e030", // Replace with the actual image URL
+    "image": shadowImage,
     "tags": ["Python", "Streamlit", "RAG", "LangChain", "sentence-transformers", "scikit-learn"],
     "github": "https://github.com/SurajSanap/Shadow",
     "webapp": "https://Shadowproject.streamlit.app" // Replace with the actual live link if available
@@ -184,7 +190,7 @@ export const projects = [
     "title": "IndShield",
     "categories": ["machine learning", "web app"],
     "description": "IndShield is a web application designed to revolutionize industrial safety protocols by leveraging advanced technologies. It empowers organizations to create a safer and more secure work environment for personnel and equipment.",
-    "image": "https://github.com/user-attachments/assets/d09d7d70-77b0-4f55-8ce5-d7a40ed8ad7b", // Replace with the actual image URL
+    "image": indShieldImage,
     "tags": ["Python", "OpenCV", "YOLOv8", "Mediapipe", "HTML", "CSS"],
     "github": "https://github.com/SurajSanap/IndShield_Intro",
     "webapp": "https://github.com/SurajSanap/IndShield_Intro" // Replace with the actual live link if available

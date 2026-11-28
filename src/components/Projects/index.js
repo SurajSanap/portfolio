@@ -1,52 +1,70 @@
-import React from 'react'
-import { useState } from 'react'
-import { Container, Wrapper, Title, Desc, CardContainer, ToggleButtonGroup, ToggleButton, Divider } from './ProjectsStyle'
-import ProjectCard from '../Cards/ProjectCards'
-import { projects } from '../../data/constants'
+import React, { useState } from 'react';
+import {
+  CardContainer,
+  Container,
+  Desc,
+  Header,
+  ProjectCount,
+  Title,
+  ToggleButton,
+  ToggleButtonGroup,
+  Toolbar,
+  Wrapper,
+} from './ProjectsStyle';
+import ProjectCard from '../Cards/ProjectCards';
+import { projects } from '../../data/constants';
 
 const filters = ['all', 'generative ai', 'machine learning', 'web app'];
 
-const Projects = ({openModal,setOpenModal}) => {
-  const [toggle, setToggle] = useState('all');
-  const visibleProjects = toggle === 'all'
+const Projects = ({ setOpenModal }) => {
+  const [filter, setFilter] = useState('all');
+  const visibleProjects = filter === 'all'
     ? projects
-    : projects.filter((project) => project.categories?.includes(toggle));
+    : projects.filter((project) => project.categories?.includes(filter));
 
   return (
-    <Container id="projects">
+    <Container id="projects" aria-labelledby="projects-title">
       <Wrapper>
-        <Title>Projects</Title>
-        <Desc>
-          I have worked on a wide range of projects, from generative AI to machine learning. Here are some of my projects.
-        </Desc>
-        <ToggleButtonGroup aria-label="Filter projects">
-          {filters.map((filter, index) => (
-            <React.Fragment key={filter}>
-              {index > 0 && <Divider />}
+        <Header>
+          <Title id="projects-title">Selected work<span>.</span></Title>
+          <Desc>
+            Explore the AI tools, machine learning models, and web apps I’ve built.
+          </Desc>
+        </Header>
+
+        <Toolbar>
+          <ToggleButtonGroup role="group" aria-label="Filter projects">
+            {filters.map((category) => (
               <ToggleButton
+                key={category}
                 type="button"
-                aria-pressed={toggle === filter}
-                $active={toggle === filter}
-                onClick={() => setToggle(filter)}
+                aria-pressed={filter === category}
+                $active={filter === category}
+                onClick={() => setFilter(category)}
               >
-                {filter === 'all' ? 'All' : filter.toUpperCase()}
+                {category === 'all' ? 'All' : category.toUpperCase()}
               </ToggleButton>
-            </React.Fragment>
-          ))}
-        </ToggleButtonGroup>
-        <CardContainer>
-          {visibleProjects.map((project) => (
+            ))}
+          </ToggleButtonGroup>
+          <ProjectCount aria-live="polite" aria-atomic="true">
+            {visibleProjects.length} {visibleProjects.length === 1 ? 'project' : 'projects'}
+          </ProjectCount>
+        </Toolbar>
+
+        <CardContainer key={filter}>
+          {visibleProjects.map((project, index) => (
             <ProjectCard
               key={project.id}
               project={project}
-              openModal={openModal}
-              setOpenModal={setOpenModal}
+              featured={filter === 'all' && index === 0}
+              order={index}
+              onOpen={() => setOpenModal({ state: true, project, projects: visibleProjects })}
             />
           ))}
         </CardContainer>
       </Wrapper>
     </Container>
-  )
-}
+  );
+};
 
-export default Projects
+export default Projects;

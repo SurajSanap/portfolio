@@ -1,0 +1,129 @@
+.quick-search.MuiPaper-root {
+  width: min(100% - 32px, 550px);
+  max-height: min(620px, 100% - 32px);
+  margin: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--foreground);
+  box-shadow: 0 30px 90px #000a;
+}
+
+.quick-search__header, .quick-search__hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+}
+
+.quick-search__header h2 {
+  font-size: 1.25rem;
+}
+
+.quick-search__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.quick-search__close:hover {
+  color: var(--mint);
+}
+
+.quick-search__input {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 10px;
+  margin: 0 20px 12px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--mint);
+}
+
+.quick-search__input:focus-within {
+  border-color: var(--mint);
+}
+
+.quick-search__input svg {
+  flex: none;
+}
+
+.quick-search__input input {
+  min-width: 0;
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: var(--foreground);
+  outline: none;
+}
+
+.quick-search__input input::placeholder {
+  color: var(--muted);
+}
+
+.quick-search__results {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  padding: 3px 12px 10px;
+}
+
+.quick-search__results button {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  text-align: start;
+}
+
+.quick-search__results button:hover, .quick-search__results button:focus-visible {
+  outline: none;
+  border-color: #70f6cf54;
+  background: #70f6cf0d;
+}
+
+.quick-search__results svg {
+  color: var(--mint);
+}
+
+.quick-search__kind, .quick-search__hint, .quick-search__empty {
+  color: var(--muted);
+}
+
+.quick-search__kind, .quick-search__hint {
+  font-size: 0.8125rem;
+}
+
+.quick-search__hint {
+  justify-content: start;
+  gap: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.quick-search__hint span {
+  margin-inline-start: auto;
+}
+
+.quick-search__empty {
+  padding: 10px 20px 22px;
+}

@@ -1,150 +1,77 @@
-import React from 'react'
-import styled from 'styled-components'
+import styled from 'styled-components';
 
-const Document = styled.img`
-    display: none;
-    height: 70px;
-    width: fit-content;
-    background-color: #000;
-    border-radius: 10px;
-    &:hover{
-        cursor: pointer;
-        opacity: 0.8;
-    }
-`
+const Card = styled.article`
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.7rem 1.5rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+  border: 1px solid rgba(170, 185, 221, 0.15);
+  border-radius: 0.8rem;
+  background: ${({ theme }) => theme.card};
 
-const Description = styled.div`
-    width: 100%;
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    margin-bottom: 10px;
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
+  @media (max-width: 540px) {
+    grid-template-columns: 1fr;
+  }
+`;
 
-const Span = styled.span`
-overflow: hidden;
-display: -webkit-box;
-max-width: 100%;
--webkit-line-clamp: 4;
--webkit-box-orient: vertical;
-text-overflow: ellipsis;
-`
+const Degree = styled.h3`
+  color: ${({ theme }) => theme.text_primary};
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+`;
 
-const Card = styled.div`
-    width: 650px;
-    border-radius: 10px;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-    padding: 12px 16px;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: all 0.3s ease-in-out;
-    &:hover{
-        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
-        transform: translateY(-5px);
-    }
-    @media only screen and (max-width: 768px){
-        padding: 10px;
-        gap: 8px;
-        width: 300px;
-    }
+const School = styled.p`
+  margin-top: 0.35rem;
+  color: ${({ theme }) => theme.text_secondary};
+  line-height: 1.55;
+`;
 
-    &:hover ${Document}{
-        display: flex;
-    }
+const Description = styled.p`
+  margin-top: 0.35rem;
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 0.9375rem;
+  line-height: 1.55;
+`;
 
-    &:hover ${Span}{
-        overflow: visible;
-        -webkit-line-clamp: unset;
+const Meta = styled.div`
+  display: grid;
+  justify-items: end;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
 
-    }
-    border: 0.1px solid #854CE6;
-`
+  @media (max-width: 540px) {
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    justify-items: start;
+    gap: 0.75rem;
+  }
+`;
 
-const Top = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px
-`
+const DateRange = styled.p`
+  color: ${({ theme }) => theme.text_secondary};
+`;
 
-const Image = styled.img`
-    height: 50px;
-    background-color: #000;
-    border-radius: 10px;
-    margin-top: 4px;
-    @media only screen and (max-width: 768px){
-        height: 40px;
-    }
-`
+const Grade = styled.p`
+  color: #a2a9ff;
+  font-weight: 700;
+`;
 
-const Body = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column; 
-`
+const EducationCard = ({ education }) => (
+  <Card>
+    <div>
+      <Degree>{education.degree}</Degree>
+      <School>{education.school}</School>
+      {education.desc && <Description>{education.desc}</Description>}
+    </div>
+    <Meta>
+      <DateRange>{education.date}</DateRange>
+      <Grade>{education.grade}</Grade>
+    </Meta>
+  </Card>
+);
 
-
-const Name = styled.div`
-    font-size: 18px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 14px;
-    }
-`
-
-const Degree = styled.div`
-    font-size: 14px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-const Date = styled.div`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
-    }
-`
-
-const Grade = styled.div`
-    font-size: 14px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-
-
-const EducationCard = ({ education }) => {
-    return (
-        <Card>
-            <Top>
-                <Image src={education.img} />
-                <Body>
-                    <Name>{education.school}</Name>
-                    <Degree>{education.degree}</Degree>
-                    <Date>{education.date}</Date>
-                </Body>
-            </Top>
-            <Grade><b>Grade: </b>{education.grade}</Grade>
-            <Description>
-                <Span>{education.desc}</Span>
-            </Description>
-        </Card>
-    )
-}
-
-export default EducationCard
+export default EducationCard;

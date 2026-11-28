@@ -1,109 +1,118 @@
 import styled from 'styled-components';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
-
 import { Bio } from '../../data/constants';
+import { SectionInner } from '../SectionLayout';
 
-const FooterContainer = styled.div`
-  width: 100%;
-  padding: 2rem 0;
-  display: flex;
-  justify-content: center;
-  //background: linear-gradient(100.26deg, rgba(0, 102, 255, 0.05) 42.33%, rgba(150, 0, 225, 0.05) 127.07%);
+const FooterContainer = styled.footer`
+  padding: 2rem var(--page-gutter, clamp(20px, 5vw, 64px));
+  border-top: 1px solid rgba(170, 185, 221, 0.16);
 `;
 
-
-const FooterWrapper = styled.footer`
-  width: 100%;
-  max-width: 1200px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+const FooterWrapper = styled(SectionInner)`
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  padding: 1rem;
-  color: ${({ theme }) => theme.text_primary};
+  gap: 1.5rem 2rem;
+
+  @media (max-width: 1020px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 `;
 
-const Logo = styled.h1`
-  font-weight: 600;
-  font-size: 20px;
-  color: ${({ theme }) => theme.primary};
+const Brand = styled.a`
+  display: inline-flex;
+  justify-self: start;
+  color: ${({ theme }) => theme.text_primary};
+  font-family: var(--font-display, sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+
+  &:hover {
+    color: ${({ theme }) => theme.primary};
+  }
 `;
 
 const Nav = styled.nav`
-  width: 100%;
-  max-width: 800px;
-  margin-top: 0.5rem;
   display: flex;
-  flex-direction: row;
-  gap: 2rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.15rem;
   justify-content: center;
-  @media (max-width: 768px) {
-    flex-wrap: wrap;
-    gap: 1rem;
-    justify-content: center;
-    text-align: center;
-    font-size: 12px;
+
+  @media (max-width: 1020px) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-content: start;
   }
 `;
 
 const NavLink = styled.a`
-color: ${({ theme }) => theme.text_primary};
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 0.875rem;
   text-decoration: none;
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out;
+
   &:hover {
     color: ${({ theme }) => theme.primary};
   }
-  @media (max-width: 768px) {
-    font-size: 1rem;
-  }
 `;
 
-const SocialMediaIcons = styled.div`
+const Socials = styled.div`
   display: flex;
-  margin-top: 1rem;
+  gap: 0.4rem;
 `;
 
-const SocialMediaIcon = styled.a`
-  display: inline-block;
-  margin: 0 1rem;
-  font-size: 1.5rem;
-  color: ${({ theme }) => theme.text_primary};
-  transition: color 0.2s ease-in-out;
+const SocialLink = styled.a`
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  place-items: center;
+  border: 1px solid rgba(170, 185, 221, 0.2);
+  border-radius: 0.55rem;
+  color: ${({ theme }) => theme.text_secondary};
+  transition: border-color 180ms ease, color 180ms ease;
+
   &:hover {
+    border-color: ${({ theme }) => theme.primary};
     color: ${({ theme }) => theme.primary};
+  }
+
+  svg {
+    font-size: 1.2rem;
   }
 `;
 
 const Copyright = styled.p`
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: ${({ theme }) => theme.soft2};
-  text-align: center;
+  grid-column: 1 / -1;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(170, 185, 221, 0.12);
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 0.8125rem;
 `;
 
 function Footer() {
   return (
     <FooterContainer>
       <FooterWrapper>
-        <Logo>Suraj Sanap</Logo>
-        <Logo>surajsanapcontact@gmail.com</Logo>
-        <Nav>
+        <Brand href="#about">{Bio.name}</Brand>
+        <Nav aria-label="Footer">
           <NavLink href="#about">About</NavLink>
-          <NavLink href="#skills">Skills</NavLink>
-          <NavLink href="#experience">Experience</NavLink>
           <NavLink href="#projects">Projects</NavLink>
+          <NavLink href="#experience">Experience</NavLink>
+          <NavLink href="#skills">Skills</NavLink>
           <NavLink href="#education">Education</NavLink>
+          <NavLink href="#contact">Contact</NavLink>
         </Nav>
-        <SocialMediaIcons>
-          <SocialMediaIcon href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><LinkedInIcon /></SocialMediaIcon>
-          <SocialMediaIcon href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><GitHubIcon /></SocialMediaIcon>
-        </SocialMediaIcons>
-        <Copyright>
-          &copy; 2024 Suraj Sanap. All rights reserved.
-        </Copyright>
-
+        <Socials>
+          <SocialLink href={Bio.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <LinkedInIcon />
+          </SocialLink>
+          <SocialLink href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <GitHubIcon />
+          </SocialLink>
+        </Socials>
+        <Copyright>&copy; 2024 {Bio.name}. All rights reserved.</Copyright>
       </FooterWrapper>
     </FooterContainer>
   );

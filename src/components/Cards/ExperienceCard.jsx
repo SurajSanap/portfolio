@@ -1,193 +1,104 @@
-import React from 'react'
-import styled from 'styled-components'
+import styled from 'styled-components';
 
-const Document = styled.img`
-    display: none;
-    height: 70px;
-    width: fit-content;
-    background-color: #000;
-    border-radius: 10px;
-    &:hover{
-        cursor: pointer;
-        opacity: 0.8;
-    }
-`
+const Card = styled.article`
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1rem clamp(1.25rem, 2.6vw, 2.5rem);
+  padding-block: clamp(1.45rem, 3vw, 2.25rem);
 
-const Description = styled.div`
-    width: 100%;
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    margin-bottom: 10px;
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
+  @media (max-width: 620px) {
+    grid-template-columns: 1fr;
+    gap: 0.7rem;
+  }
+`;
 
-const Span = styled.span`
-overflow: hidden;
-display: -webkit-box;
-max-width: 100%;
--webkit-line-clamp: 4;
--webkit-box-orient: vertical;
-text-overflow: ellipsis;
-`
+const DateRange = styled.p`
+  align-self: start;
+  color: ${({ theme }) => theme.primary};
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.6;
+`;
 
-const Card = styled.div`
-    width: 650px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-    padding: 12px 16px;
-    justify-content: space-between;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    transition: all 0.3s ease-in-out;
-    &:hover{
-        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
-        transform: translateY(-5px);
-    }
-    @media only screen and (max-width: 768px){
-        padding: 10px;
-        gap: 8px;
-        width: 300px;
-    }
+const Role = styled.h3`
+  color: ${({ theme }) => theme.text_primary};
+  font-size: clamp(1.3rem, 2.7vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+`;
 
-    &:hover ${Document}{
-        display: flex;
-    }
+const Company = styled.p`
+  margin-top: 0.35rem;
+  color: ${({ theme }) => theme.text_secondary};
+  font-size: 0.9375rem;
+`;
 
-    &:hover ${Span}{
-        overflow: visible;
-        -webkit-line-clamp: unset;
+const Points = styled.ul`
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 1.1rem;
+  padding-inline-start: 1.15rem;
+  color: ${({ theme }) => theme.text_secondary};
+  line-height: 1.65;
 
-    }
+  li::marker {
+    color: ${({ theme }) => theme.primary};
+  }
+`;
 
-    border: 0.1px solid #306EE8;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
-`
+const Skills = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  list-style: none;
 
-const Top = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px
-`
+  li {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgba(162, 169, 255, 0.24);
+    border-radius: 0.35rem;
+    background: rgba(162, 169, 255, 0.07);
+    color: ${({ theme }) => theme.text_primary};
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+`;
 
-const Image = styled.img`
-    height: 50px;
-    background-color: #000;
-    border-radius: 10px;
-    margin-top: 4px;
-    @media only screen and (max-width: 768px){
-        height: 40px;
-    }
-`
+const DocumentLink = styled.a`
+  display: inline-block;
+  margin-top: 1rem;
+  color: ${({ theme }) => theme.primary};
+  text-underline-offset: 0.25em;
+`;
 
-const Body = styled.div`
-    width: 100%;
-    display: flex;
-    flex-direction: column; 
-`
+const ExperienceCard = ({ experience }) => (
+  <Card>
+    <DateRange>{experience.date}</DateRange>
+    <div>
+      <Role>{experience.role}</Role>
+      <Company>{experience.company}</Company>
+      {experience.desc && (
+        <Points>
+          {[].concat(experience.desc).map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </Points>
+      )}
+      {!!experience.skills?.length && (
+        <Skills role="list" aria-label="Skills used in this role">
+          {experience.skills.map((skill) => (
+            <li key={skill}>{skill}</li>
+          ))}
+        </Skills>
+      )}
+      {experience.doc && (
+        <DocumentLink href={experience.doc} target="_blank" rel="noopener noreferrer">
+          View experience document
+        </DocumentLink>
+      )}
+    </div>
+  </Card>
+);
 
-
-const Role = styled.div`
-    font-size: 18px;
-    font-weight: 600;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 14px;
-    }
-`
-
-const Company = styled.div`
-    font-size: 14px;
-    font-weight: 500;
-    color: ${({ theme }) => theme.text_secondary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-const Date = styled.div`
-    font-size: 12px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_secondary + 80};
-    @media only screen and (max-width: 768px){
-        font-size: 10px;
-    }
-`
-
-
-const Skills = styled.div`
-    width: 100%;
-    display: flex;
-    gap: 12px;
-    margin-top: -10px;
-`
-
-const ItemWrapper = styled.div`
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-`
-
-const Skill = styled.div`
-    font-size: 15px;
-    font-weight: 400;
-    color: ${({ theme }) => theme.text_primary + 99};
-    @media only screen and (max-width: 768px){
-        font-size: 12px;
-    }
-`
-
-
-
-const ExperienceCard = ({ experience }) => {
-    return (
-        <Card>
-            <Top>
-                <Image src={experience.img} alt={`${experience.company} logo`} />
-                <Body>
-                    <Role>{experience.role}</Role>
-                    <Company>{experience.company}</Company>
-                    <Date>{experience.date}</Date>
-                </Body>
-            </Top>
-            <Description>
-                {experience?.desc &&
-                    <Span>
-                    <ul>
-                        {Array.isArray(experience?.desc) &&
-                        experience.desc.map((point, index) => (
-                            <li key={index}>{point}</li>
-                        ))}
-                    </ul>
-                    </Span>
-
-                }
-                {experience?.skills &&
-                    <>
-                        <br />
-                        <Skills>
-                            <b>Skills:</b>
-                            <ItemWrapper>
-                                {experience?.skills?.map((skill, index) => (
-                                    <Skill key={skill}>• {skill}</Skill>
-                                ))}
-                            </ItemWrapper>
-                        </Skills>
-                    </>
-                }
-            </Description>
-            {experience.doc &&
-                <a href={experience.doc} target="_blank" rel="noopener noreferrer">
-                    <Document src={experience.doc} alt="View experience document" />
-                </a>
-            }
-        </Card>
-    )
-}
-
-export default ExperienceCard
+export default ExperienceCard;

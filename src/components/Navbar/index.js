@@ -1,65 +1,121 @@
-import React from 'react'
-import { Nav, NavLink, NavbarContainer, Span, NavLogo, NavItems, GitHubButton, ButtonContainer, MobileIcon, MobileMenu, MobileLink } from './NavbarStyledComponent'
-import { DiCssdeck } from 'react-icons/di';
-import { FaBars } from 'react-icons/fa';
+import { useEffect, useRef, useState } from 'react';
+import { FiGithub, FiMenu, FiSearch, FiX } from 'react-icons/fi';
 import { Bio } from '../../data/constants';
-import { CloseRounded } from '@mui/icons-material';
-import { useTheme } from 'styled-components';
+import { sections } from '../navigation';
+import {
+  Brand, Header, HeaderInner, MobileGitHub, MenuToggle,
+  NavActions, NavItems, NavLink, SearchButton, SourceLink,
+} from './NavbarStyledComponent';
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const theme = useTheme()
+const navSections = sections.slice(1);
+
+function Navbar({ onSearch }) {
+  const [active, setActive] = useState('about');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef(null);
+  const menuToggle = useRef(null);
+
+  useEffect(() => {
+    let frame = 0;
+    let current = 'about';
+    const targets = sections.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    const nav = header.current;
+
+    const update = () => {
+      frame = 0;
+      const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollRange > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollRange)) : 0;
+      nav.style.setProperty('--scroll-progress', progress);
+
+      const activationLine = nav.offsetHeight + 40;
+      const reached = targets.filter((target) => target.getBoundingClientRect().top <= activationLine);
+      const atEnd = progress >= 0.995;
+      const next = (atEnd ? targets[targets.length - 1] : reached[reached.length - 1])?.id ?? 'about';
+      if (current !== next) {
+        current = next;
+        setActive(next);
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const initialTarget = targets.find(({ id }) => `#${id}` === window.location.hash);
+    initialTarget?.scrollIntoView();
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(schedule) : null;
+    observer?.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      observer?.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const handleEscape = (event) => {
+    if (menuOpen && event.key === 'Escape') {
+      closeMenu();
+      menuToggle.current.focus();
+    }
+  };
+
   return (
-    <Nav>
-      <NavbarContainer>
-        <NavLogo to='/'>
-          <div style={{ display: "flex", alignItems: "center", color: "white", cursor: 'pointer' }}>
-            <DiCssdeck size="3rem" /> <Span>Portfolio</Span>
-          </div>
-        </NavLogo>
-        <MobileIcon
-          type="button"
-          aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
-          aria-expanded={isOpen}
-          aria-controls="mobile-navigation"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? <CloseRounded /> : <FaBars />}
-        </MobileIcon>
-        <NavItems>
-          <NavLink href="#about">About</NavLink>
-          <NavLink href='#skills'>Skills</NavLink>
-          <NavLink href='#experience'>Experience</NavLink>
-          <NavLink href='#projects'>Projects</NavLink>
-          <NavLink href='#education'>Education</NavLink>
+    <Header ref={header} onKeyDown={handleEscape}>
+      <HeaderInner>
+        <Brand href="#about" aria-label="Suraj Sanap, About" onClick={closeMenu}>
+          <span aria-hidden="true">S<span>.</span></span>
+          {Bio.name}
+        </Brand>
+        <NavItems id="primary-navigation" aria-label="Primary" $open={menuOpen}>
+          {navSections.map(({ id, label }) => (
+            <NavLink
+              key={id}
+              href={`#${id}`}
+              aria-current={active === id ? 'location' : undefined}
+              onClick={closeMenu}
+            >
+              {label}
+            </NavLink>
+          ))}
+          <MobileGitHub href={Bio.github} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+            <FiGithub aria-hidden="true" /> GitHub
+          </MobileGitHub>
         </NavItems>
-        <ButtonContainer>
-          <GitHubButton href={Bio.github} target="_blank" rel="noopener noreferrer">Github Profile</GitHubButton>
-        </ButtonContainer>
-        {
-          isOpen &&
-          <MobileMenu id="mobile-navigation" isOpen={isOpen}>
-            <MobileLink href="#about" onClick={() => {
-              setIsOpen(!isOpen)
-            }}>About</MobileLink>
-            <MobileLink href='#skills' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Skills</MobileLink>
-            <MobileLink href='#experience' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Experience</MobileLink>
-            <MobileLink href='#projects' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Projects</MobileLink>
-            <MobileLink href='#education' onClick={() => {
-              setIsOpen(!isOpen)
-            }}>Education</MobileLink>
-            <GitHubButton style={{padding: '10px 16px',background: `${theme.primary}`, color: 'white',width: 'max-content'}} href={Bio.github} target="_blank" rel="noopener noreferrer">Github Profile</GitHubButton>
-          </MobileMenu>
-        }
-      </NavbarContainer>
-    </Nav>
-  )
+        <NavActions>
+          <SearchButton
+            type="button"
+            aria-label="Quick search"
+            aria-keyshortcuts="Control+K Meta+K"
+            aria-haspopup="dialog"
+            onClick={() => {
+              closeMenu();
+              onSearch();
+            }}
+          >
+            <FiSearch aria-hidden="true" />
+            <span>Search</span>
+          </SearchButton>
+          <SourceLink href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <FiGithub aria-hidden="true" />
+          </SourceLink>
+          <MenuToggle
+            ref={menuToggle}
+            type="button"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          </MenuToggle>
+        </NavActions>
+      </HeaderInner>
+    </Header>
+  );
 }
 
-export default Navbar
+export default Navbar;
