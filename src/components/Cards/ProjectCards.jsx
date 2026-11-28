@@ -33,7 +33,7 @@ const Artwork = styled.span`
     z-index: 1;
     inset: 0 auto 0 0;
     width: 45%;
-    background: linear-gradient(90deg, transparent, #ff947e75 28%, #ffd28caa 46%, #f2a0ec7a 64%, #91e4c155 76%, transparent);
+    background: var(--spectrum-flare);
     content: '';
     opacity: 0;
     pointer-events: none;
@@ -74,7 +74,13 @@ const Action = styled.span`
 
 const Card = styled.button`
   --project-fill: linear-gradient(135deg, var(--surface), var(--surface));
-  --project-edge: linear-gradient(145deg, #ffd28c43, #88708444 45%, #f2a0ec33 74%, #91e4c13c);
+  --project-edge: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--gold) 26%, transparent),
+    var(--line) 45%,
+    color-mix(in srgb, var(--orchid) 20%, transparent) 74%,
+    color-mix(in srgb, var(--mint) 24%, transparent)
+  );
 
   display: flex;
   flex-direction: column;
@@ -196,20 +202,20 @@ const Tag = styled.span`
 
 const FeaturedCard = styled(Card)`
   --project-accent: var(--gold);
-  --project-fill: linear-gradient(135deg, #302025, var(--surface) 62%);
+  --project-fill: linear-gradient(135deg, color-mix(in srgb, var(--coral) 11%, var(--layer)), var(--surface) 62%);
 
   ${Artwork} {
     display: grid;
     align-content: center;
     padding: clamp(0.85rem, 2.7vw, 2rem);
-    background-color: #241921;
+    background-color: var(--layer);
     background-image:
-      linear-gradient(#ffe1d615 1px, transparent 1px),
-      linear-gradient(90deg, #ffe1d615 1px, transparent 1px),
-      radial-gradient(ellipse at 10% 8%, #ff947e4d, transparent 65%),
-      radial-gradient(ellipse at 88% 16%, #f2a0ec4a, transparent 59%),
-      radial-gradient(ellipse at 62% 100%, #91e4c136, transparent 65%),
-      radial-gradient(ellipse at 48% 55%, #ffd28c32, transparent 74%);
+      linear-gradient(color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--foreground) 8%, transparent) 1px, transparent 1px),
+      radial-gradient(ellipse at 10% 8%, color-mix(in srgb, var(--coral) 30%, transparent), transparent 65%),
+      radial-gradient(ellipse at 88% 16%, color-mix(in srgb, var(--orchid) 29%, transparent), transparent 59%),
+      radial-gradient(ellipse at 62% 100%, color-mix(in srgb, var(--mint) 21%, transparent), transparent 65%),
+      radial-gradient(ellipse at 48% 55%, color-mix(in srgb, var(--gold) 20%, transparent), transparent 74%);
     background-size: 30px 30px, 30px 30px, auto, auto, auto, auto;
     aspect-ratio: auto;
   }
@@ -217,7 +223,7 @@ const FeaturedCard = styled(Card)`
   ${Artwork} img {
     height: auto;
     border-radius: 0.55rem;
-    border: 1px solid #ffe1d64a;
+    border: 1px solid color-mix(in srgb, var(--foreground) 29%, transparent);
     box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.42);
   }
 

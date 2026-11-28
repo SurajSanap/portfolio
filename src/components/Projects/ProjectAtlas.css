@@ -13,12 +13,12 @@
   justify-content: space-between;
   min-width: 0;
   background:
-    linear-gradient(#ffe1d612 1px, transparent 1px),
-    linear-gradient(90deg, #ffe1d612 1px, transparent 1px),
-    radial-gradient(ellipse at 12% 12%, #e56e4d36, transparent 58%),
-    radial-gradient(ellipse at 96% 36%, #bc4a933b, transparent 57%),
-    radial-gradient(ellipse at 56% 91%, #4a936b2e, transparent 56%),
-    #19121b;
+    linear-gradient(color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    radial-gradient(ellipse at 12% 12%, color-mix(in srgb, var(--coral) 21%, transparent), transparent 58%),
+    radial-gradient(ellipse at 96% 36%, color-mix(in srgb, var(--orchid) 23%, transparent), transparent 57%),
+    radial-gradient(ellipse at 56% 91%, color-mix(in srgb, var(--mint) 18%, transparent), transparent 56%),
+    var(--layer);
   background-position: center;
   background-size: 28px 28px, 28px 28px, auto, auto, auto, auto;
 }
@@ -56,7 +56,7 @@
   width: 69%;
   height: 75%;
   transform: translate(-50%, -50%);
-  border: 1px dashed #f2a0ec3a;
+  border: 1px dashed color-mix(in srgb, var(--orchid) 23%, transparent);
   border-radius: 50%;
   content: '';
   pointer-events: none;
@@ -66,7 +66,7 @@
   width: 46%;
   height: 50%;
   border-style: solid;
-  border-color: #ffd28c2b;
+  border-color: color-mix(in srgb, var(--gold) 17%, transparent);
 }
 
 .project-atlas__highlight {
@@ -76,7 +76,7 @@
   width: 62%;
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
-  background: radial-gradient(ellipse, #ffd28c2b, #ef72b521 28%, #f4845820 43%, transparent 69%);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--gold) 17%, transparent), color-mix(in srgb, var(--orchid) 13%, transparent) 28%, color-mix(in srgb, var(--coral) 13%, transparent) 43%, transparent 69%);
   pointer-events: none;
 }
 
@@ -97,22 +97,22 @@
   border: 1px solid transparent;
   border-radius: 25%;
   background:
-    radial-gradient(ellipse, #634b47, #322333 58%, #261d27) padding-box,
+    radial-gradient(ellipse, color-mix(in srgb, var(--gold) 24%, var(--surface)), var(--raised) 58%, var(--surface)) padding-box,
     conic-gradient(var(--coral), var(--gold), var(--mint), var(--orchid), var(--coral)) border-box;
-  box-shadow: 0 0 22px #ffd28c3b;
+  box-shadow: 0 0 22px color-mix(in srgb, var(--gold) 23%, transparent);
 }
 
 .project-atlas__wire {
   position: absolute;
   height: 1px;
   transform-origin: left center;
-  background: #ffd6bc44;
+  background: color-mix(in srgb, var(--gold) 27%, transparent);
 }
 
 .project-atlas__wire--active {
   height: 2px;
   background: linear-gradient(90deg, var(--gold), var(--coral), var(--orchid), var(--mint));
-  box-shadow: 0 0 9px #ff947e76;
+  box-shadow: 0 0 9px color-mix(in srgb, var(--coral) 46%, transparent);
 }
 
 .project-atlas__wire--active::before,
@@ -125,8 +125,8 @@
   width: var(--pulse-width);
   height: 5px;
   border-radius: 100vw;
-  background: linear-gradient(90deg, transparent, var(--coral), #fff0d2 83%, transparent);
-  box-shadow: 0 0 10px #ffd28c91;
+  background: linear-gradient(90deg, transparent, var(--coral), var(--foreground) 83%, transparent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--gold) 57%, transparent);
   content: '';
   opacity: 0;
 }
@@ -135,7 +135,7 @@
   --pulse-width: 15%;
   height: 3px;
   background: linear-gradient(90deg, transparent, var(--orchid), var(--mint) 83%, transparent);
-  box-shadow: 0 0 8px #f2a0ec91;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--orchid) 57%, transparent);
 }
 
 .project-atlas__ripple {
@@ -147,7 +147,7 @@
   aspect-ratio: 1;
   border: 1px solid var(--gold);
   border-radius: 50%;
-  box-shadow: 0 0 20px #ff947e66, inset 0 0 11px #f2a0ec5c;
+  box-shadow: 0 0 20px color-mix(in srgb, var(--coral) 40%, transparent), inset 0 0 11px color-mix(in srgb, var(--orchid) 36%, transparent);
   opacity: 0;
   pointer-events: none;
 }
@@ -177,9 +177,9 @@
 
 .project-atlas__node > span:last-child {
   padding: 0.27rem 0.4rem;
-  border: 1px solid #f2a0ec4c;
+  border: 1px solid color-mix(in srgb, var(--orchid) 30%, transparent);
   border-radius: 0.42rem;
-  background: #281b26;
+  background: var(--raised);
   text-wrap: balance;
 }
 
@@ -188,9 +188,9 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border: 1px solid #f2a0ec75;
+  border: 1px solid color-mix(in srgb, var(--orchid) 46%, transparent);
   border-radius: 50%;
-  background: #231822;
+  background: var(--surface);
   color: var(--orchid);
 }
 
@@ -210,7 +210,7 @@
 
 .project-atlas__node:hover > span:last-child,
 .project-atlas__node[aria-pressed='true'] > span:last-child {
-  border-color: #ffd28c90;
+  border-color: color-mix(in srgb, var(--gold) 56%, transparent);
   color: var(--gold);
 }
 
@@ -221,7 +221,7 @@
 .project-atlas__node[aria-pressed='true'] .project-atlas__node-marker {
   border-color: var(--gold);
   color: var(--gold);
-  box-shadow: 0 0 18px #ffd28c73;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--gold) 45%, transparent);
 }
 
 .project-atlas__preview {
@@ -232,9 +232,9 @@
   min-width: 0;
   border-inline-start: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 6% 0%, #ff947e21, transparent 56%),
-    radial-gradient(ellipse at 92% 15%, #f2a0ec21, transparent 60%),
-    linear-gradient(135deg, #2b1c26, var(--surface) 70%);
+    radial-gradient(ellipse at 6% 0%, color-mix(in srgb, var(--coral) 13%, transparent), transparent 56%),
+    radial-gradient(ellipse at 92% 15%, color-mix(in srgb, var(--orchid) 13%, transparent), transparent 60%),
+    linear-gradient(135deg, color-mix(in srgb, var(--orchid) 9%, var(--layer)), var(--surface) 70%);
 }
 
 .project-atlas__artwork {
@@ -242,19 +242,19 @@
   display: block;
   aspect-ratio: 2 / 1;
   overflow: hidden;
-  border: 1px solid #f2a0ec44;
+  border: 1px solid color-mix(in srgb, var(--orchid) 27%, transparent);
   border-radius: 0.7rem;
   background:
-    radial-gradient(ellipse at 15% 18%, #ff947e44, transparent 53%),
-    radial-gradient(ellipse at 93% 92%, #91e4c133, transparent 56%),
-    #2b1a2b;
+    radial-gradient(ellipse at 15% 18%, color-mix(in srgb, var(--coral) 27%, transparent), transparent 53%),
+    radial-gradient(ellipse at 93% 92%, color-mix(in srgb, var(--mint) 20%, transparent), transparent 56%),
+    var(--raised);
 }
 
 .project-atlas__artwork::after {
   position: absolute;
   inset: 0 auto 0 0;
   width: 42%;
-  background: linear-gradient(90deg, transparent, #ff947e9d 25%, #ffd28cce 46%, #f2a0eca3 58%, #91e4c15e 78%, transparent);
+  background: var(--spectrum-flare);
   content: '';
   opacity: 0;
   pointer-events: none;

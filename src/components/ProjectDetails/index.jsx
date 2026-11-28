@@ -20,7 +20,7 @@ const passLight = keyframes`
 
 const ProjectDialog = styled(Dialog)`
   && .MuiBackdrop-root {
-    background: #10090fbd;
+    background: color-mix(in srgb, var(--background) 74%, transparent);
     backdrop-filter: blur(8px);
   }
 
@@ -32,10 +32,10 @@ const ProjectDialog = styled(Dialog)`
     border: 1px solid transparent;
     border-radius: clamp(1rem, 3vw, 1.5rem);
     background:
-      radial-gradient(ellipse at 20% 5%, #ff947e1b, transparent 55%) padding-box,
-      radial-gradient(ellipse at 96% 24%, #f2a0ec17, transparent 60%) padding-box,
+      radial-gradient(ellipse at 20% 5%, color-mix(in srgb, var(--coral) 11%, transparent), transparent 55%) padding-box,
+      radial-gradient(ellipse at 96% 24%, color-mix(in srgb, var(--orchid) 9%, transparent), transparent 60%) padding-box,
       linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(116deg, #ff947eab, #ffd28c70, #f2a0ec72, #91e4c16b) border-box;
+      var(--spectrum) border-box;
     color: ${({ theme }) => theme.text_primary};
     box-shadow: 0 1.5rem 7rem rgba(0, 0, 0, 0.55);
   }
@@ -79,8 +79,8 @@ const Control = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: #f2a0ec4a;
-    background: #f2a0ec15;
+    border-color: color-mix(in srgb, var(--orchid) 29%, transparent);
+    background: color-mix(in srgb, var(--orchid) 8%, transparent);
   }
 
   &:focus-visible {
@@ -138,12 +138,12 @@ const Description = styled.p`
 const Artwork = styled.div`
   position: relative;
   overflow: hidden;
-  border: 1px solid #f2a0ec36;
+  border: 1px solid color-mix(in srgb, var(--orchid) 21%, transparent);
   border-radius: 0.65rem;
   background:
-    radial-gradient(ellipse at 8% 0%, #ff947e31, transparent 46%),
-    radial-gradient(ellipse at 80% 100%, #91e4c129, transparent 60%),
-    #1b141b;
+    radial-gradient(ellipse at 8% 0%, color-mix(in srgb, var(--coral) 19%, transparent), transparent 46%),
+    radial-gradient(ellipse at 80% 100%, color-mix(in srgb, var(--mint) 16%, transparent), transparent 60%),
+    var(--layer);
 
   img {
     display: block;
@@ -156,7 +156,7 @@ const Artwork = styled.div`
     position: absolute;
     inset: 0 auto 0 0;
     width: 42%;
-    background: linear-gradient(90deg, transparent, #ff947e60 24%, #ffd28c9c 44%, #f2a0ec8c 59%, #91e4c16c 74%, transparent);
+    background: var(--spectrum-flare);
     content: '';
     opacity: 0;
     pointer-events: none;
@@ -184,9 +184,9 @@ const Tags = styled.ul`
 
 const Tag = styled.li`
   padding: 0.35rem 0.55rem;
-  border: 1px solid #f2a0ec3d;
+  border: 1px solid color-mix(in srgb, var(--orchid) 24%, transparent);
   border-radius: 0.4rem;
-  background: #f2a0ec12;
+  background: color-mix(in srgb, var(--orchid) 7%, transparent);
   color: var(--orchid);
   font-size: 0.875rem;
 `;

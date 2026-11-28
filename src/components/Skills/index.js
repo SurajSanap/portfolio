@@ -17,10 +17,10 @@ const categoryIcons = {
 };
 
 const SkillsSection = styled(Section)`
-  border-block: 1px solid #f2a0ec20;
+  border-block: 1px solid color-mix(in srgb, var(--orchid) 13%, transparent);
   background:
-    radial-gradient(ellipse at 0 16%, #ff947e13, transparent 49%),
-    radial-gradient(ellipse at 100% 84%, #91e4c112, transparent 55%),
+    radial-gradient(ellipse at 0 16%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 49%),
+    radial-gradient(ellipse at 100% 84%, color-mix(in srgb, var(--mint) 7%, transparent), transparent 55%),
     ${({ theme }) => theme.bgLight};
 `;
 

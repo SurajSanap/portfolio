@@ -3,9 +3,9 @@ import { Section, SectionInner, SectionSummary, SectionTitle } from '../SectionL
 
 export const Container = styled(Section)`
   background:
-    radial-gradient(ellipse at 92% 15%, #aa487626, transparent 48%),
-    radial-gradient(ellipse at 2% 30%, #d9815530, transparent 44%),
-    radial-gradient(ellipse at 60% 95%, #4c876819, transparent 50%);
+    radial-gradient(ellipse at 92% 15%, color-mix(in srgb, var(--orchid) 15%, transparent), transparent 48%),
+    radial-gradient(ellipse at 2% 30%, color-mix(in srgb, var(--coral) 19%, transparent), transparent 44%),
+    radial-gradient(ellipse at 60% 95%, color-mix(in srgb, var(--mint) 10%, transparent), transparent 50%);
 `;
 
 export const Wrapper = SectionInner;
@@ -61,13 +61,21 @@ export const ToggleButton = styled.button`
   padding: 0.55rem 0.9rem;
   border: 1px solid ${({ $active }) => ($active ? 'var(--gold)' : 'var(--line)')};
   border-radius: 100px;
-  background: ${({ $active }) => ($active ? 'linear-gradient(112deg, #ff947e20, #ffd28c16, #f2a0ec24)' : 'transparent')};
+  background: transparent;
   color: ${({ $active, theme }) => ($active ? 'var(--gold)' : theme.text_secondary)};
   font: inherit;
   font-size: 0.875rem;
   font-weight: 650;
   cursor: pointer;
   transition: border-color 180ms ease, color 180ms ease;
+
+  &[aria-pressed='true'] {
+    background: linear-gradient(
+      112deg, color-mix(in srgb, var(--coral) 13%, transparent),
+      color-mix(in srgb, var(--gold) 9%, transparent),
+      color-mix(in srgb, var(--orchid) 14%, transparent)
+    );
+  }
 
   &:hover {
     border-color: ${({ theme }) => theme.primary};

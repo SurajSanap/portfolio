@@ -1,5 +1,7 @@
 import styled, { css } from 'styled-components';
 
+const compactNavigation = '(max-width: 1020px)';
+
 const control = css`
   display: inline-flex;
   align-items: center;
@@ -16,7 +18,7 @@ const control = css`
 
   &:hover {
     background: var(--surface);
-    border-color: #846174;
+    border-color: color-mix(in srgb, var(--gold) 42%, var(--line));
     color: var(--gold);
   }
 
@@ -32,7 +34,8 @@ export const Header = styled.header`
   z-index: 10;
   height: var(--header-height);
   border-bottom: 1px solid var(--line);
-  background: rgba(18, 14, 20, 0.88);
+  background: var(--background);
+  background: color-mix(in srgb, var(--background) 88%, transparent);
   backdrop-filter: blur(18px);
 
   &::after {
@@ -49,15 +52,16 @@ export const Header = styled.header`
 
 export const HeaderInner = styled.div`
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 20px;
   width: min(var(--page-width), calc(100% - 2 * var(--page-gutter)));
   height: 100%;
   margin-inline: auto;
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr auto;
+  @media ${compactNavigation} {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
   }
 `;
 
@@ -73,35 +77,44 @@ export const Brand = styled.a`
   text-decoration: none;
   white-space: nowrap;
 
-  > span {
+  > span:first-child {
     display: grid;
     grid-auto-flow: column;
     justify-content: center;
     align-content: center;
     min-width: 34px;
     aspect-ratio: 1;
-    border: 1px solid #ff947e66;
+    border: 1px solid var(--line);
+    border-color: color-mix(in srgb, var(--coral) 40%, transparent);
     border-radius: 9px;
-    background: linear-gradient(145deg, #ff947e26, #f2a0ec12);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--coral) 15%, transparent), color-mix(in srgb, var(--orchid) 7%, transparent));
     color: var(--gold);
   }
 
-  > span span {
+  > span:first-child span {
     color: var(--orchid);
+  }
+`;
+
+export const BrandName = styled.span`
+  @media (max-width: 380px) {
+    display: none;
   }
 `;
 
 export const NavItems = styled.nav`
   display: flex;
   align-items: center;
-  gap: clamp(4px, 1.1vw, 16px);
+  justify-content: center;
+  gap: clamp(4px, 0.8vw, 14px);
 
-  @media (max-width: 900px) {
+  @media ${compactNavigation} {
     position: absolute;
     top: calc(100% + 9px);
     right: var(--page-gutter);
     left: var(--page-gutter);
     display: ${({ $open }) => ($open ? 'grid' : 'none')};
+    justify-content: stretch;
     gap: 2px;
     padding: 12px;
     max-height: calc(100dvh - var(--header-height) - 24px);
@@ -127,13 +140,15 @@ export const NavLink = styled.a`
 
   &:hover, &[aria-current] {
     color: var(--gold);
-    background: #ffd28c12;
+    background: color-mix(in srgb, var(--gold) 7%, transparent);
   }
 `;
 
 export const MobileGitHub = styled(NavLink)`
-  @media (min-width: 901px) {
-    display: none;
+  display: none;
+
+  @media ${compactNavigation} {
+    display: inline-flex;
   }
 `;
 
@@ -159,7 +174,7 @@ export const SearchButton = styled.button`
 export const SourceLink = styled.a`
   ${control}
 
-  @media (max-width: 900px) {
+  @media ${compactNavigation} {
     display: none;
   }
 `;
@@ -170,7 +185,7 @@ export const MotionControl = styled.button`
 
   ${({ $mobile }) => $mobile ? css`
     display: none;
-    @media (max-width: 900px) {
+    @media ${compactNavigation} {
       display: inline-flex;
       justify-content: start;
       gap: 8px;
@@ -180,7 +195,7 @@ export const MotionControl = styled.button`
       font-weight: 700;
     }
   ` : css`
-    @media (max-width: 900px) {
+    @media ${compactNavigation} {
       display: none;
     }
   `}
@@ -190,7 +205,7 @@ export const MenuToggle = styled.button`
   ${control}
   display: none;
 
-  @media (max-width: 900px) {
+  @media ${compactNavigation} {
     display: inline-flex;
   }
 `;

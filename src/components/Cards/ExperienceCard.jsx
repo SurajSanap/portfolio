@@ -56,9 +56,9 @@ const Skills = styled.ul`
 
   li {
     padding: 0.3rem 0.65rem;
-    border: 1px solid #f2a0ec36;
+    border: 1px solid color-mix(in srgb, var(--orchid) 21%, transparent);
     border-radius: 0.35rem;
-    background: #f2a0ec10;
+    background: color-mix(in srgb, var(--orchid) 6%, transparent);
     color: ${({ theme }) => theme.text_primary};
     font-size: 0.8125rem;
     line-height: 1.4;

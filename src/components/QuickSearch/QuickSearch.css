@@ -98,8 +98,8 @@
 
 .quick-search__results button:hover, .quick-search__results button:focus-visible {
   outline: none;
-  border-color: #ffd28c54;
-  background: #ffd28c12;
+  border-color: color-mix(in srgb, var(--gold) 33%, transparent);
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
 }
 
 .quick-search__results svg {

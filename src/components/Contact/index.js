@@ -28,12 +28,12 @@ const Panel = styled(SectionInner)`
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(2.5rem, 6vw, 6rem);
   padding: clamp(1.25rem, 5vw, 4.5rem);
-  border: 1px solid #ff947e46;
+  border: 1px solid color-mix(in srgb, var(--coral) 27%, transparent);
   border-radius: clamp(1rem, 3vw, 1.6rem);
   background:
-    radial-gradient(ellipse at 0% 0%, #ff947e24, transparent 62%),
-    radial-gradient(ellipse at 92% 8%, #f2a0ec18, transparent 52%),
-    radial-gradient(ellipse at 100% 110%, #91e4c115, transparent 55%),
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--coral) 14%, transparent), transparent 62%),
+    radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--orchid) 9%, transparent), transparent 52%),
+    radial-gradient(ellipse at 100% 110%, color-mix(in srgb, var(--mint) 8%, transparent), transparent 55%),
     ${({ theme }) => theme.card};
 
   @supports (mask-composite: exclude) {
@@ -79,7 +79,7 @@ const Email = styled.a`
   font-size: clamp(0.95rem, 1.8vw, 1.15rem);
   font-weight: 700;
   overflow-wrap: anywhere;
-  text-decoration-color: #ffd28c80;
+  text-decoration-color: color-mix(in srgb, var(--gold) 50%, transparent);
   text-underline-offset: 0.28em;
 
   &:hover {
@@ -93,9 +93,9 @@ const CopyButton = styled.button`
   align-items: center;
   gap: 0.55rem;
   padding: 0.6rem 0.7rem;
-  border: 1px solid #ffd28c42;
+  border: 1px solid color-mix(in srgb, var(--gold) 26%, transparent);
   border-radius: 0.5rem;
-  background: #ffd28c12;
+  background: color-mix(in srgb, var(--gold) 7%, transparent);
   color: ${({ theme }) => theme.primary};
   font-size: 0.875rem;
   font-weight: 700;
@@ -103,7 +103,7 @@ const CopyButton = styled.button`
   transition: background-color 180ms ease;
 
   &:hover {
-    background: #ffd28c26;
+    background: color-mix(in srgb, var(--gold) 15%, transparent);
   }
 
   svg {
@@ -145,7 +145,7 @@ const fieldStyles = css`
   width: 100%;
   min-width: 0;
   padding: 0.75rem 0.85rem;
-  border: 1px solid #8c6579a8;
+  border: 1px solid color-mix(in srgb, var(--muted) 66%, transparent);
   border-radius: 0.55rem;
   background: ${({ theme }) => theme.bg};
   color: ${({ theme }) => theme.text_primary};
