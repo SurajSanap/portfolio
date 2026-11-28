@@ -1,6 +1,10 @@
 import '@testing-library/jest-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
+import { themeEffectTimings } from './components/ThemeTransition';
+import { createSceneAudio } from './components/ThemeTransition/themeClips';
+
+jest.mock('./components/ThemeTransition/themeClips', () => ({ createSceneAudio: jest.fn() }));
 
 test('the motion switch pauses effects and remembers the choice', () => {
   const { unmount } = render(<App />);
@@ -97,3 +101,35 @@ test('quick search opens a matching project and supports browsing the full catal
   fireEvent.click(screen.getByRole('button', { name: 'Next project' }));
   expect(screen.getByRole('dialog', { name: 'IndShield' })).toBeInTheDocument();
 });
+
+test.each([['Doomsday', 'doomsday'], ['Endgame', 'endgame']])(
+  'another theme can replace %s while its audio is still playing',
+  async (label, mode) => {
+    const score = { finished: new Promise(() => {}), stop: jest.fn(), setMuted: jest.fn() };
+    createSceneAudio.mockReturnValueOnce(score);
+    jest.useFakeTimers();
+    try {
+      render(<App />);
+      const picker = screen.getByRole('button', { name: 'Cinematic themes' });
+      fireEvent.click(picker);
+      fireEvent.click(screen.getByRole('menuitemradio', { name: label }));
+      const { buildUp, impact, aftermath } = themeEffectTimings[mode];
+      const reveal = Math.round(impact * 0.42);
+      for (const phase of [buildUp, reveal, impact - reveal, aftermath]) {
+        await act(async () => { jest.advanceTimersByTime(phase); });
+      }
+
+      expect(document.documentElement).toHaveAttribute('data-theme', mode);
+      expect(score.stop).not.toHaveBeenCalled();
+      fireEvent.click(picker);
+      await act(async () => {
+        fireEvent.click(screen.getByRole('menuitemradio', { name: 'Default' }));
+      });
+      expect(score.stop).toHaveBeenCalledTimes(1);
+      expect(document.documentElement).toHaveAttribute('data-theme', 'default');
+    } finally {
+      localStorage.removeItem('portfolio-theme');
+      jest.useRealTimers();
+    }
+  },
+);

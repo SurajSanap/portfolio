@@ -1,0 +1,203 @@
+.assemble-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1700;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.assemble-scene::before,
+.assemble-scene::after {
+  position: absolute;
+  content: '';
+}
+
+.assemble-scene::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, #7139b05c, transparent 55%),
+    radial-gradient(ellipse at center, #20103a57, #10071bea 100%);
+}
+
+.assemble-scene::after,
+.assemble-scene__core::before,
+.assemble-scene__core::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(58vmin, 600px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+}
+
+.assemble-scene::after {
+  border: 1px solid var(--assemble-light);
+  box-shadow: 0 0 36px var(--assemble-violet), inset 0 0 28px #c499fb74;
+}
+
+.assemble-scene__core {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.assemble-scene__core::before {
+  background: conic-gradient(
+    from 12deg, transparent 4%, var(--assemble-violet) 21%, var(--assemble-light) 26%,
+    transparent 43%, var(--assemble-edge) 58%, #f4ca91 67%, transparent 89%
+  );
+  mask-image: radial-gradient(transparent 60%, #0005 63%, #000 65% 68%, transparent 71%);
+}
+
+.assemble-scene__core::after {
+  width: min(68vmin, 720px);
+  rotate: 70deg;
+  background: conic-gradient(
+    from 92deg, transparent 10%, var(--assemble-edge) 19%, transparent 32%,
+    var(--assemble-light) 46%, transparent 49%, var(--assemble-violet) 76%, transparent 92%
+  );
+  mask-image: radial-gradient(transparent 65%, #000 66% 67%, transparent 69%);
+}
+
+.assemble-scene__beacon {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: rotate(var(--beacon-angle));
+  opacity: 0;
+}
+
+.assemble-scene__beacon::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(22vmin, 180px);
+  height: 2px;
+  transform: translateX(20vmin);
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ffe0a6, var(--assemble-light) 17%, transparent);
+  box-shadow: 0 0 14px var(--assemble-violet);
+  content: '';
+}
+
+.assemble-scene__title {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 3;
+  translate: -50% -50%;
+  color: #fff1e0;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 6vw, 5rem);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  text-shadow: 0 0 20px var(--assemble-violet), 0 3px 10px #160828;
+  text-transform: uppercase;
+  opacity: 0;
+}
+
+.assemble-scene[data-phase='buildup']::before {
+  animation: assemble-veil-in var(--assemble-build) ease-out both;
+}
+
+.assemble-scene[data-phase='buildup'] .assemble-scene__core::before,
+.assemble-scene[data-phase='buildup'] .assemble-scene__core::after {
+  animation: assemble-charge var(--assemble-build) ease-out both;
+}
+
+.assemble-scene[data-phase='buildup'] .assemble-scene__beacon {
+  animation: assemble-beacon-in calc(var(--assemble-build) * 0.71) var(--beacon-delay) ease-in both;
+}
+
+.assemble-scene[data-phase='buildup'] .assemble-scene__beacon::after {
+  animation: assemble-beacon-travel calc(var(--assemble-build) * 0.72) var(--beacon-delay) ease-in both;
+}
+
+.assemble-scene[data-phase='impact']::after {
+  animation: assemble-shock var(--assemble-impact) ease-out both;
+}
+
+.assemble-scene[data-phase='impact'] .assemble-scene__core::before,
+.assemble-scene[data-phase='impact'] .assemble-scene__core::after {
+  animation: assemble-portal-open var(--assemble-impact) cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.assemble-scene[data-phase='impact'] .assemble-scene__title {
+  animation: assemble-title-in var(--assemble-impact) ease-out both;
+}
+
+.assemble-scene[data-phase='aftermath']::before {
+  animation: assemble-veil-out var(--assemble-after) ease-out both;
+}
+
+.assemble-scene[data-phase='aftermath'] .assemble-scene__core::before {
+  animation: assemble-portal-tail var(--assemble-after) ease-out both;
+}
+
+.assemble-scene[data-phase='aftermath'] .assemble-scene__title {
+  animation: assemble-title-out min(1400ms, var(--assemble-after)) ease-in both;
+}
+
+@keyframes assemble-veil-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes assemble-charge {
+  0% { transform: scale(0.24) rotate(-160deg); opacity: 0; }
+  35% { opacity: 0.65; }
+  100% { transform: scale(0.78) rotate(-8deg); opacity: 0.92; }
+}
+
+@keyframes assemble-beacon-in {
+  0%, 100% { opacity: 0; }
+  35%, 70% { opacity: 0.95; }
+}
+
+@keyframes assemble-beacon-travel {
+  from { transform: translateX(80vmax) scaleX(2.1); }
+  to { transform: translateX(9vmin) scaleX(0.1); }
+}
+
+@keyframes assemble-shock {
+  0% { transform: scale(0.65); opacity: 0.46; }
+  24% { opacity: 0.85; }
+  100% { transform: scale(3.6); opacity: 0; }
+}
+
+@keyframes assemble-portal-open {
+  from { transform: scale(0.78) rotate(-8deg); opacity: 0.92; }
+  to { transform: scale(1.9) rotate(80deg); opacity: 0.42; }
+}
+
+@keyframes assemble-title-in {
+  0% { opacity: 0; transform: scale(0.82); }
+  50%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes assemble-veil-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes assemble-portal-tail {
+  from { transform: scale(1.9) rotate(80deg); opacity: 0.42; }
+  to { transform: scale(2.8) rotate(148deg); opacity: 0; }
+}
+
+@keyframes assemble-title-out {
+  0%, 22% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.05); }
+}
+
+:root[data-motion='off'] .assemble-scene {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .assemble-scene { display: none; }
+}

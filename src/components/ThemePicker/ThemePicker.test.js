@@ -29,3 +29,29 @@ test('theme menu supports arrow navigation and restores focus when dismissed or 
   expect(onThemeChange).toHaveBeenCalledWith('endgame');
   expect(trigger).toHaveFocus();
 });
+
+test('the active effect can replay and mute remains available while effects are busy', () => {
+  const onThemeChange = jest.fn();
+  const onToggleSound = jest.fn();
+  const themes = [
+    { id: 'infinity-war', label: 'Infinity War', colors: ['#e59a6c', '#f3c17d'], replayable: true },
+  ];
+  const props = {
+    themes, activeTheme: 'infinity-war', onThemeChange, onToggleSound, motionEnabled: true,
+  };
+  const { rerender } = render(<ThemePicker {...props} soundMuted={false} />);
+  const trigger = screen.getByRole('button', { name: 'Cinematic themes' });
+  fireEvent.click(trigger);
+  const replay = screen.getByRole('menuitemradio', { name: 'Infinity War', checked: true });
+  expect(replay).toHaveAccessibleDescription('Replay the scene');
+  fireEvent.click(replay);
+  expect(onThemeChange).toHaveBeenCalledWith('infinity-war');
+
+  rerender(<ThemePicker {...props} soundMuted busy />);
+  fireEvent.click(trigger);
+  const mute = screen.getByRole('menuitemcheckbox', { name: 'Mute effects', checked: true });
+  fireEvent.click(mute);
+  expect(onToggleSound).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getByRole('menuitemradio', { name: 'Infinity War' }));
+  expect(onThemeChange).toHaveBeenCalledTimes(1);
+});

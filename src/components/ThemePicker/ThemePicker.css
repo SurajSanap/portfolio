@@ -38,7 +38,7 @@
   color: var(--gold);
 }
 
-.theme-picker__trigger[aria-disabled='true'] {
+.theme-picker__option[aria-disabled='true'] {
   cursor: wait;
 }
 
@@ -127,6 +127,18 @@
 .theme-picker__check {
   width: 16px;
   height: 16px;
+  color: var(--gold);
+}
+
+.theme-picker__sound {
+  margin-top: 5px;
+  border-top-color: var(--line);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.theme-picker__sound > svg:first-child {
+  justify-self: center;
   color: var(--gold);
 }
 

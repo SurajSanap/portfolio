@@ -1,11 +1,20 @@
-import { createAshMask, createAshOverlay } from './ash';
+import { createSnapVisual } from './snapVisual';
+import { createDoomsdayVisual } from './doomsdayVisual';
+import { createAssembleVisual } from './assembleVisual';
+import { createSceneAudio } from './themeClips';
 import './ThemeTransition.css';
 
-const ashDuration = 920;
-const timedEffects = {
-  doomsday: { duration: 900, revealAt: 430 },
-  'infinity-war': { duration: ashDuration, revealAt: 420 },
-  endgame: { duration: 970, revealAt: 380 },
+// Durations in milliseconds. The Snap waits for a visitor after the blank hold.
+export const themeEffectTimings = {
+  'infinity-war': { buildUp: 1360, crumble: 5450, blank: 2000 },
+  doomsday: { buildUp: 6080, impact: 840, aftermath: 3080 },
+  // The main hit in the full Assemble recording is 10.12 seconds in.
+  endgame: { buildUp: 10120, impact: 1200, aftermath: 4700 },
+};
+
+const phasedVisuals = {
+  doomsday: createDoomsdayVisual,
+  endgame: createAssembleVisual,
 };
 
 function motionAvailable() {
@@ -13,100 +22,194 @@ function motionAvailable() {
     && !window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
 }
 
-function delayWhileVisible(milliseconds) {
-  if (!motionAvailable() || milliseconds <= 0) return Promise.resolve();
+function waitFor(milliseconds, signal) {
+  if (signal.aborted) return Promise.resolve(false);
+
   return new Promise((resolve) => {
-    const finish = () => {
+    const finish = (elapsed) => {
       window.clearTimeout(timer);
-      document.removeEventListener('visibilitychange', finish);
-      resolve();
+      signal.removeEventListener('abort', cancel);
+      resolve(elapsed);
     };
-    const timer = window.setTimeout(finish, milliseconds);
-    document.addEventListener('visibilitychange', finish);
+    const cancel = () => finish(false);
+    const timer = milliseconds === undefined ? undefined : window.setTimeout(() => finish(true), milliseconds);
+    signal.addEventListener('abort', cancel, { once: true });
   });
 }
 
-function createLightOverlay(mode, colors) {
-  const overlay = document.createElement('div');
-  overlay.className = 'theme-transition-light';
-  overlay.dataset.effect = mode;
-  overlay.setAttribute('aria-hidden', 'true');
-  overlay.style.setProperty('--fx-light', colors[0]);
-  overlay.style.setProperty('--fx-mid', colors[1]);
-  overlay.style.setProperty('--fx-tail', colors[2]);
-  if (mode === 'endgame') overlay.appendChild(document.createElement('span'));
-  return overlay;
+function waitForAudio(cue, signal) {
+  if (signal.aborted) return Promise.resolve(false);
+
+  return new Promise((resolve) => {
+    const finish = (completed) => {
+      signal.removeEventListener('abort', cancel);
+      resolve(completed);
+    };
+    const cancel = () => finish(false);
+    signal.addEventListener('abort', cancel, { once: true });
+    cue.then(() => finish(true), () => finish(true));
+  });
 }
 
-async function runTimedEffect(mode, colors, update, ashMask) {
-  const { duration, revealAt } = timedEffects[mode];
-  const root = document.documentElement;
-  const isAsh = mode === 'infinity-war';
-  const dust = isAsh ? createAshOverlay(colors, duration) : null;
-  const overlay = isAsh ? dust?.canvas : createLightOverlay(mode, colors);
-
-  try {
-    root.dataset.themeFx = isAsh ? 'live-ash' : mode;
-    if (ashMask) root.style.setProperty('--theme-ash-mask', ashMask);
-    if (overlay) document.body.appendChild(overlay);
-    dust?.start();
-    await delayWhileVisible(revealAt);
-    await update();
-    await delayWhileVisible(duration - revealAt);
-  } finally {
-    dust?.dispose();
-    overlay?.remove();
-    root.style.removeProperty('--theme-ash-mask');
-    delete root.dataset.themeFx;
-  }
+function setSnapPhase(scene, phase) {
+  document.documentElement.dataset.snapPhase = phase;
+  scene.dataset.phase = phase;
 }
 
-async function runSnapshotAsh(colors, update, ashMask) {
-  const root = document.documentElement;
-  const dust = createAshOverlay(colors, ashDuration);
-  let transition;
-  const skipWhenHidden = () => {
-    if (document.hidden) transition?.skipTransition();
+async function runSnap({ colors, timing, update, controller, score, stopScore }) {
+  const { signal } = controller;
+  const html = document.documentElement;
+  const root = document.getElementById('root');
+  if (!root) return;
+
+  const previousFocus = document.activeElement;
+  const originalScroll = { left: window.scrollX, top: window.scrollY };
+  const pageControls = Array.from(document.body.children).filter((element) => (
+    element instanceof HTMLElement && !element.matches('script, style, link, [inert]')
+  ));
+  const scene = document.createElement('div');
+  scene.className = 'theme-snap-scene';
+  scene.tabIndex = -1;
+  scene.style.setProperty('--snap-build-up', `${timing.buildUp}ms`);
+  scene.style.setProperty('--snap-crumble-time', `${timing.crumble}ms`);
+
+  const restore = () => controller.abort();
+  const listenForEscape = (event) => {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    event.stopPropagation();
+    restore();
   };
-  try {
-    root.dataset.themeFx = 'snapshot-ash';
-    root.style.setProperty('--theme-ash-mask', ashMask);
-    if (dust) document.body.appendChild(dust.canvas);
-    transition = document.startViewTransition(update);
-    transition.ready.then(() => dust?.start(), () => {});
-    document.addEventListener('visibilitychange', skipWhenHidden);
-    await transition.finished;
-  } finally {
-    document.removeEventListener('visibilitychange', skipWhenHidden);
-    dust?.dispose();
-    root.style.removeProperty('--theme-ash-mask');
-    delete root.dataset.themeFx;
-  }
-}
 
-export async function playThemeTransition({ mode, colors = [], apply }) {
-  let result;
-  const update = () => {
-    result ??= Promise.resolve().then(apply);
-    return result;
-  };
-  if (!Object.prototype.hasOwnProperty.call(timedEffects, mode) || !motionAvailable()) return update();
-
+  let visual;
   try {
-    const ashMask = mode === 'infinity-war' ? createAshMask() : null;
-    const canAnimateSnapshot = ashMask && typeof document.startViewTransition === 'function'
-      && window.CSS?.supports('selector(::view-transition-old(root))');
-    if (canAnimateSnapshot) {
-      try {
-        await runSnapshotAsh(colors, update, ashMask);
-      } catch {
-        if (!result) await runTimedEffect(mode, colors, update, ashMask);
-      }
-    } else {
-      await runTimedEffect(mode, colors, update, ashMask);
+    document.body.appendChild(scene);
+    scene.focus({ preventScroll: true });
+    pageControls.forEach((element) => element.setAttribute('inert', ''));
+    window.addEventListener('keydown', listenForEscape, true);
+    if (score?.ready) {
+      setSnapPhase(scene, 'loading');
+      if (!await waitForAudio(score.ready, signal)) return;
     }
-  } catch {
-    // Applying a theme should still work if decorative rendering is unavailable.
+    setSnapPhase(scene, 'buildup');
+
+    if (!await waitFor(timing.buildUp, signal)) return;
+    setSnapPhase(scene, 'crumble');
+    try {
+      visual = createSnapVisual({ root, colors, duration: timing.crumble });
+      visual.start();
+    } catch {
+      // The scene still reaches the blank hold if decorative rendering fails.
+    }
+    if (!await waitFor(timing.crumble, signal)) return;
+    if (score?.finished && !await waitForAudio(score.finished, signal)) return;
+
+    visual?.dispose();
+    visual = null;
+    stopScore();
+    setSnapPhase(scene, 'blank');
+    if (!await waitFor(timing.blank, signal)) return;
+
+    setSnapPhase(scene, 'restore');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-snap-restore';
+    button.textContent = 'Restore Portfolio';
+    button.addEventListener('click', restore, { once: true });
+    scene.appendChild(button);
+    button.focus({ preventScroll: true });
+    await waitFor(undefined, signal);
+  } finally {
+    try {
+      update();
+    } finally {
+      visual?.dispose();
+      window.removeEventListener('keydown', listenForEscape, true);
+      scene.remove();
+      pageControls.forEach((element) => element.removeAttribute('inert'));
+      try {
+        if (window.scrollX !== originalScroll.left || window.scrollY !== originalScroll.top) {
+          window.scrollTo(originalScroll.left, originalScroll.top);
+        }
+      } finally {
+        delete html.dataset.snapPhase;
+      }
+      if (previousFocus instanceof HTMLElement && previousFocus.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    }
   }
-  return update();
+}
+
+async function runPhasedVisual({ mode, colors, timing, update, signal }) {
+  const visual = phasedVisuals[mode]({ colors, timing });
+  const revealAt = Math.round(timing.impact * 0.42);
+  try {
+    if (!await waitFor(timing.buildUp, signal)) return;
+    visual.impact();
+    if (!await waitFor(revealAt, signal)) return;
+    update();
+    if (!await waitFor(timing.impact - revealAt, signal)) return;
+    visual.aftermath();
+    await waitFor(timing.aftermath, signal);
+  } finally {
+    visual.dispose();
+  }
+}
+
+export async function playThemeTransition({
+  mode, colors = [], apply, muted = false, onScore, onVisualComplete, signal,
+}) {
+  let applied = false;
+  const update = () => {
+    if (applied) return;
+    applied = true;
+    apply();
+  };
+  const timing = Object.prototype.hasOwnProperty.call(themeEffectTimings, mode) && themeEffectTimings[mode];
+  if (!timing || signal?.aborted || !motionAvailable()) {
+    update();
+    return;
+  }
+
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const cancelWhenHidden = () => {
+    if (document.hidden) cancel();
+  };
+  signal?.addEventListener('abort', cancel, { once: true });
+  document.addEventListener('visibilitychange', cancelWhenHidden);
+
+  let score;
+  const stopScore = () => {
+    if (!score) return;
+    score.stop();
+    score = null;
+    onScore?.(null);
+  };
+
+  try {
+    try {
+      score = createSceneAudio(mode, { muted, timing });
+    } catch {
+      // Sound is optional and never changes the scene's timing.
+    }
+    onScore?.(score);
+    const options = { mode, colors, timing, update, controller, score, stopScore, signal: controller.signal };
+    if (mode === 'infinity-war') {
+      await runSnap(options);
+    } else {
+      if (score?.ready && !await waitForAudio(score.ready, options.signal)) return;
+      await runPhasedVisual(options);
+      if (!options.signal.aborted) {
+        onVisualComplete?.();
+        if (score?.finished) await waitForAudio(score.finished, options.signal);
+      }
+    }
+  } finally {
+    stopScore();
+    signal?.removeEventListener('abort', cancel);
+    document.removeEventListener('visibilitychange', cancelWhenHidden);
+    update();
+  }
 }

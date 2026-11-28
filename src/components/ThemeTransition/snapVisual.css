@@ -1,0 +1,41 @@
+.theme-snap-dust {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+[data-snap-crumble] {
+  animation: portfolio-snap-clip var(--snap-crumble-duration) linear var(--snap-crumble-delay) forwards !important;
+}
+
+@supports (mask-image: linear-gradient(black, transparent)) {
+  [data-snap-crumble='mask'] {
+    mask-image: var(--snap-crumble-mask);
+    /* The canvas uses this same sweep distance in ash.js. */
+    mask-size: 260% 100%;
+    mask-position: left center;
+    mask-repeat: no-repeat;
+    animation-name: portfolio-snap-mask !important;
+  }
+}
+
+@keyframes portfolio-snap-mask {
+  from { mask-position: left center; }
+  to { mask-position: right center; visibility: hidden; }
+}
+
+@keyframes portfolio-snap-clip {
+  0%, 10% {
+    clip-path: polygon(0 0, 100% 0, 100% 18%, 100% 34%, 100% 52%, 100% 69%, 100% 84%, 100% 100%, 0 100%);
+  }
+  50% {
+    clip-path: polygon(0 0, 51% 0, 43% 18%, 57% 34%, 44% 52%, 61% 69%, 47% 84%, 53% 100%, 0 100%);
+  }
+  92%, 100% {
+    clip-path: polygon(0 0, 0 0, 0 18%, 0 34%, 0 52%, 0 69%, 0 84%, 0 100%, 0 100%);
+    visibility: hidden;
+  }
+}

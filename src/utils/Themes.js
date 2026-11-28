@@ -1,5 +1,6 @@
 function createPortfolioTheme({
   id, label, description, colors, background, layer, surface, raised, foreground, muted, line, heroName,
+  replayable = false,
 }) {
   const [coral, gold, orchid, mint] = colors;
   return {
@@ -7,6 +8,7 @@ function createPortfolioTheme({
     label,
     description,
     colors,
+    replayable,
     variables: {
       '--background': background,
       '--layer': layer,
@@ -57,6 +59,7 @@ export const portfolioThemes = [
     id: 'doomsday',
     label: 'Doomsday',
     description: 'Emerald light and dark metal',
+    replayable: true,
     colors: ['#74dfa5', '#c0e3a5', '#a9d4c0', '#f2d69b'],
     background: '#0b1411',
     layer: '#111e18',
@@ -70,7 +73,8 @@ export const portfolioThemes = [
   {
     id: 'infinity-war',
     label: 'Infinity War',
-    description: 'Amber embers and drifting ash',
+    description: 'Amber ash. Press Esc to restore.',
+    replayable: true,
     colors: ['#e59a6c', '#f3c17d', '#e0aa93', '#ead1a8'],
     background: '#19110c',
     layer: '#221710',
@@ -84,7 +88,8 @@ export const portfolioThemes = [
   {
     id: 'endgame',
     label: 'Endgame',
-    description: 'Violet light and a cosmic portal',
+    description: 'Assemble through a violet portal',
+    replayable: true,
     colors: ['#c499fb', '#e8c4ff', '#a89af8', '#f0a7db'],
     background: '#110b1a',
     layer: '#180e27',

@@ -1,0 +1,294 @@
+.doom-scene {
+  position: fixed;
+  z-index: 1700;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.doom-scene > div {
+  position: absolute;
+  inset: 0;
+}
+
+.doom-scene__veil {
+  background:
+    radial-gradient(ellipse at 50% 42%, #39634755 0%, transparent 57%),
+    radial-gradient(ellipse at 50% 43%, #02150e1a 14%, #020a06f0 100%);
+  opacity: 0;
+}
+
+.doom-scene__mesh {
+  background:
+    repeating-linear-gradient(0deg, #acd9bb2c 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, #acd9bb30 0 1px, transparent 1px 64px);
+  mask-image: radial-gradient(ellipse at 50% 51%, #000, transparent 72%);
+  transform-origin: 50% 58%;
+  opacity: 0;
+}
+
+.doom-scene__occlusion {
+  background: radial-gradient(ellipse at 50% 47%, #214433 0%, #0e231a 40%, #060e0a 87%);
+  clip-path: inset(0 50%);
+}
+
+.doom-scene__armor-left,
+.doom-scene__armor-right {
+  --armor-edge: 232deg;
+  background:
+    repeating-linear-gradient(103deg, #b7e3c810 0 1px, transparent 2px 9px),
+    repeating-linear-gradient(13deg, transparent 0 88px, #567e6926 89px 91px, transparent 92px 106px),
+    linear-gradient(var(--armor-edge), #8dd9ac 0%, #2b5a43 30%, #101e17 58%, #09110d 94%);
+  opacity: 0;
+}
+
+.doom-scene__armor-left {
+  --armor-travel: -69%;
+  clip-path: polygon(
+    0 0, 57% 0, 53.5% 13%, 56.2% 23%, 49.3% 39%, 51.9% 47%,
+    47.2% 59%, 49.5% 70%, 43% 84%, 45.5% 94%, 43% 100%, 0 100%
+  );
+}
+
+.doom-scene__armor-right {
+  --armor-edge: 52deg;
+  --armor-travel: 69%;
+  clip-path: polygon(
+    57% 0, 100% 0, 100% 100%, 43% 100%, 45.5% 94%, 43% 84%,
+    49.5% 70%, 47.2% 59%, 51.9% 47%, 49.3% 39%, 56.2% 23%, 53.5% 13%
+  );
+}
+
+.doom-scene__armor-left::before,
+.doom-scene__armor-right::before {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(138deg, transparent 29%, #b2e3c527 29.3%, transparent 52%),
+    linear-gradient(41deg, transparent 5%, #020c0666 5.5% 41%, #dcf4e22e 41.4%, transparent 42%);
+  content: '';
+}
+
+.doom-scene__armor-right::before {
+  transform: scaleX(-1);
+}
+
+.doom-scene__fracture {
+  opacity: 0;
+  transform-origin: 50% 48%;
+  filter: drop-shadow(0 0 8px var(--doom-emerald));
+}
+
+.doom-scene__fracture canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.doom-scene__fracture[data-drawn] canvas {
+  opacity: 1;
+}
+
+.doom-scene__fracture:not([data-drawn])::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--doom-emerald), var(--doom-mint) 54%, var(--doom-metal));
+  clip-path: polygon(
+    57% 0, 53.7% 13%, 56.4% 23%, 49.5% 39%, 52.1% 47%, 47.4% 59%, 49.7% 70%,
+    43.2% 84%, 45.7% 94%, 43% 100%, 42.4% 100%, 45.1% 94%, 42.6% 84%, 49.1% 70%,
+    46.8% 59%, 51.5% 47%, 48.9% 39%, 55.8% 23%, 53.1% 13%, 56.4% 0
+  );
+  content: '';
+}
+
+.doom-scene__pressure::before,
+.doom-scene__pressure::after {
+  position: absolute;
+  inset: 48% auto auto 50%;
+  width: 128vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 2px solid var(--doom-emerald);
+  border-radius: 50%;
+  box-shadow: inset 0 0 54px #7bd6a142, 0 0 44px #7bd6a146;
+  content: '';
+  opacity: 0;
+}
+
+.doom-scene__pressure::after {
+  border-width: 1px;
+  border-color: var(--doom-metal);
+}
+
+.doom-scene__debris span {
+  position: absolute;
+  top: var(--fragment-y);
+  left: var(--fragment-x);
+  width: var(--fragment-size);
+  aspect-ratio: 1;
+  background:
+    linear-gradient(144deg, var(--fragment-color), #699b7b 22%, #203629 45%, #071611 83%);
+  clip-path: polygon(46% 0, 100% 29%, 67% 99%, 0 76%, 16% 30%);
+  opacity: 0;
+}
+
+.doom-scene[data-phase='buildup'] .doom-scene__veil {
+  animation: doom-charge var(--doom-buildup) ease-in both;
+}
+
+.doom-scene[data-phase='buildup'] .doom-scene__mesh {
+  animation: doom-mesh var(--doom-buildup) ease-out both;
+}
+
+.doom-scene[data-phase='buildup'] .doom-scene__fracture {
+  animation: doom-fracture-charge var(--doom-buildup) cubic-bezier(0.24, 0.48, 0.45, 0.94) both;
+}
+
+.doom-scene[data-phase='impact'] .doom-scene__veil {
+  animation: doom-concussion var(--doom-impact) linear both;
+}
+
+.doom-scene[data-phase='impact'] .doom-scene__mesh {
+  animation: doom-mesh-strike var(--doom-impact) ease-out both;
+}
+
+.doom-scene[data-phase='impact'] .doom-scene__fracture {
+  animation: doom-fracture-strike var(--doom-impact) ease-out both;
+}
+
+.doom-scene[data-phase='impact'] .doom-scene__occlusion {
+  animation: doom-seal var(--doom-impact) linear both;
+}
+
+.doom-scene[data-phase='impact'] :is(.doom-scene__armor-left, .doom-scene__armor-right) {
+  animation: doom-armor var(--doom-impact) linear both;
+}
+
+.doom-scene:is([data-phase='impact'], [data-phase='aftermath']) .doom-scene__pressure::before {
+  animation: doom-pressure var(--doom-impact) cubic-bezier(0.18, 0.64, 0.32, 1) both;
+}
+
+.doom-scene:is([data-phase='impact'], [data-phase='aftermath']) .doom-scene__pressure::after {
+  animation: doom-echo calc(var(--doom-impact) + var(--doom-aftermath) * 0.38)
+    ease-out calc(var(--doom-impact) * 0.23) both;
+}
+
+.doom-scene:is([data-phase='impact'], [data-phase='aftermath']) .doom-scene__debris span {
+  animation: doom-debris-fall calc(var(--doom-impact) + var(--doom-aftermath) * 0.79)
+    cubic-bezier(0.14, 0.59, 0.3, 1) calc(var(--doom-impact) * var(--fragment-delay)) both;
+}
+
+.doom-scene[data-phase='aftermath'] .doom-scene__veil {
+  animation: doom-air-clears var(--doom-aftermath) ease-out both;
+}
+
+.doom-scene[data-phase='aftermath'] .doom-scene__mesh {
+  animation: doom-metal-residue var(--doom-aftermath) ease-out both;
+}
+
+.doom-scene[data-phase='aftermath'] .doom-scene__fracture {
+  animation: doom-fracture-cools var(--doom-aftermath) ease-out both;
+}
+
+@keyframes doom-charge {
+  0% { opacity: 0; }
+  38% { opacity: 0.35; }
+  100% { opacity: 0.92; }
+}
+
+@keyframes doom-mesh {
+  0%, 12% { opacity: 0; transform: scale(1.1) rotate(-6deg); }
+  100% { opacity: 0.4; transform: scale(1) rotate(-6deg); }
+}
+
+@keyframes doom-fracture-charge {
+  0%, 8% { opacity: 0; clip-path: inset(48% 0 52% 0); }
+  43% { opacity: 0.65; clip-path: inset(20% 0 30% 0); }
+  100% { opacity: 0.88; clip-path: inset(0); }
+}
+
+@keyframes doom-concussion {
+  0%, 21% { opacity: 0.92; }
+  100% { opacity: 0.72; }
+}
+
+@keyframes doom-mesh-strike {
+  0% { opacity: 0.4; transform: scale(1) rotate(-6deg); }
+  24% { opacity: 0.63; transform: scale(1.035) rotate(-6deg); }
+  100% { opacity: 0.31; transform: scale(1.032) rotate(-6deg); }
+}
+
+@keyframes doom-fracture-strike {
+  0% { opacity: 0.88; transform: scale(1); }
+  26% { opacity: 1; transform: scale(1.022); }
+  100% { opacity: 0.56; transform: scale(1.008); }
+}
+
+@keyframes doom-seal {
+  0% { clip-path: inset(0 50%); }
+  /* Full coverage while the controller swaps the site palette at 42%. */
+  32%, 57% { clip-path: inset(0); opacity: 1; }
+  100% { clip-path: inset(0 49%); opacity: 0; }
+}
+
+@keyframes doom-armor {
+  0% { transform: translateX(var(--armor-travel)); opacity: 0; }
+  27% { transform: translateX(0); opacity: 1; }
+  36% { transform: translateX(calc(var(--armor-travel) * 0.024)); }
+  45%, 56% { transform: translateX(0); opacity: 1; }
+  100% { transform: translateX(var(--armor-travel)); opacity: 0; }
+}
+
+@keyframes doom-pressure {
+  0% { opacity: 0; transform: scale(0.08); }
+  26% { opacity: 0.77; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@keyframes doom-echo {
+  0% { opacity: 0; transform: scale(0.16); }
+  20% { opacity: 0.46; }
+  100% { opacity: 0; transform: scale(1.34); }
+}
+
+@keyframes doom-air-clears {
+  0% { opacity: 0.72; }
+  46% { opacity: 0.37; }
+  100% { opacity: 0; }
+}
+
+@keyframes doom-metal-residue {
+  0% { opacity: 0.31; transform: scale(1.032) rotate(-6deg); }
+  100% { opacity: 0; transform: scale(1.09) rotate(-8deg); }
+}
+
+@keyframes doom-fracture-cools {
+  0% { opacity: 0.56; transform: scale(1.008); }
+  26% { opacity: 0.28; }
+  100% { opacity: 0; transform: scale(0.97); }
+}
+
+@keyframes doom-debris-fall {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.91); }
+  10% { opacity: 0.95; }
+  52% { opacity: 0.42; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--fragment-drift), var(--fragment-fall)) rotate(var(--fragment-spin)) scale(0.2);
+  }
+}
+
+@media (max-width: 580px) {
+  .doom-scene__armor-left { --armor-travel: -88%; }
+  .doom-scene__armor-right { --armor-travel: 88%; }
+}
+
+:root[data-motion='off'] .doom-scene {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doom-scene { display: none; }
+}
