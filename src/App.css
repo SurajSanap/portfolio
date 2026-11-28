@@ -80,3 +80,14 @@ button, input, textarea, select {
     scroll-behavior: auto;
   }
 }
+
+html[data-motion='off'] {
+  scroll-behavior: auto;
+}
+
+html[data-motion='off'] body *,
+html[data-motion='off'] body *::before,
+html[data-motion='off'] body *::after {
+  animation: none !important;
+  transition: none !important;
+}

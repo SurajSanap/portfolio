@@ -57,7 +57,7 @@ const Category = styled.article`
   }
 
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    &:hover {
+    html:not([data-motion='off']) &:hover {
       transform: translateY(-4px);
     }
   }

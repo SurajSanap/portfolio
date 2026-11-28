@@ -225,7 +225,7 @@ const Action = styled.a`
   }
 `;
 
-const ProjectDetails = ({ openModal, setOpenModal }) => {
+const ProjectDetails = ({ openModal, setOpenModal, motionEnabled = true }) => {
   const contentRef = useRef(null);
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const project = openModal?.project;
@@ -255,7 +255,7 @@ const ProjectDetails = ({ openModal, setOpenModal }) => {
       open
       onClose={close}
       aria-labelledby="project-details-title"
-      transitionDuration={reduceMotion ? 0 : 200}
+      transitionDuration={motionEnabled && !reduceMotion ? 200 : 0}
     >
       <Controls>
         <Position>

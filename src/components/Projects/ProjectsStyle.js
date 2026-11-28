@@ -91,6 +91,13 @@ export const ProjectCount = styled.span`
   white-space: nowrap;
 `;
 
+export const ViewControls = styled.div`
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.9rem;
+`;
+
 export const CardContainer = styled.div`
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

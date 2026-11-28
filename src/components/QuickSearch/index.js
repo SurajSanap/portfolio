@@ -16,7 +16,7 @@ const entries = [
   })),
 ];
 
-function QuickSearch({ open, onClose, onProject }) {
+function QuickSearch({ open, onClose, onProject, motionEnabled = true }) {
   const [query, setQuery] = useState('');
   const input = useRef(null);
   const resultsList = useRef(null);
@@ -76,7 +76,7 @@ function QuickSearch({ open, onClose, onProject }) {
       aria-labelledby="quick-search-title"
       PaperProps={{ className: 'quick-search' }}
       TransitionProps={{ onExited: completeSelection }}
-      transitionDuration={reduceMotion ? 0 : { enter: 180, exit: 120 }}
+      transitionDuration={motionEnabled && !reduceMotion ? { enter: 180, exit: 120 } : 0}
       onKeyDown={handleResultKeys}
     >
       <div className="quick-search__header">

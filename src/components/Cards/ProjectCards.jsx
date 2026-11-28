@@ -87,7 +87,7 @@ const Card = styled.button`
   }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    &:hover ${Artwork} img {
+    html:not([data-motion='off']) &:hover ${Artwork} img {
       transform: scale(1.04);
     }
   }

@@ -58,3 +58,32 @@ test('project details navigation follows the active filter and wraps at the end'
 
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
+
+test('the project atlas follows the filters and opens the selected project with its visible peers', () => {
+  const openProject = jest.fn();
+  render(
+    <ThemeProvider theme={darkTheme}>
+      <Projects setOpenModal={openProject} />
+    </ThemeProvider>
+  );
+
+  fireEvent.click(screen.getByRole('button', { name: 'Atlas' }));
+  expect(screen.getByRole('button', { name: 'College.ai' })).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(screen.getByRole('button', { name: 'MACHINE LEARNING' }));
+  expect(screen.queryByRole('button', { name: 'College.ai' })).not.toBeInTheDocument();
+
+  const shadow = screen.getByRole('button', { name: 'Shadow' });
+  fireEvent.click(shadow);
+  expect(shadow).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('heading', { name: 'Shadow' })).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: 'View Shadow project details' }));
+  const selection = openProject.mock.calls[0][0];
+  expect(selection.state).toBe(true);
+  expect(selection.project.title).toBe('Shadow');
+  expect(selection.projects.map(({ title }) => title)).toEqual(['CultiVision', 'My Future Stock', 'Shadow', 'IndShield']);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
+  expect(screen.queryByRole('heading', { name: 'Project atlas' })).not.toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'View IndShield project details' })).toBeInTheDocument();
+});

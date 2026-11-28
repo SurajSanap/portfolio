@@ -2,6 +2,7 @@ import React from 'react';
 import { MdGridView, MdOutlineDescription } from 'react-icons/md';
 import { Bio } from '../../data/constants';
 import HeroImg from '../../images/HeroImage.jpg';
+import OrbitField from './OrbitField';
 import {
   Actions,
   HeroAction,
@@ -18,30 +19,8 @@ import {
   Title,
 } from './HeroStyle';
 
-function movePortraitLight(event) {
-  if (event.pointerType !== 'mouse') return;
-
-  const stage = event.currentTarget;
-  const { left, top, width, height } = stage.getBoundingClientRect();
-  const horizontal = (event.clientX - left) / width;
-  const vertical = (event.clientY - top) / height;
-
-  stage.style.setProperty('--light-x', `${horizontal * 100}%`);
-  stage.style.setProperty('--light-y', `${vertical * 100}%`);
-  stage.style.setProperty('--tilt-x', `${(0.5 - vertical) * 7}deg`);
-  stage.style.setProperty('--tilt-y', `${(horizontal - 0.5) * 7}deg`);
-}
-
-function resetPortraitLight(event) {
-  const { style } = event.currentTarget;
-  style.removeProperty('--light-x');
-  style.removeProperty('--light-y');
-  style.removeProperty('--tilt-x');
-  style.removeProperty('--tilt-y');
-}
-
-const HeroSection = () => (
-  <HeroContainer id="about" aria-labelledby="hero-title">
+const HeroSection = ({ motionEnabled = false }) => (
+  <HeroContainer id="about" aria-labelledby="hero-title" data-hero-motion={motionEnabled ? 'on' : 'off'}>
     <HeroInnerContainer>
       <HeroCopy>
         <JobTitle>Associate Software Engineer at Amdocs</JobTitle>
@@ -62,11 +41,12 @@ const HeroSection = () => (
         </Actions>
       </HeroCopy>
 
-      <PortraitStage onPointerMove={movePortraitLight} onPointerLeave={resetPortraitLight}>
+      <PortraitStage>
         <Portrait>
           <PortraitGrid aria-hidden="true" />
           <PortraitOrbit aria-hidden="true" />
           <PortraitImage src={HeroImg} alt={`Portrait of ${Bio.name}`} width="2998" height="2998" />
+          {motionEnabled && <OrbitField />}
         </Portrait>
       </PortraitStage>
     </HeroInnerContainer>

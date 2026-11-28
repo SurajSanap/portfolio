@@ -1,4 +1,9 @@
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
+
+const settleHeading = keyframes`
+  from { opacity: 0.72; transform: translateY(0.22em); }
+  to { opacity: 1; transform: translateY(0); }
+`;
 
 export const Section = styled.section`
   padding: clamp(4.5rem, 9vw, 8rem) var(--page-gutter, clamp(20px, 5vw, 64px));
@@ -44,6 +49,14 @@ export const SectionTitle = styled.h2`
   letter-spacing: -0.065em;
   line-height: 0.98;
   text-wrap: balance;
+
+  @supports (animation-timeline: view()) and (animation-range: entry 0% cover 23%) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: ${settleHeading} 1ms ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 23%;
+    }
+  }
 `;
 
 export const SectionSummary = styled.p`

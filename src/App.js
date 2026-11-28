@@ -1,5 +1,6 @@
 import { ThemeProvider } from "styled-components";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { darkTheme } from './utils/Themes.js'
 import Navbar from "./components/Navbar";
 import './App.css';
@@ -13,9 +14,38 @@ import Education from "./components/Education";
 import ProjectDetails from "./components/ProjectDetails";
 import QuickSearch from "./components/QuickSearch";
 
+const motionPreferenceKey = 'portfolio-motion';
+
+function readMotionPreference() {
+  try {
+    return window.localStorage.getItem(motionPreferenceKey) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
 function App() {
   const [openModal, setOpenModal] = useState({ state: false, project: null });
   const [searchOpen, setSearchOpen] = useState(false);
+  const [motionAllowed, setMotionAllowed] = useState(readMotionPreference);
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+  const motionEnabled = motionAllowed && !reduceMotion;
+
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    root.dataset.motion = motionEnabled ? 'on' : 'off';
+    return () => { delete root.dataset.motion; };
+  }, [motionEnabled]);
+
+  const toggleMotion = () => {
+    const next = !motionAllowed;
+    setMotionAllowed(next);
+    try {
+      window.localStorage.setItem(motionPreferenceKey, next ? 'on' : 'off');
+    } catch {
+      // The control still works when browser storage is disabled.
+    }
+  };
 
   useEffect(() => {
     const handleShortcut = (event) => {
@@ -36,9 +66,13 @@ function App() {
   return (
     <ThemeProvider theme={darkTheme}>
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar onSearch={() => setSearchOpen(true)} />
+      <Navbar
+        onSearch={() => setSearchOpen(true)}
+        motionEnabled={motionEnabled}
+        onToggleMotion={reduceMotion ? undefined : toggleMotion}
+      />
       <main id="main-content" tabIndex={-1}>
-        <HeroSection />
+        <HeroSection motionEnabled={motionEnabled} />
         <Projects setOpenModal={setOpenModal} />
         <Experience />
         <Skills />
@@ -48,10 +82,13 @@ function App() {
       <Footer />
       <QuickSearch
         open={searchOpen}
+        motionEnabled={motionEnabled}
         onClose={() => setSearchOpen(false)}
         onProject={(project) => setOpenModal({ state: true, project })}
       />
-      {openModal.state && <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} />}
+      {openModal.state && (
+        <ProjectDetails openModal={openModal} setOpenModal={setOpenModal} motionEnabled={motionEnabled} />
+      )}
     </ThemeProvider>
   );
 }

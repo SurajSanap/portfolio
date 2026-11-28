@@ -164,6 +164,28 @@ export const SourceLink = styled.a`
   }
 `;
 
+export const MotionControl = styled.button`
+  ${control}
+  &[aria-pressed='false'] { color: var(--mint); }
+
+  ${({ $mobile }) => $mobile ? css`
+    display: none;
+    @media (max-width: 900px) {
+      display: inline-flex;
+      justify-content: start;
+      gap: 8px;
+      padding: 0 9px;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 700;
+    }
+  ` : css`
+    @media (max-width: 900px) {
+      display: none;
+    }
+  `}
+`;
+
 export const MenuToggle = styled.button`
   ${control}
   display: none;

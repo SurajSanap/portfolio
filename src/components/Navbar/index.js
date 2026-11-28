@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
-import { FiGithub, FiMenu, FiSearch, FiX } from 'react-icons/fi';
+import { FiGithub, FiMenu, FiPause, FiPlay, FiSearch, FiX } from 'react-icons/fi';
 import { Bio } from '../../data/constants';
 import { sections } from '../navigation';
 import {
   Brand, Header, HeaderInner, MobileGitHub, MenuToggle,
-  NavActions, NavItems, NavLink, SearchButton, SourceLink,
+  MotionControl, NavActions, NavItems, NavLink, SearchButton, SourceLink,
 } from './NavbarStyledComponent';
 
 const navSections = sections.slice(1);
 
-function Navbar({ onSearch }) {
+function Navbar({ onSearch, motionEnabled, onToggleMotion }) {
   const [active, setActive] = useState('about');
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef(null);
+  const menu = useRef(null);
   const menuToggle = useRef(null);
 
   useEffect(() => {
@@ -54,7 +55,13 @@ function Navbar({ onSearch }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (menuOpen) menu.current.querySelector('a')?.focus();
+  }, [menuOpen]);
+
   const closeMenu = () => setMenuOpen(false);
+  const motionLabel = motionEnabled ? 'Pause motion effects' : 'Resume motion effects';
+  const MotionIcon = motionEnabled ? FiPause : FiPlay;
 
   const handleEscape = (event) => {
     if (menuOpen && event.key === 'Escape') {
@@ -70,7 +77,7 @@ function Navbar({ onSearch }) {
           <span aria-hidden="true">S<span>.</span></span>
           {Bio.name}
         </Brand>
-        <NavItems id="primary-navigation" aria-label="Primary" $open={menuOpen}>
+        <NavItems ref={menu} id="primary-navigation" aria-label="Primary" $open={menuOpen}>
           {navSections.map(({ id, label }) => (
             <NavLink
               key={id}
@@ -84,6 +91,11 @@ function Navbar({ onSearch }) {
           <MobileGitHub href={Bio.github} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
             <FiGithub aria-hidden="true" /> GitHub
           </MobileGitHub>
+          {onToggleMotion && (
+            <MotionControl type="button" aria-pressed={motionEnabled} onClick={onToggleMotion} $mobile>
+              <MotionIcon aria-hidden="true" /> Motion effects
+            </MotionControl>
+          )}
         </NavItems>
         <NavActions>
           <SearchButton
@@ -102,6 +114,17 @@ function Navbar({ onSearch }) {
           <SourceLink href={Bio.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <FiGithub aria-hidden="true" />
           </SourceLink>
+          {onToggleMotion && (
+            <MotionControl
+              type="button"
+              aria-label="Motion effects"
+              title={motionLabel}
+              aria-pressed={motionEnabled}
+              onClick={onToggleMotion}
+            >
+              <MotionIcon aria-hidden="true" />
+            </MotionControl>
+          )}
           <MenuToggle
             ref={menuToggle}
             type="button"

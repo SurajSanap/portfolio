@@ -11,11 +11,6 @@ const rise = keyframes`
   }
 `;
 
-const sweep = keyframes`
-  from { transform: rotate(-42deg); }
-  to { transform: rotate(24deg); }
-`;
-
 export const HeroContainer = styled.section`
   position: relative;
   isolation: isolate;
@@ -48,7 +43,9 @@ export const HeroCopy = styled.div`
   z-index: 1;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: ${rise} 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    [data-hero-motion='on'] & {
+      animation: ${rise} 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   }
 `;
 
@@ -150,10 +147,11 @@ export const PortraitStage = styled.div`
   width: 100%;
   max-width: 450px;
   justify-self: end;
-  perspective: 950px;
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: ${rise} 760ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    [data-hero-motion='on'] & {
+      animation: ${rise} 760ms 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
   }
 
   @media (max-width: 760px) {
@@ -170,13 +168,25 @@ export const Portrait = styled.div`
   border: 1px solid rgba(168, 193, 255, 0.22);
   border-radius: 22px;
   background:
-    radial-gradient(ellipse at var(--light-x, 63%) var(--light-y, 25%), rgba(111, 134, 239, 0.26), transparent 68%),
-    linear-gradient(145deg, #141e32, #0e222a 66%, #101a27);
+    radial-gradient(ellipse at var(--light-x, 55%) var(--light-y, 38%), rgba(111, 134, 239, 0.28), transparent 65%),
+    radial-gradient(ellipse at 8% 70%, rgba(57, 192, 173, 0.13), transparent 57%),
+    linear-gradient(145deg, #141e32, #101b2b 64%, #0a101d);
   box-shadow: 0 32px 85px rgba(1, 5, 15, 0.38), inset 0 0 42px rgba(122, 150, 255, 0.05);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, transparent 31%, #70f6cf80);
+    box-shadow: inset 0 0 25px #a2a9ff99;
+    opacity: var(--pulse-glow, 0);
+  }
 
   &::after {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     inset: 13px;
     content: '';
     pointer-events: none;
@@ -187,16 +197,6 @@ export const Portrait = styled.div`
       linear-gradient(#9cc4dc, #9cc4dc) bottom right / 1px 17px;
     background-repeat: no-repeat;
     opacity: 0.75;
-  }
-
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
-    transition: transform 200ms ease-out;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    --light-x: 63%;
-    --light-y: 25%;
   }
 `;
 
@@ -213,14 +213,14 @@ export const PortraitGrid = styled.div`
 
 export const PortraitOrbit = styled.div`
   position: absolute;
-  inset: 13% 12% 12%;
+  inset: 7% 12.5% 21%;
   border: 1px solid rgba(167, 206, 248, 0.28);
   border-radius: 50%;
-  transform: rotate(24deg);
+  transform: rotate(-18deg);
 
   &::before {
     position: absolute;
-    inset: -10%;
+    inset: -9%;
     border: 1px dashed rgba(167, 206, 248, 0.17);
     border-radius: inherit;
     content: '';
@@ -237,9 +237,48 @@ export const PortraitOrbit = styled.div`
     box-shadow: 0 0 17px 2px rgba(112, 246, 207, 0.56);
     content: '';
   }
+`;
 
-  @media (prefers-reduced-motion: no-preference) {
-    animation: ${sweep} 1.45s 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+export const OrbitCanvas = styled.canvas`
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+`;
+
+export const PulseButton = styled.button`
+  position: absolute;
+  right: clamp(16px, 4.5%, 22px);
+  bottom: clamp(16px, 4.5%, 22px);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #70f6cf66;
+  border-radius: 8px;
+  color: #d4fff2;
+  background: #0c1926ed;
+  box-shadow: 0 4px 22px #04081366;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+    color: ${({ theme }) => theme.primary};
+  }
+
+  &:hover {
+    color: #f0fff9;
+    background: #142c34;
+    border-color: ${({ theme }) => theme.primary};
   }
 `;
 
