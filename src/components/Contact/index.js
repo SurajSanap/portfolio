@@ -15,7 +15,7 @@ import {
 
 const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID?.trim() || 'service_j2ijg8o';
 const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID?.trim() || 'template_9jzmeqa';
-const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY?.trim() || 'Szn9ggGW_R36Yg0As';
+const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY?.trim() || '5CV0b7ULdOw_IJtzc';
 
 function draftEmail(form) {
   const fields = new FormData(form);
