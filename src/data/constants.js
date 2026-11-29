@@ -155,8 +155,8 @@ export const projects = [
     "description": "A Flask web app that analyzes live CCTV feeds for safety gear and restricted-zone activity, with gesture-triggered emergency alerts. It uses YOLOv8, MediaPipe, and OpenCV for real-time detection.",
     "image": indShieldImage,
     "tags": ["Python", "Flask", "YOLOv8", "MediaPipe", "OpenCV", "SQL"],
-    "github": "https://github.com/SurajSanap/IndShield",
-    "webapp": "https://github.com/SurajSanap/IndShield" // Replace with the actual live link if available
+    "github": "https://github.com/SurajSanap/IndShield_Intro",
+    "webapp": "https://github.com/SurajSanap/IndShield_Intro" // Replace with the actual live link if available
   },
   
   
