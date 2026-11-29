@@ -163,7 +163,9 @@ export const Actions = styled.div`
   margin-top: 30px;
 `;
 
-export const HeroAction = styled.a`
+export const HeroAction = styled.a.attrs(({ $primary }) => ({
+  'data-primary': $primary ? '' : undefined,
+}))`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,17 +205,26 @@ export const HeroAction = styled.a`
 
   [data-hero-theme='default'] & {
     border-radius: 0.7rem;
-    background: ${({ $primary }) => $primary ? 'var(--gold)' : 'var(--surface)'};
-    box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-soft)' : 'none'};
+    background: var(--surface);
 
     &:hover {
       border-color: var(--orchid);
-      background: ${({ $primary }) => $primary ? 'var(--orchid)' : 'var(--raised)'};
-      box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-raised)' : 'none'};
+      background: var(--raised);
+      box-shadow: none;
     }
 
     &:focus-visible {
       outline-color: var(--orchid);
+    }
+
+    &[data-primary] {
+      background: var(--gold);
+      box-shadow: var(--shadow-soft);
+
+      &:hover {
+        background: var(--orchid);
+        box-shadow: var(--shadow-raised);
+      }
     }
   }
 `;

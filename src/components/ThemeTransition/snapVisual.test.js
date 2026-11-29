@@ -31,6 +31,8 @@ test.each([390, 1440])('the snap staggers visible content at %ipx and cleans up 
 
   const visual = createSnapVisual({ root, duration });
   try {
+    visual.prepare();
+    expect(targets.every((element) => !element.hasAttribute('data-snap-crumble'))).toBe(true);
     visual.start();
     expect(targets.every((element) => element.hasAttribute('data-snap-crumble'))).toBe(true);
     expect(offscreen.hasAttribute('data-snap-crumble')).toBe(false);
@@ -49,6 +51,27 @@ test.each([390, 1440])('the snap staggers visible content at %ipx and cleans up 
     root.remove();
     floating.remove();
     window.innerWidth = previousWidth;
+  }
+});
+
+test('crumble skips content that is fully clipped by its scroll container', () => {
+  const root = document.createElement('div');
+  const panel = document.createElement('div');
+  panel.style.overflowY = 'hidden';
+  const clipped = document.createElement('button');
+  putInViewport(panel, 0, 10, 160, 40);
+  putInViewport(clipped, 0, 80, 160, 40);
+  panel.append(clipped);
+  root.append(panel);
+  document.body.append(root);
+
+  const visual = createSnapVisual({ root, duration });
+  try {
+    visual.start();
+    expect(clipped.hasAttribute('data-snap-crumble')).toBe(false);
+  } finally {
+    visual.dispose();
+    root.remove();
   }
 });
 
@@ -73,7 +96,7 @@ test('readable images emit dust in a color sampled from their pixels', () => {
     })),
   };
   const dustContext = Object.fromEntries(
-    ['scale', 'clearRect', 'beginPath', 'moveTo', 'lineTo', 'closePath', 'fill'].map((method) => [method, jest.fn()]),
+    ['scale', 'clearRect', 'fillRect', 'beginPath', 'moveTo', 'lineTo', 'closePath', 'fill'].map((method) => [method, jest.fn()]),
   );
   const maskContext = {
     createImageData: (width, height) => ({ data: new Uint8ClampedArray(width * height * 4) }),
@@ -105,7 +128,7 @@ test('readable images emit dust in a color sampled from their pixels', () => {
     expect(imageContext.drawImage).toHaveBeenCalledWith(image, 0, 0, 48, 48);
     expect(document.querySelector('.theme-snap-dust')).toBeTruthy();
     frames.mock.calls[0][0](800);
-    expect(dustContext.fill).toHaveBeenCalled();
+    expect(dustContext.fillRect).toHaveBeenCalled();
     expect(dustContext.fillStyle).toBe('rgb(15, 45, 220)');
 
     visual.dispose();

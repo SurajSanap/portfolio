@@ -44,7 +44,7 @@ const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette }) 
         </Actions>
       </HeroCopy>
 
-      <PortraitStage>
+      <PortraitStage data-snap-target>
         <Portrait>
           <PortraitGrid aria-hidden="true" />
           <PortraitOrbit aria-hidden="true" />

@@ -1,32 +1,30 @@
 .theme-snap-scene {
   position: fixed;
   inset: 0;
-  z-index: 1700;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-:root[data-snap-phase] {
-  overflow: hidden;
-  overscroll-behavior: none;
-  scrollbar-gutter: stable;
-  scroll-behavior: auto;
-}
-
-.theme-snap-scene {
   z-index: 2000;
   display: grid;
   place-items: center;
   padding: 1rem;
   outline: none;
   isolation: isolate;
+  pointer-events: none;
+}
+
+:root[data-snap-phase] {
+  --snap-backdrop: var(--background, #fff);
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+  scroll-behavior: auto;
+  background: var(--snap-backdrop);
 }
 
 .theme-snap-scene[data-phase='buildup']::before {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 52% 40%, #c179383d 0%, #23100b44 48%, #060303d9 100%);
+  background:
+    radial-gradient(ellipse at 88% 12%, #c1916930, transparent 52%),
+    radial-gradient(ellipse at 52% 40%, transparent 34%, #68504417 100%);
   content: '';
   animation: theme-snap-build var(--snap-build-up) ease-in both;
 }
@@ -34,17 +32,18 @@
 .theme-snap-scene[data-phase='crumble']::before {
   position: absolute;
   inset: 0;
-  background: #000;
+  background: var(--snap-backdrop);
   content: '';
-  animation: theme-snap-darken var(--snap-crumble-time) linear both;
+  animation: theme-snap-clear var(--snap-crumble-time) linear both;
 }
 
-:root:is([data-snap-phase='blank'], [data-snap-phase='restore']) {
-  background: #000;
-}
-
-:root:is([data-snap-phase='blank'], [data-snap-phase='restore']) body {
-  background: #000 !important;
+.theme-snap-scene[data-phase='crumble']::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 88% 12%, transparent 23%, #b594751e 31%, transparent 45%);
+  transform-origin: 88% 12%;
+  content: '';
+  animation: theme-snap-impact 660ms ease-out both;
 }
 
 :root:is([data-snap-phase='blank'], [data-snap-phase='restore']) body > :not(.theme-snap-scene) {
@@ -55,7 +54,7 @@
 
 .theme-snap-scene[data-phase='blank'],
 .theme-snap-scene[data-phase='restore'] {
-  background: #000;
+  background: var(--snap-backdrop);
   pointer-events: auto;
 }
 
@@ -86,10 +85,13 @@
   to { opacity: 0.93; }
 }
 
-@keyframes theme-snap-darken {
-  0% { opacity: 0.06; }
-  65% { opacity: 0.17; }
-  86% { opacity: 0.62; }
+@keyframes theme-snap-impact {
+  from { opacity: 0.85; transform: scale(0.45); }
+  to { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes theme-snap-clear {
+  0%, 90% { opacity: 0; }
   100% { opacity: 1; }
 }
 
