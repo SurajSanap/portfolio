@@ -6,15 +6,17 @@ import yumeLearnImage from '../images/YumeLearn.png';
 
 export const Bio = {
   name: "Suraj Sanap",
+  headline: "Associate Software Engineer at Amdocs",
   roles: [
-    "AI enthusiast"
+    "Data Engineering",
+    "Data Science"
   ],
   description:
-    "A Associate Software Engineer at Amdocs with experience in Python, Java, machine learning, and backend development. Has worked on projects involving Flask, FastAPI, LangChain, Scikit-learn, and data-driven applications. Previously interned as a Data Analyst at 360iResearch, developing ETL pipelines, APIs, and dashboards, and also contributed to open-source projects through GirlScript Summer of Code. Focused on building scalable applications, APIs, and data solutions while continuously improving technical skills.",
+    "I build data pipelines with Python and SQL, prepare datasets for analysis, and develop machine learning applications. My software development background helps me deliver that work through APIs and web applications.",
   github: "https://github.com/SurajSanap",
   linkedin: "https://www.linkedin.com/in/surajsanap01/",
   email:"surajsanapcontact@gmail.com",
-  resume: "https://drive.google.com/file/d/1K8eOZ_im9cDDkwatQ-bU47p72gHz6zIZ/view?usp=sharing" // Add this
+  resume: "https://drive.google.com/file/d/1K8eOZ_im9cDDkwatQ-bU47p72gHz6zIZ/view?usp=sharing"
 
 };
 
@@ -53,84 +55,40 @@ export const skills = [
 ];
 
 export const experiences = [
-      {
+  {
     id: 0,
-    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrq-QHwHkS8-0KPu2VOTZFXGCtZ2Vt7XFJiQ&s",
     role: "Associate Software Engineer",
     company: "Amdocs, Pune, India",
-    date: "July 2025 - Present",
+    date: "Jul 2025 – Present",
     desc: [
-      "Developed a full-stack web application using Java, Spring Boot, Angular, and MySQL, focusing on scalable backend services and maintainable architecture.",
-
-      "Designed and implemented RESTful APIs with optimized database schemas, improving application performance and efficient data retrieval.",
-
-      "Contributed to enterprise projects for clients such as AT&T, supporting timely delivery and production workflows.",
-
-      "Created and tested TWS (Tivoli Workload Scheduler) job scripts and assisted in workflow deployment."
+      "Built a full-stack web application with Java, Spring Boot, Angular, and MySQL, with an emphasis on scalable backend services and maintainable architecture.",
+      "Designed REST APIs and optimized database schemas to make data retrieval and application requests more efficient.",
+      "Worked with an Agile team to design features, test modules, and deliver software for enterprise clients including AT&T.",
+      "Wrote and tested Tivoli Workload Scheduler (TWS) job scripts and supported workflow deployments.",
     ],
-    skills: [
-      "Java",
-      "Angular",
-      "Spring Boot",
-      "MySQL",
-      "Snowflake"
-    ]
+    skills: ["Java", "Angular", "Spring Boot", "MySQL"],
   },
-  
-  {
-    id: 1,
-    img: "https://media.licdn.com/dms/image/v2/D4D0BAQEO68g3unelQQ/company-logo_200_200/B4DZ2bQlpxG8AI-/0/1776426310860/360iresearch_logo?e=2147483647&v=beta&t=S6vY-WIcQZ2VrYJwneCIILHGXWxn9W5jjvkDEhmst7w",
-    role: "Data Analyst Intern",
-    company: "360iResearch, Pune, India",
-    date: "Sep 2023 - Feb 2024",
-    desc: [
-      "Developed a market research tool using Python, ETL workflows, and time series analysis.",
-
-      "Automated decision-making processes and improved forecasting accuracy by 84%.",
-
-      "Collaborated within a Scrum team in an Agile development environment."
-    ],
-    skills: [
-      "Python",
-      "ETL workflows",
-      "Time Series Analysis",
-      "Scrum",
-      "SQL"
-    ]
-  }
 ];
 
 export const education = [
   {
     id: 0,
-    img: "https://bit.ly/4gR3yzj",
     school: "Savitribai Phule Pune University",
-    date: "Jul 2021 - Jun 2025",
-    grade: "8.26 CGPA",
-    desc: "Pursuing Bachelor of Engineering in Information Technology.",
+    date: "Aug 2021 – Jun 2025",
     degree: "B.E. in Information Technology",
   },
-
   {
     id: 1,
-    
-    school: "Shri Samarth Vidya Mandir Prashala, Ahmednagar",
-    date: "2021",
-    grade: "Percentage: 84.83%",
-    desc: "Completed 12th (MSBSHSE) with a focus on science.",
+    school: "Maharashtra HSC Board",
+    date: "Mar 2021",
     degree: "Class XII",
   },
   {
     id: 2,
-    
-    school: "Shri Shaneshwar Secondary and Higher School, Sonai, Ahmednagar",
-    date: "2019",
-    grade: "Percentage: 79.40%",
-    desc: "Completed 10th grade with distinction.",
+    school: "Maharashtra SSC Board",
+    date: "Mar 2019",
     degree: "Class X",
   },
-
-  
 ];
 
 export const projects = [
@@ -138,9 +96,9 @@ export const projects = [
     id: 1,
     title: "College.ai",
     categories: ["generative ai", "web app"],
-    description: "AI-based platform to optimize job applications using Generative AI. Features include ATS, Resume Analyzer, and PDF Chat powered by NLP and LLMs.",
+    description: "A generative and agentic AI platform for college students preparing job applications. It includes résumé analysis, ATS checks, and PDF chat.",
     image: collegeImage,
-    tags: ["Streamlit", "Langchain", "Google Gemini API", "SQLite", "NLP", "LLMs"],
+    tags: ["Streamlit", "LangChain", "Google Gemini API", "SQLite", "HTML", "CSS"],
     github: "https://github.com/SurajSanap/College.ai-main",
     webapp: "https://collegeai.streamlit.app/"
   },
@@ -148,17 +106,16 @@ export const projects = [
     id: 2,
     title: "CultiVision",
     categories: ["machine learning", "web app"],
-    description: "Developed a website offering real-time crop recommendations with regression and data modeling based on soil and pest analysis.",
+    description: "A Flask application that recommends crops from soil and pest data using machine learning models built in Python.",
     image: cultivisionImage,
-    tags: ["HTML", "CSS", "ML", "DL", "Active Learning", "Bayesian Models"],
+    tags: ["Python", "Flask", "scikit-learn", "HTML", "CSS", "JavaScript"],
     github: "https://github.com/SurajSanap/Cultivision",
   },
   {
     id: 3,
     title: "My Future Stock",
     categories: ["machine learning", "web app"],
-    description:
-      "Designed and deployed a machine learning model to forecast global stock prices, addressing the challenge of accurate stock market predictions using regression and data modeling techniques.",
+    description: "A Flask web application that forecasts stock prices using a Python regression model and SQL.",
     image: "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202306/gettyimages-1311007681-2afbfba73b744b88ab3bd388ae6c8b00_2-sixteen_nine.jpg?size=948:533", // Replace with the actual image URL
     tags: ["Python", "Flask", "Regression", "Machine Learning", "SQL"],
     github: "https://github.com/SurajSanap/My-Future-Stock",
@@ -168,7 +125,7 @@ export const projects = [
     "id": 4,
     "title": "YumeLearn",
     "categories": ["generative ai", "web app"],
-    "description": "YumeLearn is a multi-page Japanese Learning App built using Python and Streamlit. The app is designed to help users master the Japanese language through interactive features, including practice for Hiragana, Katakana, Kanji, listening-based quizzes, and comprehensive test sections. It is integrated with OpenAI for generating personalized learning insights and Google Gemini for advanced language understanding capabilities.",
+    "description": "A Japanese study app with Hiragana, Katakana, and Kanji practice, listening quizzes, and tests. Built with Python and Streamlit, with OpenAI and Google Gemini for learning feedback.",
     "image": yumeLearnImage,
     "tags": ["Generative AI","Python", "Streamlit", "Language Learning", "Education", "OpenAI", "Google Gemini"],
     "github": "https://github.com/SurajSanap/YumeLearn",
@@ -178,7 +135,7 @@ export const projects = [
     "id": 5,
     "title": "Shadow",
     "categories": ["generative ai", "machine learning", "web app"],
-    "description": "A classified, agent-aware RAG system for secure intelligence retrieval. Built for high-stakes environments where information access must be precise, permissioned, and explainable",
+    "description": "A retrieval-augmented generation (RAG) prototype that explores how agents can deliver precise, explainable answers while respecting document access permissions.",
     "image": shadowImage,
     "tags": ["Python", "Streamlit", "RAG", "LangChain", "sentence-transformers", "scikit-learn"],
     "github": "https://github.com/SurajSanap/Shadow",
@@ -189,9 +146,9 @@ export const projects = [
     "id": 6,
     "title": "IndShield",
     "categories": ["machine learning", "web app"],
-    "description": "IndShield is a web application designed to revolutionize industrial safety protocols by leveraging advanced technologies. It empowers organizations to create a safer and more secure work environment for personnel and equipment.",
+    "description": "A Flask web app that analyzes live CCTV feeds for safety gear and restricted-zone activity, with gesture-triggered emergency alerts. It uses YOLOv8, MediaPipe, and OpenCV for real-time detection.",
     "image": indShieldImage,
-    "tags": ["Python", "OpenCV", "YOLOv8", "Mediapipe", "HTML", "CSS"],
+    "tags": ["Python", "Flask", "YOLOv8", "MediaPipe", "OpenCV", "SQL"],
     "github": "https://github.com/SurajSanap/IndShield_Intro",
     "webapp": "https://github.com/SurajSanap/IndShield_Intro" // Replace with the actual live link if available
   },

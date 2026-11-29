@@ -6,6 +6,10 @@ export const Container = styled(Section)`
     radial-gradient(ellipse at 92% 15%, color-mix(in srgb, var(--orchid) 15%, transparent), transparent 48%),
     radial-gradient(ellipse at 2% 30%, color-mix(in srgb, var(--coral) 19%, transparent), transparent 44%),
     radial-gradient(ellipse at 60% 95%, color-mix(in srgb, var(--mint) 10%, transparent), transparent 50%);
+
+  [data-theme='default'] & {
+    background: var(--background);
+  }
 `;
 
 export const Wrapper = SectionInner;
@@ -16,6 +20,13 @@ export const Header = styled.header`
   justify-content: space-between;
   gap: 1.25rem 3rem;
   margin-bottom: clamp(1.75rem, 4vw, 3rem);
+
+  [data-theme='default'] & {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.85rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  }
 
   @media (max-width: 690px) {
     align-items: start;
@@ -30,6 +41,10 @@ export const Title = styled(SectionTitle)`
 
   span {
     color: var(--coral);
+  }
+
+  [data-theme='default'] & span {
+    color: var(--orchid);
   }
 `;
 
@@ -85,6 +100,12 @@ export const ToggleButton = styled.button`
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.text_primary};
     outline-offset: 3px;
+  }
+
+  [data-theme='default'] &[aria-pressed='true'] {
+    border-color: color-mix(in srgb, var(--orchid) 32%, var(--line));
+    background: var(--raised);
+    color: var(--gold);
   }
 
   @media (max-width: 460px) {

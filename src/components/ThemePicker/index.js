@@ -108,9 +108,12 @@ function ThemePicker({
             aria-labelledby={`${menuId}-heading`}
             onKeyDown={handleMenuKeys}
           >
-            {themes.map(({ id, label, description, colors, replayable }) => {
+            {themes.map(({ id, label, description, colors, variables, replayable }) => {
               const active = id === activeTheme;
               const replay = active && replayable && motionEnabled;
+              const swatch = id === 'default' && variables
+                ? `${variables['--background']} 38%, ${colors[1]} 38% 90%, ${colors[2]} 90%`
+                : colors.join(', ');
               return (
                 <button
                   key={id}
@@ -133,7 +136,7 @@ function ThemePicker({
                     aria-hidden="true"
                     style={{
                       backgroundColor: colors[0],
-                      backgroundImage: `linear-gradient(135deg, ${colors.join(', ')})`,
+                      backgroundImage: `linear-gradient(135deg, ${swatch})`,
                     }}
                   />
                   <span className="theme-picker__copy">

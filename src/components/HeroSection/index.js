@@ -14,6 +14,7 @@ import {
   PortraitGrid,
   PortraitImage,
   PortraitOrbit,
+  PortraitScan,
   PortraitStage,
   Summary,
   Title,
@@ -28,12 +29,9 @@ const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette }) 
   >
     <HeroInnerContainer>
       <HeroCopy>
-        <JobTitle>Associate Software Engineer at Amdocs</JobTitle>
+        <JobTitle>{Bio.headline}</JobTitle>
         <Title id="hero-title">{Bio.name}</Title>
-        <Summary>
-          I build backend services and APIs with Java and Python. My machine learning and
-          generative AI projects span industrial safety, crop recommendations, and language learning.
-        </Summary>
+        <Summary>{Bio.description}</Summary>
         <Actions>
           <HeroAction href="#projects" $primary>
             <MdGridView aria-hidden="true" />
@@ -51,6 +49,7 @@ const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette }) 
           <PortraitGrid aria-hidden="true" />
           <PortraitOrbit aria-hidden="true" />
           <PortraitImage src={HeroImg} alt={`Portrait of ${Bio.name}`} width="2998" height="2998" />
+          {themeMode === 'default' && <PortraitScan aria-hidden="true" />}
           {motionEnabled && <OrbitField themeMode={themeMode} palette={palette} />}
         </Portrait>
       </PortraitStage>
