@@ -1,7 +1,7 @@
-import { createSceneAudio } from './themeClips';
-import { createThemeScore } from './themeScore';
+import { createSceneAudio, doomsdayPortraitCueMs } from './themeClips';
+import { createThemeScore, snapAudioEndMs } from './themeScore';
 
-jest.mock('./themeScore', () => ({ createThemeScore: jest.fn() }));
+jest.mock('./themeScore', () => ({ ...jest.requireActual('./themeScore'), createThemeScore: jest.fn() }));
 
 const snap = { buildUp: 1360, crumble: 5540, blank: 2000 };
 const doomsday = { buildUp: 6080, impact: 840, aftermath: 3080 };
@@ -30,19 +30,15 @@ afterEach(() => {
   jest.useRealTimers();
 });
 
-test.each([
-  ['infinity-war', snap, 'avengers_dust_sound.mp3', 5082],
-  ['doomsday', doomsday, 'I AM DOOM.mp3', 20125],
-  ['endgame', endgame, 'Avengers Assemble Sound effect.mp3', 40243],
-])('%s preserves the entire clip even when startup is delayed', async (mode, timing, file, duration) => {
+test('Doomsday preserves the entire clip even when startup is delayed', async () => {
   const audio = mockAudio();
   const timeWrites = jest.fn();
   Object.defineProperty(audio, 'currentTime', { get: () => 0, set: timeWrites });
   audio.play.mockReturnValue(new Promise(() => {}));
-  const score = createSceneAudio(mode, { timing, muted: true });
+  const score = createSceneAudio('doomsday', { timing: doomsday, muted: true });
 
   expect(audio.play).toHaveBeenCalledTimes(1);
-  expect(audio.src).toBe(file);
+  expect(audio.src).toBe('I AM DOOM.mp3');
   expect(audio.playbackRate).toBe(1);
   expect(audio.muted).toBe(true);
   score.setMuted(false);
@@ -59,7 +55,7 @@ test.each([
   await score.ready;
   expect(started).toHaveBeenCalledTimes(1);
   const initialVolume = audio.volume;
-  jest.advanceTimersByTime(duration + 500);
+  jest.advanceTimersByTime(20625);
   audio.dispatchEvent(new Event('playing'));
   expect(timeWrites).not.toHaveBeenCalled();
   expect(audio.volume).toBe(initialVolume);
@@ -70,6 +66,50 @@ test.each([
   expect(audio.pause).toHaveBeenCalledTimes(1);
   expect(audio.removeAttribute).toHaveBeenCalledWith('src');
   score.stop();
+  expect(audio.pause).toHaveBeenCalledTimes(1);
+});
+
+test('the Doom portrait cue follows the audio playhead through a playback stall', async () => {
+  const audio = mockAudio();
+  const onDoomPortrait = jest.fn();
+  const score = createSceneAudio('doomsday', { timing: doomsday, onDoomPortrait, muted: true });
+  await score.ready;
+
+  audio.currentTime = (doomsdayPortraitCueMs - 25) / 1000;
+  jest.advanceTimersByTime(doomsdayPortraitCueMs + 100);
+  expect(onDoomPortrait).not.toHaveBeenCalled();
+
+  audio.currentTime = doomsdayPortraitCueMs / 1000;
+  jest.advanceTimersByTime(30);
+  expect(onDoomPortrait).toHaveBeenCalledTimes(1);
+  expect(audio.pause).not.toHaveBeenCalled();
+  jest.advanceTimersByTime(1000);
+  expect(onDoomPortrait).toHaveBeenCalledTimes(1);
+  score.stop();
+});
+
+test.each([
+  ['infinity-war', snap, 1.36, snapAudioEndMs],
+  ['endgame', endgame, 10.12, 35000],
+])('%s preserves the impact cue and fades the recording before stopping it', async (mode, timing, impact, endMs) => {
+  const audio = mockAudio();
+  const score = createSceneAudio(mode, { timing });
+  await score.ready;
+
+  const startVolume = audio.volume;
+  audio.currentTime = impact;
+  jest.advanceTimersByTime(100);
+  expect(audio.volume).toBe(startVolume);
+
+  audio.currentTime = endMs / 1000 - 0.2;
+  jest.advanceTimersByTime(100);
+  expect(audio.volume).toBeGreaterThan(0);
+  expect(audio.volume).toBeLessThan(startVolume);
+
+  audio.currentTime = endMs / 1000;
+  jest.advanceTimersByTime(100);
+  await score.finished;
+  expect(audio.volume).toBe(0);
   expect(audio.pause).toHaveBeenCalledTimes(1);
 });
 

@@ -1,20 +1,22 @@
 import assembleUrl from '../../data/sounds/Avengers Assemble Sound effect.mp3';
 import dustUrl from '../../data/sounds/avengers_dust_sound.mp3';
 import doomUrl from '../../data/sounds/I AM DOOM.mp3';
-import { createThemeScore } from './themeScore';
+import { createThemeScore, snapAudioEndMs } from './themeScore';
 
 // Durations are measured from the decoded clips in seconds.
 const clips = {
-  'infinity-war': { url: dustUrl, duration: 5.082, volume: 0.65 },
+  'infinity-war': { url: dustUrl, duration: 5.082, volume: 0.65, fade: { startMs: 3910, endMs: snapAudioEndMs } },
   doomsday: { url: doomUrl, duration: 20.125, volume: 0.47 },
-  endgame: { url: assembleUrl, duration: 40.243, volume: 0.48 },
+  endgame: { url: assembleUrl, duration: 40.243, volume: 0.48, fade: { startMs: 33500, endMs: 35000 } },
 };
 
 const silent = { ready: Promise.resolve(), finished: Promise.resolve(), setMuted() {}, stop() {} };
 const startupLimit = 2000;
 const stallGrace = 10000;
+// Offset of the spoken "Doom" in I AM DOOM.mp3, measured from playback start.
+export const doomsdayPortraitCueMs = 11760;
 
-export function createSceneAudio(mode, { muted = false, timing } = {}) {
+export function createSceneAudio(mode, { muted = false, timing, onDoomPortrait } = {}) {
   if (!Object.prototype.hasOwnProperty.call(clips, mode) || !timing) return silent;
   const clip = clips[mode];
 
@@ -29,6 +31,7 @@ export function createSceneAudio(mode, { muted = false, timing } = {}) {
   let audio;
   let endTimer;
   let startTimer;
+  let cueTimer;
   let resolveReady;
   let resolveFinished;
   const ready = new Promise((resolve) => { resolveReady = resolve; });
@@ -37,6 +40,7 @@ export function createSceneAudio(mode, { muted = false, timing } = {}) {
   function releaseClip() {
     window.clearTimeout(startTimer);
     window.clearTimeout(endTimer);
+    window.clearTimeout(cueTimer);
     if (!audio) return;
     const element = audio;
     audio = null;
@@ -72,13 +76,43 @@ export function createSceneAudio(mode, { muted = false, timing } = {}) {
     }
   }
 
+  function fadeClipTail(time) {
+    const { startMs, endMs } = clip.fade;
+    if (time >= endMs) {
+      audio.volume = 0;
+      complete();
+      return;
+    }
+    if (time < startMs) return startMs - time;
+    audio.volume = clip.volume * (endMs - time) / (endMs - startMs);
+    return 20;
+  }
+
+  function revealDoomPortrait(time) {
+    if (time < doomsdayPortraitCueMs) return doomsdayPortraitCueMs - time;
+    onDoomPortrait();
+  }
+
+  const playbackCue = clip.fade ? fadeClipTail
+    : mode === 'doomsday' && onDoomPortrait ? revealDoomPortrait : null;
+
+  function checkPlaybackCue() {
+    if (!audio || !playbackCue) return;
+    const remaining = playbackCue(audio.currentTime * 1000);
+    if (remaining !== undefined) {
+      cueTimer = window.setTimeout(checkPlaybackCue, Math.min(100, Math.max(16, remaining)));
+    }
+  }
+
   function markStarted() {
     if (started || completed) return;
     started = true;
     window.clearTimeout(startTimer);
     resolveReady();
-    // The media's ended event normally finishes the score.
-    endTimer = window.setTimeout(complete, clip.duration * 1000 + stallGrace);
+    // Release stalled media after its planned ending.
+    const plannedEnd = clip.fade?.endMs ?? clip.duration * 1000;
+    endTimer = window.setTimeout(complete, plannedEnd + stallGrace);
+    checkPlaybackCue();
   }
 
   try {

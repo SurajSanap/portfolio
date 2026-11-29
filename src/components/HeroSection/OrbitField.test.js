@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
 import { darkTheme } from '../../utils/Themes';
 import HeroSection from './index';
@@ -85,49 +85,26 @@ test('the portrait pulse follows the active theme and plays only while visible w
   }
 });
 
-test('the loaded Doom costume glitches after the scene clears with the portrait in view', () => {
-  const originalIntersectionObserver = window.IntersectionObserver;
-  let reportVisibility;
-  const disconnect = jest.fn();
-  window.IntersectionObserver = jest.fn((callback) => {
-    reportVisibility = callback;
-    return { observe: jest.fn(), disconnect };
-  });
-
-  function portrait(themeMode, themeBusy, motionEnabled = true) {
+test('the Doom costume waits for its audio cue and respects motion settings', () => {
+  function portrait(doomPortrait, motionEnabled = true) {
     return (
       <ThemeProvider theme={darkTheme}>
-        <HeroSection motionEnabled={motionEnabled} themeMode={themeMode} themeBusy={themeBusy} />
+        <HeroSection motionEnabled={motionEnabled} themeMode="doomsday" doomPortrait={doomPortrait} />
       </ThemeProvider>
     );
   }
 
-  try {
-    const { rerender, container } = render(portrait('default', false));
-    expect(container.querySelector('img[alt=""]')).toBeNull();
+  const { rerender, container } = render(portrait(null));
+  expect(container.querySelector('img[alt=""]')).toBeNull();
+  rerender(portrait('waiting'));
+  const sticker = container.querySelector('img[alt=""]');
+  expect(sticker).not.toHaveAttribute('data-doom-glitch');
+  rerender(portrait('glitch'));
+  expect(sticker).toHaveAttribute('data-doom-glitch');
+  rerender(portrait('waiting'));
+  expect(sticker).not.toHaveAttribute('data-doom-glitch');
 
-    rerender(portrait('doomsday', true));
-    const sticker = container.querySelector('img[alt=""]');
-    act(() => reportVisibility([{ intersectionRatio: 1 }]));
-    fireEvent.load(sticker);
-    expect(sticker).not.toHaveAttribute('data-doom-glitch');
-
-    act(() => reportVisibility([{ intersectionRatio: 0.1 }]));
-    rerender(portrait('doomsday', false));
-    expect(sticker).not.toHaveAttribute('data-doom-glitch');
-    act(() => reportVisibility([{ intersectionRatio: 0.7 }]));
-    expect(sticker).toHaveAttribute('data-doom-glitch');
-
-    rerender(portrait('doomsday', true));
-    expect(sticker).not.toHaveAttribute('data-doom-glitch');
-    rerender(portrait('doomsday', false));
-    expect(sticker).toHaveAttribute('data-doom-glitch');
-
-    rerender(portrait('doomsday', false, false));
-    expect(sticker).not.toBeInTheDocument();
-    expect(disconnect).toHaveBeenCalled();
-    expect(screen.getByAltText('Portrait of Suraj Sanap')).toBeInTheDocument();
-  } finally {
-    window.IntersectionObserver = originalIntersectionObserver;
-  }
+  rerender(portrait('glitch', false));
+  expect(sticker).not.toBeInTheDocument();
+  expect(screen.getByAltText('Portrait of Suraj Sanap')).toBeInTheDocument();
 });

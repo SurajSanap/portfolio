@@ -168,7 +168,7 @@ async function runPhasedVisual({ mode, colors, timing, update, signal }) {
 }
 
 export async function playThemeTransition({
-  mode, colors = [], apply, muted = false, onScore, onVisualComplete, signal,
+  mode, colors = [], apply, muted = false, onScore, onVisualComplete, onDoomPortrait, signal,
 }) {
   let applied = false;
   const update = () => {
@@ -200,7 +200,7 @@ export async function playThemeTransition({
 
   try {
     try {
-      score = createSceneAudio(mode, { muted, timing });
+      score = createSceneAudio(mode, onDoomPortrait ? { muted, timing, onDoomPortrait } : { muted, timing });
     } catch {
       // Sound is optional and never changes the scene's timing.
     }

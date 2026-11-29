@@ -61,8 +61,10 @@ function playVoice(context, output, origin, noise, voice) {
   source.stop(last);
 }
 
+export const snapAudioEndMs = 4350;
+
 function snapVoices(impact, crumbleEnd) {
-  const dustEnd = Math.max(impact, crumbleEnd - 0.13);
+  const dustEnd = Math.max(impact, Math.min(crumbleEnd - 0.13, snapAudioEndMs / 1000));
   return [
     // Tension narrows just before the transient.
     { wave: 'triangle', start: 0, end: impact, from: 117, to: 291, peak: 0.065, attack: 0.86 },
