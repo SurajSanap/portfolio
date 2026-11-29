@@ -1,44 +1,52 @@
+# Suraj Sanap Portfolio
 
+A React portfolio for Suraj Sanap’s software engineering experience, machine learning projects, skills, and education. It includes a filterable project gallery, a visual Project Atlas, and an EmailJS contact form.
 
-## Local development
+[View the live portfolio](https://surajsanap.github.io/portfolio/)
 
-Install dependencies and start the development server:
+## Run locally
 
-```bash
-npm install
-npm start
+Install Node.js, npm, and Git, then run these commands from the project folder. The examples use `npm.cmd` for Windows PowerShell. In Command Prompt, macOS, or Linux, you can use `npm` instead.
+
+```powershell
+npm.cmd ci
+npm.cmd start
 ```
 
-The app is served at `http://localhost:3000`. To run the regression tests, use
-`npm test -- --watchAll=false`; to create a production build, use `npm run build`.
+Open [http://localhost:3000/portfolio](http://localhost:3000/portfolio). If port 3000 is busy, use the URL printed in the terminal.
 
-## Deploying changes
+| Command | What it does |
+| --- | --- |
+| `npm.cmd ci` | Installs the dependencies from `package-lock.json`. |
+| `npm.cmd start` | Starts the development server with live updates. |
+| `npm.cmd test -- --watchAll=false --runInBand` | Runs the test suite once. |
+| `npm.cmd run build` | Creates a production build in `build/`. |
+| `npm.cmd run deploy` | Rebuilds the current checkout and publishes `build/` to the `gh-pages` branch. |
 
-#### 🔧 1. **Run the build step (if required before deploy)**
+## Publish to GitHub Pages
 
-If your deployment platform **requires built files** (like a `dist/` or `build/` folder):
+The live site uses **Deploy from a branch**, with **`gh-pages`** and **`/ (root)`** selected in [Settings → Pages](https://github.com/SurajSanap/portfolio/settings/pages). To publish a change, run the deploy command from the checkout that contains the version you want live.
 
-```bash
-npm run build
+```powershell
+npm.cmd run deploy
 ```
 
-This generates production-ready files.
+The `predeploy` script runs the production build automatically. After the command succeeds, check the [Pages deployment in Actions](https://github.com/SurajSanap/portfolio/actions). GitHub Pages can take up to 10 minutes to publish. Once it succeeds, open the [live site](https://surajsanap.github.io/portfolio/) and press **Ctrl+F5** if your browser still shows an older build. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
 
-#### 🧪 2. **Test locally (optional, but good practice)**
+## Explore the portfolio
 
-To make sure it works before you commit:
+- **Selected work** has category filters, a grid, and an interactive Atlas. Choose a project to open its details.
+- Open **Quick search** from the header or press **Ctrl+K** or **⌘+K** to find sections and projects.
+- **Themes** switches between **Default**, **Doomsday**, **Infinity War**, and **Endgame**. Select the active cinematic theme again to replay it.
+- **Infinity War** dissolves the page into dust. Press **Esc** at any point or choose **Restore Portfolio** after the blackout.
+- **Mute effects** in the Themes menu controls scene audio. The header’s **Motion effects** button pauses animations. The site also respects your device’s reduced-motion preference.
 
-```bash
-npm start
-```
+## Update content or effects
 
-Make sure the app runs as expected.
-
-#### ✅ 3. **Stage, commit, and push your change**
-
-```bash
-git add .
-git commit -m "Fix: updated feature or bug fix description"
-git push origin main
-```
-
+| File or folder | What to edit |
+| --- | --- |
+| [src/data/constants.js](src/data/constants.js) | Bio, résumé link, skills, experience, education, and projects |
+| [src/utils/Themes.js](src/utils/Themes.js) | Theme names, palettes, and descriptions |
+| [src/components/ThemeTransition/index.js](src/components/ThemeTransition/index.js) | Timing for each cinematic scene |
+| [src/data/sounds/](src/data/sounds) | MP3s for the cinematic themes |
+| [src/components/ThemeTransition/themeClips.js](src/components/ThemeTransition/themeClips.js) | Which MP3 plays for each scene and its playback volume |

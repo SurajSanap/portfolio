@@ -32,7 +32,7 @@ const Projects = ({ setOpenModal }) => {
         <Header>
           <Title id="projects-title">Selected work<span>.</span></Title>
           <Desc>
-            Explore the AI tools, machine learning models, and web apps I’ve built.
+            Projects in applied AI, computer vision, and data-driven web development.
           </Desc>
         </Header>
 

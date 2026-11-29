@@ -1,18 +1,37 @@
 import styled from 'styled-components';
+import SchoolOutlined from '@mui/icons-material/SchoolOutlined';
+import { DepthSurface } from './DepthCard';
 
-const Card = styled.article`
+const Card = styled(DepthSurface)`
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: 'icon details date';
   align-items: start;
-  gap: 0.7rem 1.5rem;
+  gap: 0.7rem clamp(0.75rem, 2vw, 1.35rem);
   padding: clamp(1rem, 3vw, 1.55rem);
-  border: 1px solid var(--line);
-  border-radius: 0.8rem;
-  background: ${({ theme }) => theme.card};
 
-  @media (max-width: 540px) {
-    grid-template-columns: 1fr;
+  @media (max-width: 640px) {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: 'icon details' 'icon date';
   }
+`;
+
+const IconTile = styled.span`
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: clamp(2.55rem, 5vw, 3.3rem);
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 30%, var(--line));
+  border-radius: 0.7rem;
+  color: var(--card-accent);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 22%, var(--raised)), var(--surface));
+  box-shadow: 0 3px 0 var(--line), inset 0 1px 0 #fff2;
+`;
+
+const Details = styled.div`
+  grid-area: details;
+  min-width: 0;
 `;
 
 const Degree = styled.h3`
@@ -36,41 +55,30 @@ const Description = styled.p`
   line-height: 1.55;
 `;
 
-const Meta = styled.div`
-  display: grid;
-  justify-items: end;
-  gap: 0.3rem;
-  font-size: 0.875rem;
-  line-height: 1.4;
-
-  @media (max-width: 540px) {
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    justify-items: start;
-    gap: 0.75rem;
-  }
-`;
-
 const DateRange = styled.p`
-  color: ${({ theme }) => theme.text_secondary};
-`;
-
-const Grade = styled.p`
-  color: var(--orchid);
+  grid-area: date;
+  justify-self: start;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--card-accent) 26%, var(--line));
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, var(--card-accent) 8%, var(--surface));
+  color: var(--card-accent);
+  font-size: 0.875rem;
   font-weight: 700;
+  line-height: 1.4;
 `;
 
 const EducationCard = ({ education }) => (
   <Card>
-    <div>
+    <IconTile aria-hidden="true" data-card-layer>
+      <SchoolOutlined fontSize="small" />
+    </IconTile>
+    <Details data-card-layer>
       <Degree>{education.degree}</Degree>
       <School>{education.school}</School>
       {education.desc && <Description>{education.desc}</Description>}
-    </div>
-    <Meta>
-      <DateRange>{education.date}</DateRange>
-      <Grade>{education.grade}</Grade>
-    </Meta>
+    </Details>
+    <DateRange data-card-layer>{education.date}</DateRange>
   </Card>
 );
 
