@@ -89,22 +89,21 @@ test('the Doom portrait cue follows the audio playhead through a playback stall'
 });
 
 test.each([
-  ['infinity-war', snap, 1.36, snapAudioEndMs],
-  ['endgame', endgame, 10.12, 35000],
-])('%s preserves the impact cue and fades the recording before stopping it', async (mode, timing, impact, endMs) => {
+  ['infinity-war', snap, 3910, snapAudioEndMs],
+  ['endgame', endgame, 14000, 15000],
+])('%s plays at full volume until the fade and then stops', async (mode, timing, fadeStartMs, endMs) => {
   const audio = mockAudio();
   const score = createSceneAudio(mode, { timing });
   await score.ready;
 
   const startVolume = audio.volume;
-  audio.currentTime = impact;
+  audio.currentTime = (fadeStartMs - 50) / 1000;
   jest.advanceTimersByTime(100);
   expect(audio.volume).toBe(startVolume);
 
-  audio.currentTime = endMs / 1000 - 0.2;
+  audio.currentTime = (fadeStartMs + endMs) / 2000;
   jest.advanceTimersByTime(100);
-  expect(audio.volume).toBeGreaterThan(0);
-  expect(audio.volume).toBeLessThan(startVolume);
+  expect(audio.volume).toBeCloseTo(startVolume / 2);
 
   audio.currentTime = endMs / 1000;
   jest.advanceTimersByTime(100);

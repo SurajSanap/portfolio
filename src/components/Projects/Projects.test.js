@@ -2,7 +2,8 @@ import React from 'react';
 import '@testing-library/jest-dom';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { ThemeProvider } from 'styled-components';
-import { darkTheme } from '../../utils/Themes';
+import { projects } from '../../data/constants';
+import { darkTheme, portfolioThemes } from '../../utils/Themes';
 import ProjectDetails from '../ProjectDetails';
 import Projects from './index';
 
@@ -86,4 +87,29 @@ test('the project atlas follows the filters and opens the selected project with 
   fireEvent.click(screen.getByRole('button', { name: 'Grid' }));
   expect(screen.queryByRole('heading', { name: 'Project atlas' })).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: 'View IndShield project details' })).toBeInTheDocument();
+});
+
+test('changing themes swaps all six grid covers and preserves the selected Atlas preview', () => {
+  const openProject = jest.fn();
+  const gallery = (theme) => (
+    <ThemeProvider theme={theme.styled}>
+      <Projects setOpenModal={openProject} />
+    </ThemeProvider>
+  );
+  const { container, rerender } = render(gallery(portfolioThemes[0]));
+  const thumbnailUrls = () => Array.from(container.querySelectorAll('#projects img'), (image) => image.getAttribute('src'));
+  const themePath = (theme) => `${process.env.PUBLIC_URL ?? ''}/project-thumbnails/${theme.id}`;
+
+  for (const theme of portfolioThemes) {
+    rerender(gallery(theme));
+    expect(thumbnailUrls()).toEqual(projects.map(({ thumbnail }) => `${themePath(theme)}/${thumbnail}.jpg`));
+  }
+
+  fireEvent.click(screen.getByRole('button', { name: 'Atlas' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Shadow' }));
+  for (const theme of portfolioThemes) {
+    rerender(gallery(theme));
+    expect(screen.getByRole('button', { name: 'Shadow' })).toHaveAttribute('aria-pressed', 'true');
+    expect(thumbnailUrls()).toEqual([`${themePath(theme)}/shadow.jpg`]);
+  }
 });

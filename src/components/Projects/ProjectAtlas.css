@@ -240,7 +240,7 @@
 .project-atlas__artwork {
   position: relative;
   display: block;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 2.65;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--orchid) 27%, transparent);
   border-radius: 0.7rem;
@@ -265,7 +265,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center;
 }
 
 .project-atlas__description {

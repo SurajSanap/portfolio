@@ -7,7 +7,7 @@ import { createThemeScore, snapAudioEndMs } from './themeScore';
 const clips = {
   'infinity-war': { url: dustUrl, duration: 5.082, volume: 0.65, fade: { startMs: 3910, endMs: snapAudioEndMs } },
   doomsday: { url: doomUrl, duration: 20.125, volume: 0.47 },
-  endgame: { url: assembleUrl, duration: 40.243, volume: 0.48, fade: { startMs: 33500, endMs: 35000 } },
+  endgame: { url: assembleUrl, duration: 40.243, volume: 0.48, fade: { startMs: 14000, endMs: 15000 } },
 };
 
 const silent = { ready: Promise.resolve(), finished: Promise.resolve(), setMuted() {}, stop() {} };

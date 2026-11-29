@@ -24,6 +24,7 @@ function createPortfolioTheme({
       '--hero-name': heroName,
     },
     styled: {
+      id,
       bg: background,
       bgLight: layer,
       card: surface,
