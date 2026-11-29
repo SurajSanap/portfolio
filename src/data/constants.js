@@ -95,6 +95,7 @@ export const projects = [
   {
     id: 1,
     title: "College.ai",
+    thumbnail: "college-ai",
     categories: ["generative ai", "web app"],
     description: "A generative and agentic AI platform for college students preparing job applications. It includes résumé analysis, ATS checks, and PDF chat.",
     image: collegeImage,
@@ -105,6 +106,7 @@ export const projects = [
   {
     id: 2,
     title: "CultiVision",
+    thumbnail: "cultivision",
     categories: ["machine learning", "web app"],
     description: "A Flask application that recommends crops from soil and pest data using machine learning models built in Python.",
     image: cultivisionImage,
@@ -114,6 +116,7 @@ export const projects = [
   {
     id: 3,
     title: "My Future Stock",
+    thumbnail: "my-future-stock",
     categories: ["machine learning", "web app"],
     description: "A Flask web application that forecasts stock prices using a Python regression model and SQL.",
     image: "https://akm-img-a-in.tosshub.com/businesstoday/images/story/202306/gettyimages-1311007681-2afbfba73b744b88ab3bd388ae6c8b00_2-sixteen_nine.jpg?size=948:533", // Replace with the actual image URL
@@ -124,6 +127,7 @@ export const projects = [
   {
     "id": 4,
     "title": "YumeLearn",
+    "thumbnail": "yumelearn",
     "categories": ["generative ai", "web app"],
     "description": "A Japanese study app with Hiragana, Katakana, and Kanji practice, listening quizzes, and tests. Built with Python and Streamlit, with OpenAI and Google Gemini for learning feedback.",
     "image": yumeLearnImage,
@@ -134,6 +138,7 @@ export const projects = [
   {
     "id": 5,
     "title": "Shadow",
+    "thumbnail": "shadow",
     "categories": ["generative ai", "machine learning", "web app"],
     "description": "A retrieval-augmented generation (RAG) prototype that explores how agents can deliver precise, explainable answers while respecting document access permissions.",
     "image": shadowImage,
@@ -145,6 +150,7 @@ export const projects = [
   {
     "id": 6,
     "title": "IndShield",
+    "thumbnail": "indshield",
     "categories": ["machine learning", "web app"],
     "description": "A Flask web app that analyzes live CCTV feeds for safety gear and restricted-zone activity, with gesture-triggered emergency alerts. It uses YOLOv8, MediaPipe, and OpenCV for real-time detection.",
     "image": indShieldImage,

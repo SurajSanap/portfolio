@@ -1,6 +1,7 @@
 import AddRounded from '@mui/icons-material/AddRounded';
 import React from 'react';
 import styled, { keyframes } from 'styled-components';
+import ProjectThumbnail from '../Projects/ProjectThumbnail';
 
 const enter = keyframes`
   from {
@@ -23,7 +24,7 @@ const sweepArtwork = keyframes`
 const Artwork = styled.span`
   position: relative;
   display: block;
-  aspect-ratio: 1.95;
+  aspect-ratio: 2.65;
   overflow: hidden;
   background-color: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -44,7 +45,7 @@ const Artwork = styled.span`
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
+    object-position: center;
     transition: transform 420ms cubic-bezier(0.21, 0.61, 0.35, 1);
   }
 
@@ -303,7 +304,7 @@ const ProjectCard = ({ project, featured, order, onOpen }) => {
       onClick={onOpen}
     >
       <Artwork>
-        <img src={project.image} alt="" loading="lazy" decoding="async" />
+        <ProjectThumbnail project={project} />
       </Artwork>
       <Content>
         <Category>{project.categories?.[0]}</Category>

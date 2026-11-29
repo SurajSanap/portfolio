@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ProjectThumbnail from './ProjectThumbnail';
 import './ProjectAtlas.css';
 
 // Keep the layout's coordinate space in sync with the chart's CSS aspect ratio.
@@ -106,7 +107,7 @@ function ProjectAtlas({ projects, onOpen }) {
 
       <div className="project-atlas__preview" id="project-atlas-preview">
         <div key={activeProject.id} className="project-atlas__artwork">
-          <img src={activeProject.image} alt="" loading="lazy" decoding="async" />
+          <ProjectThumbnail project={activeProject} />
         </div>
         <div className="project-atlas__description">
           <div aria-live="polite">
