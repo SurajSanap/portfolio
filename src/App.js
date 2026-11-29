@@ -52,6 +52,7 @@ function App() {
   const [motionAllowed, setMotionAllowed] = useState(readMotionPreference);
   const [theme, setTheme] = useState(readThemePreference);
   const [themeBusy, setThemeBusy] = useState(false);
+  const [doomPortrait, setDoomPortrait] = useState(null);
   const [soundMuted, setSoundMuted] = useState(readSoundPreference);
   const activeEffect = useRef(null);
   const activeScore = useRef(null);
@@ -80,7 +81,10 @@ function App() {
   }, [motionEnabled]);
 
   useEffect(() => {
-    if (!motionEnabled) activeEffect.current?.controller.abort();
+    if (!motionEnabled) {
+      activeEffect.current?.controller.abort();
+      setDoomPortrait(null);
+    }
   }, [motionEnabled]);
 
   useEffect(() => () => activeEffect.current?.controller.abort(), []);
@@ -113,6 +117,7 @@ function App() {
     activeEffect.current?.controller.abort();
     activeEffect.current = null;
     activeScore.current = null;
+    setDoomPortrait(null);
 
     const apply = () => {
       setTheme(next);
@@ -131,6 +136,7 @@ function App() {
     const effect = { controller: new AbortController(), visualPending: true };
     activeEffect.current = effect;
     setThemeBusy(true);
+    if (id === 'doomsday') setDoomPortrait('waiting');
     try {
       await playThemeTransition({
         mode: next.id,
@@ -141,6 +147,9 @@ function App() {
         onScore: (score) => {
           if (activeEffect.current === effect) activeScore.current = score;
         },
+        onDoomPortrait: id === 'doomsday' ? () => {
+          if (activeEffect.current === effect) setDoomPortrait('glitch');
+        } : undefined,
         onVisualComplete: () => {
           if (activeEffect.current !== effect) return;
           effect.visualPending = false;
@@ -189,7 +198,7 @@ function App() {
         onToggleSound={toggleSound}
       />
       <main id="main-content" tabIndex={-1}>
-        <HeroSection motionEnabled={motionEnabled} themeMode={theme.id} palette={theme.colors} themeBusy={themeBusy} />
+        <HeroSection motionEnabled={motionEnabled} themeMode={theme.id} palette={theme.colors} doomPortrait={doomPortrait} />
         <Projects setOpenModal={setOpenModal} />
         <Experience />
         <Skills />
