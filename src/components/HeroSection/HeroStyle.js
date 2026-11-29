@@ -18,6 +18,15 @@ const scan = keyframes`
   100% { transform: translateY(64%); opacity: 0; }
 `;
 
+const doomCostumeGlitch = keyframes`
+  0%, 100% { opacity: 0; visibility: hidden; }
+  8% { opacity: 0.86; visibility: visible; clip-path: inset(8% 0 53%); transform: translateX(-1.6%); }
+  16% { opacity: 0.78; visibility: visible; clip-path: inset(39% 0 0); transform: translateX(1.3%); }
+  23% { opacity: 1; visibility: visible; clip-path: inset(0); transform: none; }
+  79% { opacity: 0.86; visibility: visible; clip-path: inset(12% 0 48%); transform: translateX(1.5%); }
+  91% { opacity: 0; visibility: hidden; }
+`;
+
 export const HeroContainer = styled.section`
   --portrait-radius: 22px;
   --orbit-angle: -18deg;
@@ -454,5 +463,22 @@ export const PortraitImage = styled.img`
   [data-hero-theme='default'] & {
     filter: none;
     mask-image: none;
+  }
+`;
+
+export const DoomCostumeImage = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-doom-glitch] {
+      animation: ${doomCostumeGlitch} 520ms step-end 110ms both;
+    }
   }
 `;

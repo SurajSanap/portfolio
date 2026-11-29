@@ -189,7 +189,7 @@ function App() {
         onToggleSound={toggleSound}
       />
       <main id="main-content" tabIndex={-1}>
-        <HeroSection motionEnabled={motionEnabled} themeMode={theme.id} palette={theme.colors} />
+        <HeroSection motionEnabled={motionEnabled} themeMode={theme.id} palette={theme.colors} themeBusy={themeBusy} />
         <Projects setOpenModal={setOpenModal} />
         <Experience />
         <Skills />
