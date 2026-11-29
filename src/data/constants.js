@@ -8,10 +8,11 @@ export const Bio = {
   name: "Suraj Sanap",
   headline: "Associate Software Engineer at Amdocs",
   roles: [
-    "AI enthusiast"
+    "Data Engineering",
+    "Data Science"
   ],
   description:
-    "I build backend services, REST APIs, and full-stack web applications with Java, Spring Boot, Angular, and MySQL. My Python and AI projects help students with job applications, recommend crops, and monitor industrial safety.",
+    "I build data pipelines with Python and SQL, prepare datasets for analysis, and develop machine learning applications. My software development background helps me deliver that work through APIs and web applications.",
   github: "https://github.com/SurajSanap",
   linkedin: "https://www.linkedin.com/in/surajsanap01/",
   email:"surajsanapcontact@gmail.com",

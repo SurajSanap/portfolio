@@ -14,6 +14,7 @@ import Experience from "./components/Experience";
 import Education from "./components/Education";
 import ProjectDetails from "./components/ProjectDetails";
 import QuickSearch from "./components/QuickSearch";
+import PointerSpotlight from './components/PointerSpotlight';
 import { playThemeTransition } from './components/ThemeTransition';
 
 const motionPreferenceKey = 'portfolio-motion';
@@ -196,6 +197,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      {motionEnabled && !themeBusy && !searchOpen && !openModal.state && <PointerSpotlight />}
       <QuickSearch
         open={searchOpen}
         motionEnabled={motionEnabled}

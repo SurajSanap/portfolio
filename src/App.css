@@ -101,6 +101,41 @@ button, input, textarea, select {
   transform: translateY(0);
 }
 
+.pointer-spotlight {
+  display: none;
+}
+
+@media (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .pointer-spotlight {
+    display: block;
+    position: fixed;
+    z-index: 11;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  .pointer-spotlight__glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(76vw, 44rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle, color-mix(in srgb, var(--gold) 14%, transparent),
+      color-mix(in srgb, var(--orchid) 7%, transparent) 38%, transparent 71%
+    );
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+
+  .pointer-spotlight__glow[data-visible] {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --header-height: 64px;

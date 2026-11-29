@@ -95,7 +95,7 @@ const Skills = () => (
     <SectionInner>
       <SectionHeading>
         <SectionTitle id="skills-title">Skills</SectionTitle>
-        <SectionSummary>Languages, tools, and techniques I use across software development, data analysis, and applied AI.</SectionSummary>
+        <SectionSummary>Tools and techniques I use for data pipelines, analysis, and machine learning, with software development to support those workflows.</SectionSummary>
       </SectionHeading>
       <Grid>
         {skills.map(({ title, skills: items }) => {

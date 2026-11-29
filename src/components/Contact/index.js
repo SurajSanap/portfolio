@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 import emailjs from '@emailjs/browser';
 import { Alert } from '@mui/material';
@@ -12,6 +12,19 @@ import {
   SectionSummary,
   SectionTitle,
 } from '../SectionLayout';
+
+const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID?.trim() || 'service_j2ijg8o';
+const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID?.trim() || 'template_9jzmeqa';
+const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY?.trim() || 'Szn9ggGW_R36Yg0As';
+
+function draftEmail(form) {
+  const fields = new FormData(form);
+  const subject = String(fields.get('subject') ?? '').replace(/[\r\n]+/g, ' ').trim();
+  const message = String(fields.get('message') ?? '').replace(/\r?\n/g, '\r\n');
+  const body = `From ${fields.get('from_name')} <${fields.get('from_email')}>\r\n\r\n${message}`;
+
+  return `mailto:${Bio.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 const ContactSection = styled(Section)`
   padding-top: 0;
@@ -198,11 +211,18 @@ const SendButton = styled.button`
   }
 `;
 
+const EmailDraft = styled.a`
+  display: block;
+  margin-top: 0.35rem;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+`;
+
 const Contact = () => {
   const [feedback, setFeedback] = useState(null);
   const [copyStatus, setCopyStatus] = useState('');
   const [isSending, setIsSending] = useState(false);
-  const form = useRef(null);
 
   const handleCopy = async () => {
     try {
@@ -215,21 +235,24 @@ const Contact = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (isSending) return;
+
+    const form = event.currentTarget;
+    const draftHref = draftEmail(form);
     setIsSending(true);
     setFeedback(null);
 
     try {
-      await emailjs.sendForm(
-        'service_j2ijg8o',
-        'template_9jzmeqa',
-        form.current,
-        'Szn9ggGW_R36Yg0As',
-      );
-      form.current?.reset();
+      await emailjs.sendForm(serviceId, templateId, form, publicKey);
+      form.reset();
       setFeedback({ message: 'Email sent successfully!', severity: 'success' });
     } catch (error) {
-      console.error('Unable to send contact form:', error);
-      setFeedback({ message: 'Email could not be sent. Please try again later.', severity: 'error' });
+      console.warn('EmailJS contact delivery failed:', error?.status ?? 'network or configuration error');
+      setFeedback({
+        message: 'The contact service couldn’t deliver your message. You can open it as an email draft.',
+        severity: 'error',
+        draftHref,
+      });
     } finally {
       setIsSending(false);
     }
@@ -250,11 +273,18 @@ const Contact = () => {
           <CopyStatus role="status">{copyStatus}</CopyStatus>
         </SectionHeading>
 
-        <ContactForm ref={form} onSubmit={handleSubmit} aria-label="Contact form">
+        <ContactForm
+          onSubmit={handleSubmit}
+          onChange={(event) => {
+            if (feedback?.draftHref) setFeedback({ ...feedback, draftHref: draftEmail(event.currentTarget) });
+          }}
+          aria-label="Contact form"
+          aria-busy={isSending}
+        >
           <FieldGrid>
             <Field>
               Name
-              <ContactInput name="from_name" autoComplete="name" required />
+              <ContactInput name="from_name" autoComplete="name" required disabled={isSending} />
             </Field>
             <Field>
               Email
@@ -264,21 +294,27 @@ const Contact = () => {
                 autoComplete="email"
                 placeholder="you@example.com"
                 required
+                disabled={isSending}
               />
             </Field>
           </FieldGrid>
           <Field>
             Subject
-            <ContactInput name="subject" placeholder="What’s on your mind?" required />
+            <ContactInput name="subject" placeholder="What’s on your mind?" required disabled={isSending} />
           </Field>
           <Field>
             Message
-            <ContactMessage name="message" placeholder="Tell me a little about it" rows={4} required />
+            <ContactMessage name="message" placeholder="Tell me a little about it" rows={4} required disabled={isSending} />
           </Field>
           <SendButton type="submit" disabled={isSending}>
             {isSending ? 'Sending…' : 'Send message'}
           </SendButton>
-          {feedback && <Alert severity={feedback.severity}>{feedback.message}</Alert>}
+          {feedback && (
+            <Alert severity={feedback.severity}>
+              {feedback.message}
+              {feedback.draftHref && <EmailDraft href={feedback.draftHref}>Open in email app</EmailDraft>}
+            </Alert>
+          )}
         </ContactForm>
       </Panel>
     </ContactSection>

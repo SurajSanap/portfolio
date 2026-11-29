@@ -50,3 +50,11 @@ The `predeploy` script runs the production build automatically. After the comman
 | [src/components/ThemeTransition/index.js](src/components/ThemeTransition/index.js) | Timing for each cinematic scene |
 | [src/data/sounds/](src/data/sounds) | MP3s for the cinematic themes |
 | [src/components/ThemeTransition/themeClips.js](src/components/ThemeTransition/themeClips.js) | Which MP3 plays for each scene and its playback volume |
+
+## Contact form
+
+The contact form sends through EmailJS. To use a different EmailJS configuration, set `REACT_APP_EMAILJS_SERVICE_ID`, `REACT_APP_EMAILJS_TEMPLATE_ID`, and `REACT_APP_EMAILJS_PUBLIC_KEY` in `.env.local`, then restart the dev server or rebuild.
+
+Set the recipient in the EmailJS template and use `from_name`, `from_email`, `subject`, and `message` as its variables. If you use an origin allowlist, include the deployed origin `https://surajsanap.github.io` and the origin of your local preview, including its port. [EmailJS template setup](https://www.emailjs.com/docs/user-guide/creating-email-templates/) [EmailJS allowlist](https://www.emailjs.com/docs/faq/can-i-add-my-domain-to-allowlist/)
+
+If the provider rejects a submission, the form keeps the message and offers **Open in email app** with the subject and body filled in.
