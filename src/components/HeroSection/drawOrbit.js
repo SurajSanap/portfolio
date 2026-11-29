@@ -1,5 +1,7 @@
+import { portfolioThemes } from '../../utils/Themes';
+
 const fullTurn = Math.PI * 2;
-const defaultPalette = ['#ff947e', '#ffd28c', '#f2a0ec', '#91e4c1'];
+const defaultPalette = portfolioThemes[0].colors;
 const [coral, gold, orchid, mint] = [0, 1, 2, 3];
 const orbitVariants = {
   default: { stretch: 1, twist: 1, speed: 1, ripple: 0.14, waveAxis: 0.63, ashDrift: 0 },

@@ -55,7 +55,7 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   background: var(--surface);
-  box-shadow: 0 20px 60px #0009;
+  box-shadow: var(--shadow-raised, 0 20px 60px #0009);
 }
 
 .theme-picker__heading {

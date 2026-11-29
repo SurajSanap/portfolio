@@ -13,6 +13,10 @@ const EducationSection = styled(Section)`
   background: radial-gradient(
     ellipse at 70% 35%, color-mix(in srgb, var(--orchid) 8%, transparent), transparent 59%
   );
+
+  [data-theme='default'] & {
+    background: var(--background);
+  }
 `;
 
 const Credentials = styled.ol`

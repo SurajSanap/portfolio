@@ -44,6 +44,7 @@ function OrbitField({ themeMode, palette }) {
         stage.style.setProperty('--pulse-glow', Math.sin(Math.PI * pulse) * (1 - pulse) * 0.52);
       } else if (stage.style.getPropertyValue('--pulse-glow')) {
         stage.style.removeProperty('--pulse-glow');
+        delete stage.dataset.pulseActive;
       }
     };
 
@@ -101,6 +102,7 @@ function OrbitField({ themeMode, palette }) {
     sendPulse.current = () => {
       if (seconds - pulseStarted < pulseDuration) return;
       pulseStarted = seconds;
+      if (themeMode === 'default') stage.dataset.pulseActive = 'true';
       syncPlayback();
     };
 
@@ -130,6 +132,7 @@ function OrbitField({ themeMode, palette }) {
       document.removeEventListener('visibilitychange', syncPlayback);
       window.removeEventListener('resize', resize);
       stage.style.removeProperty('--pulse-glow');
+      delete stage.dataset.pulseActive;
       center();
     };
   }, [palette, themeMode]);

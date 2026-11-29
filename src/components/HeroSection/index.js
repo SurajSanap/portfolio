@@ -14,6 +14,7 @@ import {
   PortraitGrid,
   PortraitImage,
   PortraitOrbit,
+  PortraitScan,
   PortraitStage,
   Summary,
   Title,
@@ -48,6 +49,7 @@ const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette }) 
           <PortraitGrid aria-hidden="true" />
           <PortraitOrbit aria-hidden="true" />
           <PortraitImage src={HeroImg} alt={`Portrait of ${Bio.name}`} width="2998" height="2998" />
+          {themeMode === 'default' && <PortraitScan aria-hidden="true" />}
           {motionEnabled && <OrbitField themeMode={themeMode} palette={palette} />}
         </Portrait>
       </PortraitStage>

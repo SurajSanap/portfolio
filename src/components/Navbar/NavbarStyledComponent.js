@@ -22,6 +22,11 @@ const control = css`
     color: var(--gold);
   }
 
+  [data-theme='default'] &:hover {
+    background: var(--layer);
+    color: var(--orchid);
+  }
+
   svg {
     width: 17px;
     height: 17px;
@@ -47,6 +52,10 @@ export const Header = styled.header`
     transform: scaleX(var(--scroll-progress, 0));
     transform-origin: left;
     pointer-events: none;
+  }
+
+  [data-theme='default'] &::after {
+    background: color-mix(in srgb, var(--orchid) 48%, var(--raised));
   }
 `;
 
@@ -94,6 +103,11 @@ export const Brand = styled.a`
   > span:first-child span {
     color: var(--orchid);
   }
+
+  [data-theme='default'] & > span:first-child {
+    border-color: var(--line);
+    background: var(--raised);
+  }
 `;
 
 export const BrandName = styled.span`
@@ -122,7 +136,7 @@ export const NavItems = styled.nav`
     border: 1px solid var(--line);
     border-radius: 14px;
     background: var(--surface);
-    box-shadow: 0 20px 60px #0007;
+    box-shadow: var(--shadow-raised, 0 20px 60px #0007);
   }
 `;
 
@@ -141,6 +155,11 @@ export const NavLink = styled.a`
   &:hover, &[aria-current] {
     color: var(--gold);
     background: color-mix(in srgb, var(--gold) 7%, transparent);
+  }
+
+  [data-theme='default'] &:is(:hover, [aria-current]) {
+    color: var(--gold);
+    background: var(--raised);
   }
 `;
 

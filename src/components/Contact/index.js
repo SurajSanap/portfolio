@@ -28,6 +28,10 @@ function draftEmail(form) {
 
 const ContactSection = styled(Section)`
   padding-top: 0;
+
+  [data-theme='default'] & {
+    padding-top: 0;
+  }
 `;
 
 const orbitFrame = keyframes`
@@ -48,6 +52,16 @@ const Panel = styled(SectionInner)`
     radial-gradient(ellipse at 92% 8%, color-mix(in srgb, var(--orchid) 9%, transparent), transparent 52%),
     radial-gradient(ellipse at 100% 110%, color-mix(in srgb, var(--mint) 8%, transparent), transparent 55%),
     ${({ theme }) => theme.card};
+
+  [data-theme='default'] & {
+    border-color: var(--line);
+    background: linear-gradient(145deg, var(--layer), var(--surface) 65%);
+    box-shadow: var(--shadow-soft);
+
+    &:not(:focus-within)::before {
+      opacity: 0;
+    }
+  }
 
   @supports (mask-composite: exclude) {
     &::before {

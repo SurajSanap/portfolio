@@ -8,6 +8,10 @@ const FooterContainer = styled.footer`
   padding: 2rem var(--page-gutter, clamp(20px, 5vw, 64px));
   border-top: 1px solid var(--line);
   background: radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--orchid) 5%, transparent), transparent 68%);
+
+  [data-theme='default'] & {
+    background: var(--layer);
+  }
 `;
 
 const FooterWrapper = styled(SectionInner)`

@@ -11,6 +11,13 @@ const rise = keyframes`
   }
 `;
 
+const scan = keyframes`
+  0% { transform: translateY(-64%); opacity: 0; }
+  16% { opacity: 0.58; }
+  73% { opacity: 0.32; }
+  100% { transform: translateY(64%); opacity: 0; }
+`;
+
 export const HeroContainer = styled.section`
   --portrait-radius: 22px;
   --orbit-angle: -18deg;
@@ -38,6 +45,13 @@ export const HeroContainer = styled.section`
       radial-gradient(ellipse at 85% 6%, color-mix(in srgb, var(--coral) 11%, transparent), transparent 48%),
       radial-gradient(ellipse at 66% 70%, color-mix(in srgb, var(--orchid) 13%, transparent), transparent 52%),
       radial-gradient(ellipse at 5% 108%, color-mix(in srgb, var(--mint) 9%, transparent), transparent 44%);
+  }
+
+  &[data-hero-theme='default'] {
+    --portrait-radius: clamp(1.1rem, 2.4vw, 1.65rem);
+    padding-block: clamp(3.25rem, 7.5vw, 6.5rem);
+    border-color: var(--line);
+    background: radial-gradient(ellipse at 87% 16%, var(--raised), transparent 52%);
   }
 `;
 
@@ -87,6 +101,20 @@ export const JobTitle = styled.p`
     background: var(--spectrum);
     box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 30%, transparent);
   }
+
+  [data-hero-theme='default'] & {
+    margin-bottom: 1rem;
+    color: var(--orchid);
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    text-transform: none;
+
+    &::before {
+      width: 22px;
+      background: var(--orchid);
+      box-shadow: none;
+    }
+  }
 `;
 
 export const Title = styled.h1`
@@ -105,6 +133,13 @@ export const Title = styled.h1`
   @media (max-width: 760px) {
     font-size: clamp(2.85rem, 11.9vw, 5.25rem);
   }
+
+  [data-hero-theme='default'] & {
+    font-size: clamp(2.85rem, 10vw, 5.55rem);
+    letter-spacing: -0.06em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
 `;
 
 export const Summary = styled.p`
@@ -114,6 +149,11 @@ export const Summary = styled.p`
   font-size: clamp(1rem, 1.28vw, 1.125rem);
   line-height: 1.75;
   text-wrap: pretty;
+
+  [data-hero-theme='default'] & {
+    margin-top: 1.2rem;
+    line-height: 1.8;
+  }
 `;
 
 export const Actions = styled.div`
@@ -160,6 +200,22 @@ export const HeroAction = styled.a`
     outline: 2px solid var(--gold);
     outline-offset: 4px;
   }
+
+  [data-hero-theme='default'] & {
+    border-radius: 0.7rem;
+    background: ${({ $primary }) => $primary ? 'var(--gold)' : 'var(--surface)'};
+    box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-soft)' : 'none'};
+
+    &:hover {
+      border-color: var(--orchid);
+      background: ${({ $primary }) => $primary ? 'var(--orchid)' : 'var(--raised)'};
+      box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-raised)' : 'none'};
+    }
+
+    &:focus-visible {
+      outline-color: var(--orchid);
+    }
+  }
 `;
 
 export const PortraitStage = styled.div`
@@ -178,6 +234,11 @@ export const PortraitStage = styled.div`
     0 30px 76px color-mix(in srgb, var(--background) 60%, transparent),
     0 0 38px color-mix(in srgb, var(--orchid) 11%, transparent);
   justify-self: end;
+
+  [data-hero-theme='default'] & {
+    background: var(--line);
+    box-shadow: var(--shadow-raised);
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     [data-hero-motion='on'] & {
@@ -205,6 +266,16 @@ export const Portrait = styled.div`
     radial-gradient(ellipse at 96% 87%, color-mix(in srgb, var(--mint) 16%, transparent), transparent 60%),
     linear-gradient(145deg, var(--surface), var(--background));
   box-shadow: inset 0 0 42px color-mix(in srgb, var(--coral) 4%, transparent);
+
+  [data-hero-theme='default'] & {
+    background:
+      radial-gradient(ellipse at var(--light-x, 57%) var(--light-y, 26%), var(--surface), transparent 70%),
+      linear-gradient(145deg, var(--raised), #e7e5f0);
+
+    &::after {
+      opacity: 0.32;
+    }
+  }
 
   &::before {
     content: '';
@@ -234,6 +305,29 @@ export const Portrait = styled.div`
       linear-gradient(var(--mint), var(--mint)) bottom right / 1px 17px;
     background-repeat: no-repeat;
     opacity: 0.75;
+  }
+`;
+
+export const PortraitScan = styled.span`
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  &::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      transparent 43%, #dcd4ff40 48%, #f9f6ff 50%, #b2a6e87a 50.5%, transparent 56%
+    );
+    opacity: 0;
+    content: '';
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-hero-motion='on'] [data-pulse-active] &::after {
+      animation: ${scan} 1.62s ease-in-out both;
+    }
   }
 `;
 
@@ -336,4 +430,11 @@ export const PortraitImage = styled.img`
   transform: translateX(-50%);
   filter: saturate(0.9) contrast(1.04);
   mask-image: linear-gradient(#000 71%, transparent 96%);
+
+  [data-hero-theme='default'] & {
+    width: 100%;
+    bottom: -3%;
+    filter: none;
+    mask-image: none;
+  }
 `;

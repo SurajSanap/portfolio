@@ -24,6 +24,11 @@ const SkillsSection = styled(Section)`
     radial-gradient(ellipse at 0 16%, color-mix(in srgb, var(--coral) 7%, transparent), transparent 49%),
     radial-gradient(ellipse at 100% 84%, color-mix(in srgb, var(--mint) 7%, transparent), transparent 55%),
     ${({ theme }) => theme.bgLight};
+
+  [data-theme='default'] & {
+    border-color: var(--line);
+    background: var(--layer);
+  }
 `;
 
 const Grid = styled.div`
@@ -60,6 +65,12 @@ const IconTile = styled.span`
   background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 23%, var(--raised)), var(--surface));
   box-shadow: 0 3px 0 var(--line), inset 0 1px 0 #fff2;
   color: var(--card-accent);
+
+  [data-theme='default'] & {
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--card-accent) 8%, var(--surface));
+    box-shadow: none;
+  }
 `;
 
 const CategoryTitle = styled.h3`

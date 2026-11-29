@@ -64,6 +64,19 @@ export const DepthSurface = styled.article`
   box-shadow: 0 4px 0 var(--line), 0 9px 0 var(--layer), 0 16px 29px #0004, inset 0 1px 0 #fff1;
   transform-style: preserve-3d;
 
+  [data-theme='default'] & {
+    --card-hover-offset: -3px;
+    --card-tilt-scale: 0.5;
+    --card-glow-opacity: 0.28;
+    --card-layer-depth: 7px;
+    background: linear-gradient(150deg, var(--surface) 30%, var(--layer));
+    box-shadow: var(--shadow-soft);
+
+    &::before {
+      mix-blend-mode: normal;
+    }
+  }
+
   &::before {
     position: absolute;
     inset: 0;
@@ -88,17 +101,19 @@ export const DepthSurface = styled.article`
     }
 
     html:not([data-motion='off']) ${Frame}:hover > & {
-      transform: translateY(-5px) rotateX(var(--card-tilt-x, 0deg)) rotateY(var(--card-tilt-y, 0deg));
+      transform: translateY(var(--card-hover-offset, -5px))
+        rotateX(calc(var(--card-tilt-x, 0deg) * var(--card-tilt-scale, 1)))
+        rotateY(calc(var(--card-tilt-y, 0deg) * var(--card-tilt-scale, 1)));
       border-color: color-mix(in srgb, var(--card-accent) 47%, var(--line));
-      box-shadow: 0 5px 0 var(--line), 0 10px 0 var(--layer), 0 24px 36px #0006, inset 0 1px 0 #fff2;
+      box-shadow: var(--shadow-raised, 0 5px 0 var(--line), 0 10px 0 var(--layer), 0 24px 36px #0006, inset 0 1px 0 #fff2);
     }
 
     html:not([data-motion='off']) ${Frame}:hover > &::before {
-      opacity: 0.67;
+      opacity: var(--card-glow-opacity, 0.67);
     }
 
     html:not([data-motion='off']) & > [data-card-layer] {
-      transform: translateZ(14px);
+      transform: translateZ(var(--card-layer-depth, 14px));
     }
   }
 `;

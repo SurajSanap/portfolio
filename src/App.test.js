@@ -52,6 +52,8 @@ test('the cinematic themes recolor the page, preserve form input, and remember t
     fireEvent.change(message, { target: { value: 'A draft message' } });
     const picker = screen.getByRole('button', { name: 'Cinematic themes' });
     expect(root.dataset.theme).toBe('default');
+    expect(root.style.getPropertyValue('--background')).toBe('#ffffff');
+    expect(screen.getByRole('link', { name: 'Explore projects' })).toHaveAttribute('href', '#projects');
 
     for (const [name, id, color] of [
       ['Doomsday', 'doomsday', '#0b1411'],
@@ -72,7 +74,8 @@ test('the cinematic themes recolor the page, preserve form input, and remember t
     expect(screen.getByRole('menuitemradio', { name: 'Endgame' })).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Default' }));
     expect(root.dataset.theme).toBe('default');
-    expect(root.style.getPropertyValue('--hero-name')).toBe('#f5e7de');
+    expect(root.style.getPropertyValue('--background')).toBe('#ffffff');
+    expect(root.style.getPropertyValue('--hero-name')).toBe('#242632');
   } finally {
     localStorage.removeItem('portfolio-theme');
     localStorage.removeItem('portfolio-motion');

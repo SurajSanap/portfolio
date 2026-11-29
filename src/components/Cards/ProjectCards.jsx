@@ -97,6 +97,22 @@ const Card = styled.button`
   animation: ${enter} 320ms ease both;
   animation-delay: ${({ $order }) => Math.min($order, 5) * 35}ms;
 
+  [data-theme='default'] & {
+    --project-edge: linear-gradient(var(--line), var(--line));
+    box-shadow: var(--shadow-soft);
+
+    &:focus-visible {
+      --project-edge: linear-gradient(var(--orchid), var(--orchid));
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        --project-edge: linear-gradient(var(--orchid), var(--orchid));
+        box-shadow: var(--shadow-raised);
+      }
+    }
+  }
+
   &:focus-visible {
     --project-edge: var(--spectrum);
     outline: 2px solid var(--gold);
@@ -198,6 +214,10 @@ const Tag = styled.span`
   color: ${({ theme }) => theme.text_secondary};
   font-size: 0.8125rem;
   line-height: 1.3;
+
+  [data-theme='default'] & {
+    background: var(--layer);
+  }
 `;
 
 const FeaturedCard = styled(Card)`
@@ -225,6 +245,20 @@ const FeaturedCard = styled(Card)`
     border-radius: 0.55rem;
     border: 1px solid color-mix(in srgb, var(--foreground) 29%, transparent);
     box-shadow: 0 1.4rem 3rem rgba(0, 0, 0, 0.42);
+  }
+
+  [data-theme='default'] & {
+    --project-fill: linear-gradient(145deg, var(--layer), var(--surface) 58%);
+
+    ${Artwork} {
+      background-color: var(--raised);
+      background-image: radial-gradient(ellipse at 70% 0%, var(--surface), transparent 78%);
+    }
+
+    ${Artwork} img {
+      border-color: var(--line);
+      box-shadow: var(--shadow-raised);
+    }
   }
 
   ${Description} {

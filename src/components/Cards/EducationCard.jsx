@@ -27,6 +27,12 @@ const IconTile = styled.span`
   color: var(--card-accent);
   background: linear-gradient(145deg, color-mix(in srgb, var(--card-accent) 22%, var(--raised)), var(--surface));
   box-shadow: 0 3px 0 var(--line), inset 0 1px 0 #fff2;
+
+  [data-theme='default'] & {
+    border-color: var(--line);
+    background: color-mix(in srgb, var(--card-accent) 8%, var(--surface));
+    box-shadow: none;
+  }
 `;
 
 const Details = styled.div`

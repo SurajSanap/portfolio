@@ -1,23 +1,23 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   --page-width: 1200px;
   --page-gutter: clamp(20px, 5vw, 64px);
   --header-height: 72px;
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-display: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
-  --background: #120e14;
-  --layer: #1b131b;
-  --surface: #211820;
-  --raised: #2a1e29;
-  --foreground: #fff4f2;
-  --muted: #d2bec6;
-  --coral: #ff947e;
-  --gold: #ffd28c;
-  --orchid: #f2a0ec;
-  --mint: #91e4c1;
-  --line: #47343e;
-  --hero-name: #f5e7de;
-  --spectrum: linear-gradient(105deg, var(--coral), var(--gold), var(--orchid), var(--mint));
+  --background: #ffffff;
+  --layer: #faf9fc;
+  --surface: #ffffff;
+  --raised: #f0edf6;
+  --foreground: #242632;
+  --muted: #545866;
+  --coral: #945a72;
+  --gold: #403e60;
+  --orchid: #5e568c;
+  --mint: #4f6c65;
+  --line: #e0dce8;
+  --hero-name: #242632;
+  --spectrum: linear-gradient(105deg, var(--gold) 22%, var(--orchid));
   --spectrum-flare: linear-gradient(
     90deg, transparent 17%,
     color-mix(in srgb, var(--coral) 56%, transparent) 28%,
@@ -26,6 +26,16 @@
     color-mix(in srgb, var(--mint) 38%, transparent) 76%,
     transparent 86%
   );
+}
+
+:root[data-theme='default'] {
+  --page-width: 1140px;
+  --shadow-soft: 0 1px 2px #3029430a, 0 8px 24px #3029430d;
+  --shadow-raised: 0 2px 4px #3029430a, 0 16px 36px #30294317;
+}
+
+:root[data-theme]:not([data-theme='default']) {
+  color-scheme: dark;
 }
 
 :root[data-theme='doomsday'] {
@@ -133,6 +143,22 @@ button, input, textarea, select {
 
   .pointer-spotlight__glow[data-visible] {
     opacity: 1;
+  }
+
+  :root[data-theme='default'] .pointer-spotlight {
+    mix-blend-mode: multiply;
+  }
+
+  :root[data-theme='default'] .pointer-spotlight__glow {
+    background: radial-gradient(circle, #5e568c0a, #5e568c04 34%, transparent 70%);
+  }
+
+  :root[data-theme='default'] .pointer-spotlight__glow::after {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(#5e568c23 1px, transparent 1px) 0 0 / 20px 20px;
+    mask-image: radial-gradient(circle, #000 5%, #0005 38%, transparent 69%);
+    content: '';
   }
 }
 

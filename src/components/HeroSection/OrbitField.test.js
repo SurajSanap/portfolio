@@ -55,6 +55,7 @@ test('the portrait pulse follows the active theme and plays only while visible w
 
     observeVisibility([{ isIntersecting: true }]);
     fireEvent.click(pulse);
+    expect(pulse.parentElement).toHaveAttribute('data-pulse-active');
     nextFrame(100);
     nextFrame(148);
     expect(Number(pulse.parentElement.style.getPropertyValue('--pulse-glow'))).toBeGreaterThan(0);
@@ -66,6 +67,7 @@ test('the portrait pulse follows the active theme and plays only while visible w
     addColorStop.mockClear();
     rerender(portrait(true, 'endgame', ['#a76df3', '#dba7ff', '#8f64d8', '#f1c5f9']));
     expect(screen.getByRole('region', { name: 'Suraj Sanap' })).toHaveAttribute('data-hero-theme', 'endgame');
+    expect(pulse.parentElement).not.toHaveAttribute('data-pulse-active');
     observeVisibility([{ isIntersecting: true }]);
     fireEvent.click(pulse);
     nextFrame(200);
