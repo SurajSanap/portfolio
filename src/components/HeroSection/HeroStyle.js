@@ -18,6 +18,15 @@ const scan = keyframes`
   100% { transform: translateY(64%); opacity: 0; }
 `;
 
+const doomCostumeGlitch = keyframes`
+  0%, 100% { opacity: 0; visibility: hidden; }
+  8% { opacity: 0.86; visibility: visible; clip-path: inset(8% 0 53%); transform: translateX(-1.6%); }
+  16% { opacity: 0.78; visibility: visible; clip-path: inset(39% 0 0); transform: translateX(1.3%); }
+  23% { opacity: 1; visibility: visible; clip-path: inset(0); transform: none; }
+  79% { opacity: 0.86; visibility: visible; clip-path: inset(12% 0 48%); transform: translateX(1.5%); }
+  91% { opacity: 0; visibility: hidden; }
+`;
+
 export const HeroContainer = styled.section`
   --portrait-radius: 22px;
   --orbit-angle: -18deg;
@@ -163,7 +172,9 @@ export const Actions = styled.div`
   margin-top: 30px;
 `;
 
-export const HeroAction = styled.a`
+export const HeroAction = styled.a.attrs(({ $primary }) => ({
+  'data-primary': $primary ? '' : undefined,
+}))`
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -203,17 +214,26 @@ export const HeroAction = styled.a`
 
   [data-hero-theme='default'] & {
     border-radius: 0.7rem;
-    background: ${({ $primary }) => $primary ? 'var(--gold)' : 'var(--surface)'};
-    box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-soft)' : 'none'};
+    background: var(--surface);
 
     &:hover {
       border-color: var(--orchid);
-      background: ${({ $primary }) => $primary ? 'var(--orchid)' : 'var(--raised)'};
-      box-shadow: ${({ $primary }) => $primary ? 'var(--shadow-raised)' : 'none'};
+      background: var(--raised);
+      box-shadow: none;
     }
 
     &:focus-visible {
       outline-color: var(--orchid);
+    }
+
+    &[data-primary] {
+      background: var(--gold);
+      box-shadow: var(--shadow-soft);
+
+      &:hover {
+        background: var(--orchid);
+        box-shadow: var(--shadow-raised);
+      }
     }
   }
 `;
@@ -419,22 +439,46 @@ export const PulseButton = styled.button`
   }
 `;
 
-export const PortraitImage = styled.img`
+export const PortraitPhoto = styled.div`
   position: absolute;
   z-index: 1;
   bottom: -9%;
   left: 50%;
-  display: block;
   width: 105%;
-  height: auto;
   transform: translateX(-50%);
-  filter: saturate(0.9) contrast(1.04);
-  mask-image: linear-gradient(#000 71%, transparent 96%);
 
   [data-hero-theme='default'] & {
     width: 100%;
     bottom: -3%;
+  }
+`;
+
+export const PortraitImage = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.9) contrast(1.04);
+  mask-image: linear-gradient(#000 71%, transparent 96%);
+
+  [data-hero-theme='default'] & {
     filter: none;
     mask-image: none;
+  }
+`;
+
+export const DoomCostumeImage = styled.img`
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-doom-glitch] {
+      animation: ${doomCostumeGlitch} 520ms step-end 110ms both;
+    }
   }
 `;

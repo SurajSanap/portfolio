@@ -274,7 +274,7 @@ const Contact = () => {
 
   return (
     <ContactSection id="contact" aria-labelledby="contact-title">
-      <Panel>
+      <Panel data-snap-target>
         <SectionHeading>
           <SectionLabel>Contact</SectionLabel>
           <SectionTitle id="contact-title">Let’s talk.</SectionTitle>

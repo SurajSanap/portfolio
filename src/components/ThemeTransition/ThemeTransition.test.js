@@ -49,7 +49,7 @@ function mountPortfolio() {
 beforeEach(() => {
   jest.clearAllMocks();
   jest.useFakeTimers();
-  createSnapVisual.mockReturnValue({ start: jest.fn(), dispose: jest.fn() });
+  createSnapVisual.mockReturnValue({ prepare: jest.fn(), start: jest.fn(), dispose: jest.fn() });
   createSceneAudio.mockReturnValue({ setMuted: jest.fn(), stop: jest.fn() });
 });
 
@@ -93,6 +93,8 @@ test.each([[390, 680], [1440, 0], [1440, 1375]])(
       expect(html).toHaveAttribute('data-snap-phase', 'buildup');
       expect(root).toHaveAttribute('inert');
       expect(portal).toHaveAttribute('inert');
+      expect(createSnapVisual.mock.results[0].value.prepare).toHaveBeenCalledTimes(1);
+      expect(createSnapVisual.mock.results[0].value.start).not.toHaveBeenCalled();
 
       await advance(snapTiming.buildUp);
       expect(html).toHaveAttribute('data-snap-phase', 'crumble');
@@ -175,7 +177,7 @@ test('Snap gives delayed audio the full buildup and waits for its ending before 
   await advance(0);
   expect(html).toHaveAttribute('data-snap-phase', 'buildup');
   await advance(snapTiming.buildUp - 1);
-  expect(createSnapVisual).not.toHaveBeenCalled();
+  expect(createSnapVisual.mock.results[0].value.start).not.toHaveBeenCalled();
   await advance(1);
   expect(html).toHaveAttribute('data-snap-phase', 'crumble');
 
@@ -193,6 +195,25 @@ test('Snap gives delayed audio the full buildup and waits for its ending before 
   document.querySelector('.theme-snap-restore').click();
   await completion;
   expect(score.stop).toHaveBeenCalledTimes(1);
+});
+
+test('Snap reaches the blank hold even when the audio never reports an ending', async () => {
+  mountPortfolio();
+  const { playback, score } = controlScore();
+  const completion = playThemeTransition({ mode: 'infinity-war', colors: accents, apply: jest.fn() });
+
+  playback.resolve();
+  await advance(0);
+  await advance(snapTiming.buildUp);
+  await advance(snapTiming.crumble);
+  await advance(649);
+  expect(html).toHaveAttribute('data-snap-phase', 'crumble');
+  await advance(1);
+  expect(html).toHaveAttribute('data-snap-phase', 'blank');
+  expect(score.stop).toHaveBeenCalledTimes(1);
+
+  window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+  await completion;
 });
 
 test('Escape cancels Snap while the clip is still loading', async () => {

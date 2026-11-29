@@ -38,7 +38,7 @@ The `predeploy` script runs the production build automatically. After the comman
 - **Selected work** has category filters, a grid, and an interactive Atlas. Choose a project to open its details.
 - Open **Quick search** from the header or press **Ctrl+K** or **⌘+K** to find sections and projects.
 - **Themes** switches between **Default**, **Doomsday**, **Infinity War**, and **Endgame**. Select the active cinematic theme again to replay it.
-- **Infinity War** dissolves the page into dust. Press **Esc** at any point or choose **Restore Portfolio** after the blackout.
+- **Infinity War** dissolves the page into dust over the active theme’s background. Press **Esc** at any point or choose **Restore Portfolio** after the two-second blank hold.
 - **Mute effects** in the Themes menu controls scene audio. The header’s **Motion effects** button pauses animations. The site also respects your device’s reduced-motion preference.
 
 ## Update content or effects

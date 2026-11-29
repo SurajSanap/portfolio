@@ -16,6 +16,7 @@ const phasedVisuals = {
   doomsday: createDoomsdayVisual,
   endgame: createAssembleVisual,
 };
+const snapAudioTailLimit = 650;
 
 function motionAvailable() {
   return !document.hidden && document.documentElement.dataset.motion !== 'off'
@@ -37,15 +38,17 @@ function waitFor(milliseconds, signal) {
   });
 }
 
-function waitForAudio(cue, signal) {
+function waitForAudio(cue, signal, maxWait) {
   if (signal.aborted) return Promise.resolve(false);
 
   return new Promise((resolve) => {
     const finish = (completed) => {
+      window.clearTimeout(timer);
       signal.removeEventListener('abort', cancel);
       resolve(completed);
     };
     const cancel = () => finish(false);
+    const timer = maxWait === undefined ? undefined : window.setTimeout(() => finish(true), maxWait);
     signal.addEventListener('abort', cancel, { once: true });
     cue.then(() => finish(true), () => finish(true));
   });
@@ -93,16 +96,23 @@ async function runSnap({ colors, timing, update, controller, score, stopScore })
     }
     setSnapPhase(scene, 'buildup');
 
-    if (!await waitFor(timing.buildUp, signal)) return;
-    setSnapPhase(scene, 'crumble');
+    const buildup = waitFor(timing.buildUp, signal);
     try {
       visual = createSnapVisual({ root, colors, duration: timing.crumble });
+      visual.prepare();
+    } catch {
+      // Decorative rendering stays optional when measurement fails.
+    }
+    if (!await buildup) return;
+
+    setSnapPhase(scene, 'crumble');
+    try {
       visual.start();
     } catch {
       // The scene still reaches the blank hold if decorative rendering fails.
     }
     if (!await waitFor(timing.crumble, signal)) return;
-    if (score?.finished && !await waitForAudio(score.finished, signal)) return;
+    if (score?.finished && !await waitForAudio(score.finished, signal, snapAudioTailLimit)) return;
 
     visual?.dispose();
     visual = null;

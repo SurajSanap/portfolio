@@ -15,7 +15,7 @@
   [data-snap-crumble='mask'] {
     mask-image: var(--snap-crumble-mask);
     /* The canvas uses this same sweep distance in ash.js. */
-    mask-size: 260% 100%;
+    mask-size: 240% 100%;
     mask-position: left center;
     mask-repeat: no-repeat;
     animation-name: portfolio-snap-mask !important;

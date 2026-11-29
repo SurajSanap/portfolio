@@ -1,19 +1,23 @@
 let cachedMask;
 
 // Keep this in step with mask-size in snapVisual.css.
-const maskScale = 2.6;
+const maskScale = 2.4;
+const maskWidth = 720;
+const maskHeight = 240;
 
-function ashEdge(y) {
-  return 0.5
+function edgeColumn(row) {
+  const y = row / maskHeight;
+  const wave = 0.5
     + Math.sin(y * 29 + 0.4) * 0.021
     + Math.sin(y * 63 - 1.1) * 0.018
-    + Math.sin(y * 131) * 0.013
-    + (y - 0.5) * 0.014;
+    + Math.sin(y * 131) * 0.009;
+  return wave * maskWidth + (grainAt(0, Math.floor(row / 5)) - 0.5) * 9;
 }
 
 export function crumbleProgress(x, y, masked) {
-  if (masked) return (maskScale * ashEdge(y) - x) / (maskScale - 1);
-  return 0.1 + 0.82 * (1 - x) + (ashEdge(y) - 0.5) * 0.6;
+  const edge = edgeColumn(Math.floor(y * maskHeight)) / maskWidth;
+  if (masked) return (maskScale * edge - x) / (maskScale - 1);
+  return 0.07 + 0.86 * (1 - x) + (edge - 0.5) * 0.6;
 }
 
 function grainAt(x, y) {
@@ -27,28 +31,25 @@ export function createAshMask() {
 
   try {
     const canvas = document.createElement('canvas');
-    const width = 720;
-    const height = 240;
-    canvas.width = width;
-    canvas.height = height;
+    canvas.width = maskWidth;
+    canvas.height = maskHeight;
     const context = canvas.getContext('2d');
     if (!context) return null;
 
-    const pixels = context.createImageData(width, height);
-    for (let y = 0; y < height; y += 1) {
-      const center = ashEdge(y / height) * width;
-      const left = Math.max(0, Math.floor(center - 24));
-      const right = Math.min(width, Math.ceil(center + 24));
-      for (let x = 0; x < width; x += 1) {
-        if (x >= right) break;
-        const alpha = (y * width + x) * 4 + 3;
+    const pixels = context.createImageData(maskWidth, maskHeight);
+    for (let y = 0; y < maskHeight; y += 1) {
+      const center = edgeColumn(y);
+      const left = Math.floor(center - 23);
+      const right = Math.ceil(center + 23);
+      for (let x = 0; x < right; x += 1) {
+        const alpha = (y * maskWidth + x) * 4 + 3;
         if (x < left) {
           pixels.data[alpha] = 255;
         } else {
-          const cluster = grainAt(Math.floor(x / 6), Math.floor(y / 4));
+          const cluster = grainAt(Math.floor(x / 9), Math.floor(y / 7));
           const grit = grainAt(x, y);
-          const threshold = center + (cluster - 0.5) * 36 + (grit - 0.5) * 12;
-          pixels.data[alpha] = x < threshold ? 255 : 0;
+          const threshold = center + (cluster - 0.5) * 34 + (grit - 0.5) * 10;
+          pixels.data[alpha] = Math.round(Math.max(0, Math.min(1, (threshold - x) * 0.8 + 0.5)) * 255);
         }
       }
     }
