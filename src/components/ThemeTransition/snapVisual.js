@@ -3,7 +3,8 @@ import './snapVisual.css';
 
 const surfaceSelector = 'header, footer, section, article, form, [role="dialog"], [data-snap-target]';
 const controlSelector = 'a[href], button, input, textarea, select, [role="button"]';
-const contentSelector = 'h1, h2, h3, h4, p, label, li, img, #about canvas';
+const portraitSelector = '[data-snap-portrait]';
+const contentSelector = `h1, h2, h3, h4, p, label, li, img, #about canvas, ${portraitSelector}`;
 const targetSelector = `${surfaceSelector}, ${controlSelector}, ${contentSelector}`;
 const dustTones = ['#b6997f', '#c9b19b', '#9e8273', '#d6c3af'];
 const lightDustTones = ['#827369', '#998980', '#736b69', '#a59790'];
@@ -54,7 +55,11 @@ function textFragments(element, visible, width, height) {
 }
 
 function sourceFor(element, rect, visible, style, width, height) {
-  if (element.matches('img, canvas')) return { type: 'image', element, rect, visible, color: style.color };
+  const portrait = element.matches(portraitSelector);
+  if (portrait || element.matches('img, canvas')) {
+    const image = portrait ? element.querySelector('img') : element;
+    return { type: 'image', portrait, image, element, rect, visible, color: style.color };
+  }
   if (element.matches(surfaceSelector)) {
     const border = parseFloat(style.borderTopWidth) > 0 ? style.borderTopColor : null;
     const gradient = style.backgroundImage?.match(/(?:rgba?|color)\([^)]+\)/g)?.find((color) => !isTransparent(color));
@@ -104,6 +109,7 @@ function collectSources(root, width, height, duration, ashMask) {
   const sources = [];
   const overflowClips = new Map();
   for (const element of nearbySurfaces(root)) {
+    if (element.matches('img') && element.parentElement.matches(portraitSelector)) continue;
     const rect = element.getBoundingClientRect();
     const visible = visibleBounds(element, rect, width, height, overflowClips);
     if (!visible) continue;
@@ -120,8 +126,8 @@ function collectSources(root, width, height, duration, ashMask) {
     sources.push({
       ...source,
       masked: Boolean(ashMask && (!style.maskImage || style.maskImage === 'none')),
-      delay: duration * (delay + structuralDelay),
-      erosion: duration * (source.type === 'surface' ? 0.25 : 0.24),
+      delay: duration * (source.portrait ? Math.min(delay, 0.33) : delay + structuralDelay),
+      erosion: duration * (source.portrait ? 0.32 : source.type === 'surface' ? 0.25 : 0.24),
     });
   }
 
@@ -135,7 +141,8 @@ function collectSources(root, width, height, duration, ashMask) {
     const source = sources[index];
     const parent = parents[index];
     if (parent) {
-      parent.delay = Math.min(duration * 0.71, Math.max(parent.delay, source.delay + source.erosion * 0.58));
+      const childTail = source.delay + source.erosion * (source.portrait ? 1 : 0.58);
+      parent.delay = Math.min(duration * 0.71, Math.max(parent.delay, childTail));
     }
   }
 
@@ -151,46 +158,47 @@ function makeContext(canvas, options) {
   }
 }
 
-function readImagePixels(image, rect) {
+function sampleImage(image, rect, size) {
+  if (!image) return null;
   const isCanvas = image.tagName === 'CANVAS';
   const sourceWidth = isCanvas ? image.width : image.naturalWidth;
   const sourceHeight = isCanvas ? image.height : image.naturalHeight;
   if ((!isCanvas && !image.complete) || !sourceWidth || !sourceHeight) return null;
   const canvas = document.createElement('canvas');
-  canvas.width = imageSampleSize;
-  canvas.height = imageSampleSize;
+  canvas.width = size;
+  canvas.height = size;
   const context = makeContext(canvas, { willReadFrequently: true });
   if (!context) return null;
 
   const style = getComputedStyle(image);
   const imageRatio = sourceWidth / sourceHeight;
   const boxRatio = rect.width / rect.height;
-  let width = imageSampleSize;
-  let height = imageSampleSize;
+  let width = size;
+  let height = size;
   if (style.objectFit === 'cover') {
-    width = imageSampleSize * Math.max(1, imageRatio / boxRatio);
-    height = imageSampleSize * Math.max(1, boxRatio / imageRatio);
+    width = size * Math.max(1, imageRatio / boxRatio);
+    height = size * Math.max(1, boxRatio / imageRatio);
   } else if (style.objectFit === 'contain') {
-    width = imageSampleSize * Math.min(1, imageRatio / boxRatio);
-    height = imageSampleSize * Math.min(1, boxRatio / imageRatio);
+    width = size * Math.min(1, imageRatio / boxRatio);
+    height = size * Math.min(1, boxRatio / imageRatio);
   }
   const positionY = /(?:top|0%)$/.test(style.objectPosition) ? 0 : 0.5;
 
   try {
-    context.drawImage(image, (imageSampleSize - width) * 0.5, (imageSampleSize - height) * positionY, width, height);
-    return context.getImageData(0, 0, imageSampleSize, imageSampleSize).data;
+    context.drawImage(image, (size - width) * 0.5, (size - height) * positionY, width, height);
+    return { canvas, size, pixels: context.getImageData(0, 0, size, size).data };
   } catch {
     // A cross-origin image without CORS can still dissolve using its fallback color.
     return null;
   }
 }
 
-function imageColorAt(pixels, rect, x, y) {
-  const sampleX = Math.max(0, Math.min(imageSampleSize - 1, Math.floor((x - rect.left) / rect.width * imageSampleSize)));
-  const sampleY = Math.max(0, Math.min(imageSampleSize - 1, Math.floor((y - rect.top) / rect.height * imageSampleSize)));
-  const offset = (sampleY * imageSampleSize + sampleX) * 4;
-  if (pixels[offset + 3] < 45) return null;
-  return `rgb(${pixels[offset]}, ${pixels[offset + 1]}, ${pixels[offset + 2]})`;
+function imagePixelAt({ size, pixels }, rect, x, y, minimumAlpha) {
+  const sampleX = Math.max(0, Math.min(size - 1, Math.floor((x - rect.left) / rect.width * size)));
+  const sampleY = Math.max(0, Math.min(size - 1, Math.floor((y - rect.top) / rect.height * size)));
+  const offset = (sampleY * size + sampleX) * 4;
+  if (pixels[offset + 3] < minimumAlpha) return null;
+  return { x: sampleX, y: sampleY, color: `rgb(${pixels[offset]}, ${pixels[offset + 1]}, ${pixels[offset + 2]})` };
 }
 
 function colorAgainstBackdrop(color, ashColor, lightBackdrop) {
@@ -203,7 +211,7 @@ function colorAgainstBackdrop(color, ashColor, lightBackdrop) {
   return `rgb(${channels.map((channel) => Math.round(channel * 0.53 + 25)).join(', ')})`;
 }
 
-function makeParticle(source, pixels, duration, ashColor, wind, lightBackdrop) {
+function makeParticle(source, image, duration, ashColor, wind, lightBackdrop) {
   const fragments = source.fragments;
   const textArea = fragments?.[fragments.length - 1]?.area;
   const pick = textArea && Math.random() * textArea;
@@ -215,11 +223,11 @@ function makeParticle(source, pixels, duration, ashColor, wind, lightBackdrop) {
   for (let attempt = 0; attempt < 4; attempt += 1) {
     x = bounds.left + Math.random() * (bounds.right - bounds.left);
     y = bounds.top + Math.random() * (bounds.bottom - bounds.top);
-    if (!pixels) break;
-    sampled = imageColorAt(pixels, source.rect, x, y);
+    if (!image) break;
+    sampled = imagePixelAt(image, source.rect, x, y, source.portrait ? 160 : 45);
     if (sampled) break;
   }
-  if (pixels && !sampled) return null;
+  if (image && !sampled) return null;
 
   const localX = (x - source.rect.left) / source.rect.width;
   const localY = (y - source.rect.top) / source.rect.height;
@@ -227,9 +235,9 @@ function makeParticle(source, pixels, duration, ashColor, wind, lightBackdrop) {
   const start = Math.max(0, source.delay + source.erosion * (edge + (Math.random() - 0.5) * 0.055));
   const kind = Math.random();
   const haze = kind < 0.105;
-  const shard = kind > 0.86;
+  const shard = kind > (source.portrait ? 0.76 : 0.86);
   const depth = 0.45 + Math.random() * 1.1;
-  const color = colorAgainstBackdrop(sampled ?? fragment?.color ?? source.color, ashColor, lightBackdrop);
+  const color = colorAgainstBackdrop(sampled?.color ?? fragment?.color ?? source.color, ashColor, lightBackdrop);
   return {
     x,
     y,
@@ -245,6 +253,7 @@ function makeParticle(source, pixels, duration, ashColor, wind, lightBackdrop) {
     ashColor,
     shard,
     haze,
+    photoFragment: source.portrait && shard && sampled ? { image, pixel: sampled } : null,
   };
 }
 
@@ -261,12 +270,17 @@ function makeParticles(sources, width, duration, colors, lightBackdrop) {
   }, 0);
   const particles = [];
   for (const source of emitters) {
-    const count = Math.floor(budget * source.weight / total);
+    let count = Math.floor(budget * source.weight / total);
+    if (source.portrait) {
+      const { left, top, right, bottom } = source.visible;
+      const visibleFraction = (right - left) * (bottom - top) / (source.rect.width * source.rect.height);
+      count += Math.round((width < 680 ? 360 : 780) * Math.sqrt(visibleFraction));
+    }
     if (count === 0) continue;
-    const pixels = source.type === 'image' ? readImagePixels(source.element, source.rect) : null;
+    const image = source.type === 'image' ? sampleImage(source.image, source.rect, source.portrait ? 96 : imageSampleSize) : null;
     for (let index = 0; index < count; index += 1) {
       const color = palette[(particles.length + index) % palette.length];
-      const particle = makeParticle(source, pixels, duration, color, wind, lightBackdrop);
+      const particle = makeParticle(source, image, duration, color, wind, lightBackdrop);
       if (particle) particles.push(particle);
     }
   }
@@ -286,6 +300,17 @@ function createDustCloud(color) {
   context.fillStyle = gradient;
   context.fillRect(0, 0, size, size);
   return cloud;
+}
+
+function drawPhotoFragment(context, { image, pixel }, x, y, size, angle) {
+  const tile = 3;
+  const left = Math.max(0, Math.min(image.size - tile, pixel.x - 1));
+  const top = Math.max(0, Math.min(image.size - tile, pixel.y - 1));
+  context.save();
+  context.translate(x, y);
+  context.rotate(angle);
+  context.drawImage(image.canvas, left, top, tile, tile, -size, -size * 0.65, size * 2, size * 1.3);
+  context.restore();
 }
 
 function renderDust(context, particles, cloud, width, height, elapsed, firstVisible) {
@@ -321,6 +346,10 @@ function renderDust(context, particles, cloud, width, height, elapsed, firstVisi
     }
 
     const angle = progress * particle.rotation - 0.25;
+    if (particle.photoFragment && progress < 0.5) {
+      drawPhotoFragment(context, particle.photoFragment, x, y, size, angle);
+      continue;
+    }
     const turnX = Math.cos(angle) * size;
     const turnY = Math.sin(angle) * size;
     context.beginPath();

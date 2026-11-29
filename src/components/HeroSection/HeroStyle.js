@@ -430,21 +430,28 @@ export const PulseButton = styled.button`
   }
 `;
 
-export const PortraitImage = styled.img`
+export const PortraitPhoto = styled.div`
   position: absolute;
   z-index: 1;
   bottom: -9%;
   left: 50%;
-  display: block;
   width: 105%;
-  height: auto;
   transform: translateX(-50%);
-  filter: saturate(0.9) contrast(1.04);
-  mask-image: linear-gradient(#000 71%, transparent 96%);
 
   [data-hero-theme='default'] & {
     width: 100%;
     bottom: -3%;
+  }
+`;
+
+export const PortraitImage = styled.img`
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: saturate(0.9) contrast(1.04);
+  mask-image: linear-gradient(#000 71%, transparent 96%);
+
+  [data-hero-theme='default'] & {
     filter: none;
     mask-image: none;
   }
