@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/portfolio/static/css/main.1cc339ec.css",
-    "main.js": "/portfolio/static/js/main.151129d5.js",
+    "main.js": "/portfolio/static/js/main.2e7d8482.js",
     "static/media/HeroImage.jpg": "/portfolio/static/media/HeroImage.d3684c16f3e5a191e84e.jpg",
     "static/media/doom-portrait-sticker.png": "/portfolio/static/media/doom-portrait-sticker.499679ff2b9607845aba.png",
     "static/media/Avengers Assemble Sound effect.mp3": "/portfolio/static/media/Avengers Assemble Sound effect.537b27ee5e886ababf3c.mp3",
@@ -14,10 +14,10 @@
     "static/media/avengers_dust_sound.mp3": "/portfolio/static/media/avengers_dust_sound.ac47442873b681cdc70e.mp3",
     "index.html": "/portfolio/index.html",
     "main.1cc339ec.css.map": "/portfolio/static/css/main.1cc339ec.css.map",
-    "main.151129d5.js.map": "/portfolio/static/js/main.151129d5.js.map"
+    "main.2e7d8482.js.map": "/portfolio/static/js/main.2e7d8482.js.map"
   },
   "entrypoints": [
     "static/css/main.1cc339ec.css",
-    "static/js/main.151129d5.js"
+    "static/js/main.2e7d8482.js"
   ]
 }
