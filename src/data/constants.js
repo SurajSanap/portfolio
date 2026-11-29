@@ -15,9 +15,7 @@ export const Bio = {
     "I build data pipelines with Python and SQL, prepare datasets for analysis, and develop machine learning applications. My software development background helps me deliver that work through APIs and web applications.",
   github: "https://github.com/SurajSanap",
   linkedin: "https://www.linkedin.com/in/surajsanap01/",
-  email:"surajsanapcontact@gmail.com",
-  resume: "https://drive.google.com/file/d/1K8eOZ_im9cDDkwatQ-bU47p72gHz6zIZ/view?usp=sharing"
-
+  email: "surajsanapcontact@gmail.com",
 };
 
 export const skills = [

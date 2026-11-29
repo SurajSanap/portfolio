@@ -4,7 +4,7 @@
   <p>
     <a href="https://surajsanap.github.io/portfolio/"><img src="https://img.shields.io/badge/Live_Portfolio-4338CA?style=for-the-badge&amp;logo=githubpages&amp;logoColor=white" alt="Live portfolio"></a>
     <a href="https://www.linkedin.com/in/surajsanap01/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn"></a>
-    <a href="https://drive.google.com/file/d/1K8eOZ_im9cDDkwatQ-bU47p72gHz6zIZ/view?usp=sharing"><img src="https://img.shields.io/badge/R%C3%A9sum%C3%A9-087E8B?style=for-the-badge" alt="Résumé"></a>
+    <a href="https://surajsanap.github.io/portfolio/#request-resume"><img src="https://img.shields.io/badge/Request_R%C3%A9sum%C3%A9-087E8B?style=for-the-badge" alt="Request résumé"></a>
   </p>
 </div>
 

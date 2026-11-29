@@ -40,9 +40,9 @@ const HeroSection = ({ motionEnabled = false, themeMode = 'default', palette, do
             <MdGridView aria-hidden="true" />
             Explore projects
           </HeroAction>
-          <HeroAction href={Bio.resume} target="_blank" rel="noopener noreferrer">
+          <HeroAction href="#request-resume">
             <MdOutlineDescription aria-hidden="true" />
-            View résumé
+            Request résumé
           </HeroAction>
         </Actions>
       </HeroCopy>
