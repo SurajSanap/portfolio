@@ -59,12 +59,13 @@ export const experiences = [
     company: "Amdocs, Pune, India",
     date: "Jul 2025 – Present",
     desc: [
-      "Built a full-stack web application with Java, Spring Boot, Angular, and MySQL, with an emphasis on scalable backend services and maintainable architecture.",
-      "Designed REST APIs and optimized database schemas to make data retrieval and application requests more efficient.",
-      "Worked with an Agile team to design features, test modules, and deliver software for enterprise clients including AT&T.",
-      "Wrote and tested Tivoli Workload Scheduler (TWS) job scripts and supported workflow deployments.",
+      "Develop and adapt SQL scripts for an Oracle-to-Snowflake data migration. Translate existing joins, filters, and transformations, and resolve SQL compatibility issues while preserving business logic.",
+      "Validate migrated data end to end by comparing row counts, sample records, and aggregate results between Oracle and Snowflake to identify discrepancies.",
+      "Maintain job scripts, schedules, parameters, and dependencies in Tivoli Workload Scheduler (TWS) to support enterprise batch workflows.",
+      "Collaborate with developers, QA teams, and business stakeholders to troubleshoot issues, review changes through Git pull requests, and support testing and deployments.",
+      "Analyze execution logs across development and production environments to diagnose and resolve data and application defects.",
     ],
-    skills: ["Java", "Angular", "Spring Boot", "MySQL"],
+    skills: ["SQL", "Oracle", "Snowflake", "Data Validation", "Tivoli Workload Scheduler", "Git"],
   },
 ];
 

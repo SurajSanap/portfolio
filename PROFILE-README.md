@@ -10,7 +10,7 @@
 
 ## What I build
 
-I build data pipelines with Python and SQL and turn machine learning prototypes into apps people can use. At Amdocs, I work on enterprise applications and REST APIs with Java, Spring Boot, Angular, and MySQL. I earned my B.E. in Information Technology from Savitribai Phule Pune University in 2025.
+I build data pipelines with Python and SQL and turn machine learning prototypes into apps people can use. At Amdocs, I adapt SQL for an Oracle-to-Snowflake migration, validate migrated data, and support batch workflows in Tivoli Workload Scheduler. I earned my B.E. in Information Technology from Savitribai Phule Pune University in 2025.
 
 ## Selected projects
 
