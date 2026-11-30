@@ -29,9 +29,17 @@ const Role = styled.h3`
 `;
 
 const Company = styled.p`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   margin-top: 0.35rem;
   color: ${({ theme }) => theme.text_secondary};
   font-size: 0.9375rem;
+
+  img {
+    flex: none;
+    border-radius: 0.3rem;
+  }
 `;
 
 const Points = styled.ul`
@@ -77,7 +85,10 @@ const ExperienceCard = ({ experience }) => (
     <DateRange>{experience.date}</DateRange>
     <div>
       <Role>{experience.role}</Role>
-      <Company>{experience.company}</Company>
+      <Company>
+        {experience.logo && <img src={experience.logo} alt="" width="24" height="24" loading="lazy" />}
+        <span>{experience.company}</span>
+      </Company>
       {experience.desc && (
         <Points>
           {[].concat(experience.desc).map((point) => (

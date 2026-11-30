@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styled, { css, keyframes } from 'styled-components';
 import emailjs from '@emailjs/browser';
 import { Alert } from '@mui/material';
@@ -15,7 +15,15 @@ import {
 
 const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID?.trim() || 'service_j2ijg8o';
 const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID?.trim() || 'template_9jzmeqa';
-const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY?.trim() || 'Szn9ggGW_R36Yg0As';
+const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY?.trim() || '5CV0b7ULdOw_IJtzc';
+
+const resumeRequestId = 'request-resume';
+const resumeRequestMessage = `Hi Suraj,
+
+I’m [your name] from [company or organization]. I’m reaching out about a [role or team] opportunity and would love to see your résumé. Would you be open to a quick conversation?
+
+Thanks,
+[your name]`;
 
 function draftEmail(form) {
   const fields = new FormData(form);
@@ -234,9 +242,30 @@ const EmailDraft = styled.a`
 `;
 
 const Contact = () => {
+  const contactForm = useRef(null);
   const [feedback, setFeedback] = useState(null);
   const [copyStatus, setCopyStatus] = useState('');
   const [isSending, setIsSending] = useState(false);
+
+  useEffect(() => {
+    const prepareResumeRequest = () => {
+      if (window.location.hash !== `#${resumeRequestId}`) return;
+
+      const form = contactForm.current;
+      const { from_name: name, subject, message } = form.elements;
+
+      if (subject.disabled) return;
+      if (!subject.value.trim()) subject.value = 'Résumé request';
+      if (!message.value.trim()) message.value = resumeRequestMessage;
+      setFeedback((current) => current?.draftHref ? { ...current, draftHref: draftEmail(form) } : null);
+      name.focus({ preventScroll: true });
+      form.scrollIntoView?.();
+    };
+
+    prepareResumeRequest();
+    window.addEventListener('hashchange', prepareResumeRequest);
+    return () => window.removeEventListener('hashchange', prepareResumeRequest);
+  }, []);
 
   const handleCopy = async () => {
     try {
@@ -259,6 +288,9 @@ const Contact = () => {
     try {
       await emailjs.sendForm(serviceId, templateId, form, publicKey);
       form.reset();
+      if (window.location.hash === `#${resumeRequestId}`) {
+        window.history.replaceState(window.history.state, '', '#contact');
+      }
       setFeedback({ message: 'Email sent successfully!', severity: 'success' });
     } catch (error) {
       console.warn('EmailJS contact delivery failed:', error?.status ?? 'network or configuration error');
@@ -288,6 +320,8 @@ const Contact = () => {
         </SectionHeading>
 
         <ContactForm
+          ref={contactForm}
+          id={resumeRequestId}
           onSubmit={handleSubmit}
           onChange={(event) => {
             if (feedback?.draftHref) setFeedback({ ...feedback, draftHref: draftEmail(event.currentTarget) });

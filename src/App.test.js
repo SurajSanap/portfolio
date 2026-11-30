@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import App from './App';
 import { themeEffectTimings } from './components/ThemeTransition';
 import { createSceneAudio } from './components/ThemeTransition/themeClips';
@@ -39,6 +39,33 @@ test('the system reduced-motion preference leaves the hero canvas disabled', () 
     expect(container.querySelector('#about canvas')).toBeNull();
   } finally {
     window.matchMedia = previousMatchMedia;
+  }
+});
+
+test('requesting a résumé opens a draft and preserves edits when the link is revisited', async () => {
+  const originalUrl = window.location.href;
+
+  try {
+    render(<App />);
+    const request = screen.getByRole('link', { name: 'Request résumé' });
+    const name = screen.getByRole('textbox', { name: 'Name' });
+    const subject = screen.getByRole('textbox', { name: 'Subject' });
+    const message = screen.getByRole('textbox', { name: 'Message' });
+    expect(document.querySelector(request.hash)).toBe(screen.getByRole('form', { name: 'Contact form' }));
+    expect(subject).toHaveValue('');
+
+    fireEvent.click(request);
+    await waitFor(() => expect(subject).toHaveValue('Résumé request'));
+    expect(message.value).toContain('I’m [your name] from [company or organization].');
+    expect(name).toHaveFocus();
+
+    fireEvent.change(message, { target: { value: 'We would love to discuss a data engineering role.' } });
+    window.history.replaceState(null, '', '#about');
+    fireEvent.click(request);
+    await waitFor(() => expect(window.location.hash).toBe(request.hash));
+    expect(message).toHaveValue('We would love to discuss a data engineering role.');
+  } finally {
+    window.history.replaceState(null, '', originalUrl);
   }
 });
 

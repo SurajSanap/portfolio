@@ -45,7 +45,7 @@ The `predeploy` script runs the production build automatically. After the comman
 
 | File or folder | What to edit |
 | --- | --- |
-| [src/data/constants.js](src/data/constants.js) | Bio, résumé link, skills, experience, education, and projects |
+| [src/data/constants.js](src/data/constants.js) | Bio, skills, experience, education, and projects |
 | [src/utils/Themes.js](src/utils/Themes.js) | Theme names, palettes, and descriptions |
 | [src/components/ThemeTransition/index.js](src/components/ThemeTransition/index.js) | Timing for each cinematic scene |
 | [src/data/sounds/](src/data/sounds) | MP3s for the cinematic themes |
