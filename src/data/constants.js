@@ -3,6 +3,7 @@ import cultivisionImage from '../images/CultiVision.png';
 import indShieldImage from '../images/IndShield.png';
 import shadowImage from '../images/Shadow.png';
 import yumeLearnImage from '../images/YumeLearn.png';
+import amdocsLogo from '../images/amdocs_logo.jpg';
 
 export const Bio = {
   name: "Suraj Sanap",
@@ -57,6 +58,7 @@ export const experiences = [
     id: 0,
     role: "Associate Software Engineer",
     company: "Amdocs, Pune, India",
+    logo: amdocsLogo,
     date: "Jul 2025 – Present",
     desc: [
       "Develop and adapt SQL scripts for an Oracle-to-Snowflake data migration. Translate existing joins, filters, and transformations, and resolve SQL compatibility issues while preserving business logic.",
